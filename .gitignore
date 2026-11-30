@@ -1,0 +1,6 @@
+# Local footage and rendered drafts
+/input/
+/output/
+
+# Python bytecode
+__pycache__/
