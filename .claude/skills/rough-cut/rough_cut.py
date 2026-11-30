@@ -8,10 +8,14 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from overlays import read_overlays, video_filters
+
 VIDEO_EXTENSIONS = {".mp4", ".mov", ".m4v", ".mkv", ".webm", ".avi", ".mts", ".m2ts", ".mpeg", ".mpg"}
 FPS = 30
 OUTPUT_SIZES = {"9:16": (1080, 1920), "16:9": (1920, 1080)}
 DEFAULT_ASPECT = "9:16"
+VIDEO_ENCODING = ("-c:v", "libx264", "-preset", "fast", "-crf", "20",
+                  "-profile:v", "high", "-level:v", "4.2")
 
 
 def run(*arguments, cwd=None):
@@ -149,21 +153,32 @@ def render_segment(segment, include_audio, target, size):
                          "-ac", "2", "-c:a", "pcm_s16le", "-shortest"]
     run(
         "ffmpeg", "-hide_banner", "-nostdin", "-v", "error", *inputs, "-map", f"0:{video}",
-        "-t", length, "-vf", filters, "-c:v", "libx264", "-preset", "fast", "-crf", "20",
-        "-profile:v", "high", "-level:v", "4.2", *audio_options, str(target),
+        "-t", length, "-vf", filters, *VIDEO_ENCODING, *audio_options, str(target),
     )
     probe(target)
 
 
-def render(source, cuts_path, output, aspect=DEFAULT_ASPECT):
+def duration_of(segments):
+    return sum(segment[4] - segment[3] for segment in segments)
+
+
+def render(source, cuts_path, output, aspect=DEFAULT_ASPECT, overlays_path=None):
     if output.suffix.lower() != ".mp4" or output.exists():
         raise ValueError("Choose a new .mp4 output path.")
     segments = validated_segments(source, cuts_path)
     size = OUTPUT_SIZES[aspect]
+    overlays = read_overlays(overlays_path, duration_of(segments), FPS) if overlays_path else None
     include_audio = any(segment[2] is not None for segment in segments)
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=output.parent) as folder:
         work = Path(folder)
+        video_options = ["-c:v", "copy"]
+        if overlays:
+            filters = video_filters(overlays, work, size, FPS)
+            if filters:
+                graph = work / "overlays.ffgraph"
+                graph.write_text(",".join(filters), encoding="ascii")
+                video_options = ["-/filter:v", graph.name, *VIDEO_ENCODING]
         names = []
         for index, segment in enumerate(segments):
             name = f"segment-{index:06}.mkv"
@@ -176,7 +191,7 @@ def render(source, cuts_path, output, aspect=DEFAULT_ASPECT):
         audio_options = ["-map", "0:a:0", "-c:a", "aac", "-b:a", "160k"] if include_audio else []
         run(
             "ffmpeg", "-hide_banner", "-nostdin", "-v", "error", "-f", "concat", "-safe", "1",
-            "-i", concat.name, "-map", "0:v:0", "-c:v", "copy", *audio_options,
+            "-i", concat.name, "-map", "0:v:0", *video_options, *audio_options,
             "-movflags", "+faststart", draft.name, cwd=work,
         )
         probe(draft)
@@ -200,6 +215,7 @@ def main():
             command.add_argument("--min-silence", type=float, default=0.45)
         else:
             command.add_argument("--cuts", required=True, type=Path)
+            command.add_argument("--overlays", type=Path, help="Optional JSON with titles and video effects")
         if name == "render":
             command.add_argument("--aspect", choices=OUTPUT_SIZES, default=DEFAULT_ASPECT,
                                  help="Output aspect ratio (default: %(default)s)")
@@ -213,9 +229,12 @@ def main():
             analyze(source, args.output.resolve(), args.noise_db, args.min_silence)
         elif args.command == "validate":
             segments = validated_segments(source, args.cuts)
-            print(f"Valid plan: {len(segments)} segment(s), {sum(s[4] - s[3] for s in segments):.3f} seconds.")
+            duration = duration_of(segments)
+            if args.overlays:
+                read_overlays(args.overlays, duration, FPS)
+            print(f"Valid plan: {len(segments)} segment(s), {duration:.3f} seconds.")
         else:
-            render(source, args.cuts, args.output.resolve(), args.aspect)
+            render(source, args.cuts, args.output.resolve(), args.aspect, args.overlays)
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
         parser.exit(1, f"rough-cut: {error}\n")
 

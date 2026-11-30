@@ -1,10 +1,10 @@
 ---
 name: rough-cut
-description: "Dựng thô và ghép clip review ô tô hoặc footage gara theo thứ tự tên file. Tự rà và duyệt timecode rồi render MP4 ngang 16:9 hoặc dọc 9:16 bằng FFmpeg trên Windows."
+description: "Dựng và ghép clip review ô tô hoặc footage gara theo thứ tự tên file. Tự duyệt timecode, chèn chữ tiếng Việt, tạo animation và hiệu ứng, rồi xuất MP4 ngang 16:9 hoặc dọc 9:16 trên Windows."
 disable-model-invocation: true
 ---
 
-# Dựng thô video
+# Dựng video với chữ và hiệu ứng
 
 Chạy tại thư mục gốc repo Editor bằng Claude Code trên PC. Cần Python 3.10+, FFmpeg có libx264 và FFprobe trong PATH. Dùng script `.claude/skills/rough-cut/rough_cut.py`.
 
@@ -36,6 +36,36 @@ Dùng `16:9` (1920×1080) khi người dùng yêu cầu khung ngang và `9:16` (
    python .claude/skills/rough-cut/rough_cut.py validate "input" --cuts "output/rough-cut-kept.json"
    ```
 
+## Chèn chữ, animation và hiệu ứng
+
+Khi người dùng yêu cầu, tạo JSON dựa trên timeline **sau khi cắt và ghép**. Tính timecode bằng giây từ đầu bản dựng. Giữ chữ ngắn, tách dòng bằng \n khi cần, và đổi vị trí nếu che mặt MC hoặc chi tiết xe. Với bản ngang và dọc cùng lúc, có thể dùng hai JSON nếu cần đổi vị trí chữ hoặc cách xuống dòng. Bản FFmpeg dùng để chèn chữ cần có bộ lọc `drawtext` và máy cần Arial Bold hoặc Segoe UI Bold.
+
+```json
+{
+  "titles": [
+    {
+      "start": 0.2,
+      "end": 2.2,
+      "text": "DÁN PPF\nCÓ ĐÁNG?",
+      "style": "hook",
+      "position": "top",
+      "animation": "pop",
+      "color": "#FFE05A"
+    }
+  ],
+  "effects": [
+    {"start": 2.3, "end": 2.55, "type": "flash"},
+    {"start": 3.0, "end": 4.5, "type": "push-in", "strength": 0.12}
+  ]
+}
+```
+
+- **Chữ** dùng `hook`, `label` hoặc `subtitle`. Chọn `top`, `center` hoặc `bottom`. `color` là màu tùy chọn dạng `#RRGGBB`.
+- **Animation chữ** dùng `none`, `fade`, `slide-up` hoặc `pop`. Kiểu `pop` phóng chữ từ nhỏ lên cỡ chuẩn, `slide-up` đưa chữ trượt lên vị trí đã chọn.
+- **Hiệu ứng hình** dùng `flash` để lóe sáng nhẹ, `monochrome` để giảm bão hòa hoặc chuyển đen trắng, và `push-in` để zoom vào tâm hình rồi trở về. `strength` là tùy chọn, với giá trị tối đa lần lượt là `0.40`, `1` và `0.25`.
+
+Thêm `--overlays "output/rough-cut-overlays.json"` vào cả lệnh `validate` và `render` khi có chữ hoặc hiệu ứng. Chọn vị trí chữ và hiệu ứng theo brief. Nếu yêu cầu dựng clip có chữ nhưng chưa có câu chữ, soạn từ nội dung đã xác minh và tóm tắt các dòng chữ đã dùng khi bàn giao.
+
 ## Render và kiểm tra
 
 1. Sau khi tự duyệt và lệnh validate thành công, chạy render theo khung đã chọn. Khi dùng hai JSON, chạy validate cho từng JSON trước khi render. Giữ footage và bản xuất trên PC.
@@ -43,4 +73,4 @@ Dùng `16:9` (1920×1080) khi người dùng yêu cầu khung ngang và `9:16` (
    python .claude/skills/rough-cut/rough_cut.py render "input" "output/rough-cut-9x16.mp4" --aspect "9:16" --cuts "output/rough-cut-kept.json"
    python .claude/skills/rough-cut/rough_cut.py render "input" "output/rough-cut-16x9.mp4" --aspect "16:9" --cuts "output/rough-cut-kept.json"
    ```
-2. Kiểm tra MP4 có H.264, đúng kích thước đã chọn, 30 fps, thời lượng phù hợp với tổng các đoạn giữ và track tiếng nếu có đoạn nguồn có tiếng. Kiểm tra điểm nối và bố cục tại các timecode đã đánh dấu nếu có thể xem frame hoặc nghe audio. Trả đường dẫn từng MP4, bản cắt và những chỗ cần người dùng xem lại.
+2. Kiểm tra MP4 có H.264, đúng kích thước đã chọn, 30 fps, thời lượng phù hợp với tổng các đoạn giữ và track tiếng nếu có đoạn nguồn có tiếng. Khi có chữ và hiệu ứng, trích frame tại đầu, giữa và cuối từng đoạn quan trọng để soát dấu tiếng Việt, ngắt dòng, khung an toàn và nhịp hiệu ứng. Trả đường dẫn từng MP4, bản cắt và JSON chữ/hiệu ứng đã dùng.
