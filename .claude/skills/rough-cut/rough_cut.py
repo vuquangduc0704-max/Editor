@@ -1,4 +1,4 @@
-"""Review and render vertical rough cuts with FFmpeg on the local machine."""
+"""Review and render landscape or portrait rough cuts with FFmpeg."""
 import argparse
 import json
 import math
@@ -10,6 +10,8 @@ from pathlib import Path
 
 VIDEO_EXTENSIONS = {".mp4", ".mov", ".m4v", ".mkv", ".webm", ".avi", ".mts", ".m2ts", ".mpeg", ".mpg"}
 FPS = 30
+OUTPUT_SIZES = {"9:16": (1080, 1920), "16:9": (1920, 1080)}
+DEFAULT_ASPECT = "9:16"
 
 
 def run(*arguments, cwd=None):
@@ -131,12 +133,13 @@ def validated_segments(source, cuts_path):
     return segments
 
 
-def render_segment(segment, include_audio, target):
+def render_segment(segment, include_audio, target, size):
     file, video, audio, start, end, x, y = segment
+    width, height = size
     length = f"{end - start:.9f}"
     inputs = ["-ss", str(start), "-i", str(file)]
-    crop = f"crop='min(iw,ih*9/16)':'min(ih,iw*16/9)':'(iw-ow)*{x}':'(ih-oh)*{y}'"
-    filters = f"{crop},scale=1080:1920,setsar=1,fps={FPS},format=yuv420p"
+    crop = f"crop='min(iw,ih*{width}/{height})':'min(ih,iw*{height}/{width})':'(iw-ow)*{x}':'(ih-oh)*{y}'"
+    filters = f"{crop},scale={width}:{height},setsar=1,fps={FPS},format=yuv420p"
     audio_options = ["-an"]
     if include_audio:
         if audio is None:
@@ -152,10 +155,11 @@ def render_segment(segment, include_audio, target):
     probe(target)
 
 
-def render(source, cuts_path, output):
+def render(source, cuts_path, output, aspect=DEFAULT_ASPECT):
     if output.suffix.lower() != ".mp4" or output.exists():
         raise ValueError("Choose a new .mp4 output path.")
     segments = validated_segments(source, cuts_path)
+    size = OUTPUT_SIZES[aspect]
     include_audio = any(segment[2] is not None for segment in segments)
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=output.parent) as folder:
@@ -163,7 +167,7 @@ def render(source, cuts_path, output):
         names = []
         for index, segment in enumerate(segments):
             name = f"segment-{index:06}.mkv"
-            render_segment(segment, include_audio, work / name)
+            render_segment(segment, include_audio, work / name, size)
             names.append(name)
         concat = work / "segments.ffconcat"
         concat.write_text("ffconcat version 1.0\n" + "".join(f"file '{name}'\n" for name in names),
@@ -196,6 +200,9 @@ def main():
             command.add_argument("--min-silence", type=float, default=0.45)
         else:
             command.add_argument("--cuts", required=True, type=Path)
+        if name == "render":
+            command.add_argument("--aspect", choices=OUTPUT_SIZES, default=DEFAULT_ASPECT,
+                                 help="Output aspect ratio (default: %(default)s)")
 
     args = parser.parse_args()
     try:
@@ -208,7 +215,7 @@ def main():
             segments = validated_segments(source, args.cuts)
             print(f"Valid plan: {len(segments)} segment(s), {sum(s[4] - s[3] for s in segments):.3f} seconds.")
         else:
-            render(source, args.cuts, args.output.resolve())
+            render(source, args.cuts, args.output.resolve(), args.aspect)
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
         parser.exit(1, f"rough-cut: {error}\n")
 
