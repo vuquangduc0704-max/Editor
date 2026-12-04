@@ -38,12 +38,19 @@ Mở Claude Code **trong thư mục Editor** (skill nằm ở `.claude\skills\` 
 
 Bỏ video vào `input\`, bản xuất nằm ở `output\`.
 
-## Những thứ KHÔNG có trên GitHub — tự mang sang
-- **API key** (fal.ai, OpenAI, ElevenLabs…): điền vào `OpenMontage\.env` trên máy mới. Chỉ cần khi dùng tạo ảnh/video/giọng bằng AI qua dịch vụ.
+## Gói bí mật: sổ giao thức, trí nhớ Claude, API key
+Repo đang **công khai**, nên các thứ riêng tư được mã hoá AES-256 bằng mật khẩu anh tự đặt rồi mới đưa lên,
+nằm ở `bi-mat\ca-nhan.enc`. Không có mật khẩu thì không ai đọc được. Mật khẩu **không lưu ở đâu cả**: quên là mất.
+
+- **Máy cũ:** điền API key vào `OpenMontage\.env` (nếu có), bấm đúp **`DONG-GOI-BI-MAT.bat`**, đặt mật khẩu (ít nhất 10 ký tự, nên dài),
+  rồi đẩy file `bi-mat\ca-nhan.enc` lên GitHub.
+- **Máy mới:** `CAI-DAT-EDITOR.bat` sẽ hỏi có mở gói không, gõ `Y` rồi nhập mật khẩu. Hoặc bấm đúp **`MO-GOI-BI-MAT.bat`**.
+  Gói đặt `CLAUDE.md`, `giao-thuc-anh-em.md` vào `C:\Users\<tên>\.claude\`, trí nhớ vào `.claude\projects\...\memory\`,
+  API key vào `OpenMontage\.env`. File cũ khác nội dung được giữ bản sao `.bak-<ngày giờ>`.
+- Có thay đổi sổ giao thức / API key: đóng gói lại và đẩy lên bản mới.
+
+## Không có trên GitHub — tự mang sang
 - **Video, ảnh tư liệu, bản xuất** (`input\`, `output\`).
-- **Sổ giao thức và trí nhớ của Claude** (cách xưng hô, các luật anh đã dặn): chép từ máy cũ
-  `C:\Users\<tên>\.claude\CLAUDE.md` và `C:\Users\<tên>\.claude\giao-thuc-anh-em.md`
-  sang cùng chỗ trên máy mới. Trí nhớ riêng nằm ở `C:\Users\<tên>\.claude\projects\...\memory\` — chép theo nếu cần.
 
 ## Gặp lỗi
 - Dòng chữ đỏ `LOI`: chụp màn hình gửi người hỗ trợ, hoặc mở Claude Code trong thư mục Editor và nhờ sửa.

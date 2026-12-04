@@ -141,6 +141,22 @@ git config --global core.longpaths true 2>$null
 foreach ($d in @("input", "output")) { New-Item -ItemType Directory -Force (Join-Path $Repo $d) | Out-Null }
 OK "Da tao thu muc input\ (bo video vao day) va output\ (ban xuat)"
 
+# ---------- 6b. Goi bi mat (so giao thuc, tri nho Claude, API key) ----------
+$Goi = Join-Path $Repo "bi-mat\ca-nhan.enc"
+if (Test-Path $Goi) {
+    Buoc "6b" "Goi bi mat ca nhan (ma hoa)"
+    $tl = Read-Host "  Mo goi bi mat (so giao thuc, tri nho Claude, API key)? (Y/N)"
+    if ($tl -match '^[Yy]') {
+        $moDuoc = $false
+        for ($i = 1; $i -le 3 -and -not $moDuoc; $i++) {
+            powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $Repo "bi-mat.ps1") -MoRa -Repo $Repo
+            $moDuoc = ($LASTEXITCODE -eq 0)
+            if (-not $moDuoc -and $i -lt 3) { Note "Chua mo duoc, thu lai ($i/3)..." }
+        }
+        if ($moDuoc) { OK "Da mo goi bi mat" } else { Loi "Khong mo duoc goi bi mat. Chay lai MO-GOI-BI-MAT.bat sau." }
+    } else { Note "Bo qua. Muon mo sau: bam dup MO-GOI-BI-MAT.bat" }
+}
+
 # ---------- 7. OpenMontage ----------
 $OM = Join-Path $Repo "OpenMontage"
 if ($CoBan) {
