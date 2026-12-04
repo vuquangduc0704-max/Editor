@@ -1,0 +1,51 @@
+# Cài con AI dựng video Editor trên máy mới (Windows 10/11)
+
+## Cách cài
+1. Tải repo về máy, chọn **một** trong hai cách:
+   - Vào https://github.com/vuquangduc0704-max/Editor → nút **Code** → **Download ZIP** → giải nén (ví dụ `D:\Editor`).
+   - Hoặc nếu máy đã có Git: `git clone https://github.com/vuquangduc0704-max/Editor.git D:\Editor`
+     (dùng cách này thì lần sau chạy lại file cài là tự cập nhật bản mới).
+2. Trong thư mục vừa có, bấm đúp **`CAI-DAT-EDITOR.bat`**.
+   - Windows hiện "Windows protected your PC": bấm **More info** → **Run anyway**.
+   - Có hỏi đồng ý (Y/N): gõ `Y` rồi Enter.
+3. Đợi đến khi hiện chữ **XONG** (10–30 phút tuỳ mạng). Đừng tắt cửa sổ giữa chừng.
+4. Mở PowerShell **mới** rồi dán dòng lệnh mà màn hình cài báo, dạng:
+   ```
+   cd "D:\Editor"; claude
+   ```
+5. Lần đầu: đăng nhập tài khoản Claude trên trình duyệt, chọn **Yes, I trust this folder**.
+
+Chỉ cần cắt ghép cơ bản (không dùng OpenMontage đầy đủ) thì cài nhanh hơn:
+`CAI-DAT-EDITOR.bat -CoBan`
+
+## File cài tự làm
+| Bước | Việc |
+|---|---|
+| 1–3 | Kiểm tra winget, cài Git, cài Claude Code và thêm lệnh `claude` vào PATH |
+| 4 | Cài FFmpeg + FFprobe (bản full, có libx264) |
+| 5 | Dùng Python 3.10+ có sẵn hoặc cài Python 3.12 |
+| 6 | Cập nhật mã nguồn từ GitHub, tạo thư mục `input\` và `output\` |
+| 7–9 | Cài Node.js LTS, thư viện Python của OpenMontage (`OpenMontage\.venv`), Piper TTS, Remotion composer |
+| 10 | Tạo `OpenMontage\.env` từ mẫu để anh tự điền API key |
+| cuối | Chạy thử skill rough-cut và nạp công cụ OpenMontage |
+
+Chạy lại file này bao nhiêu lần cũng được: phần nào có rồi thì bỏ qua hoặc cập nhật, `.env` đã có thì giữ nguyên.
+
+## Dùng
+Mở Claude Code **trong thư mục Editor** (skill nằm ở `.claude\skills\` của repo, mở chỗ khác Claude không thấy):
+- `/rough-cut dựng clip trong input thành bản dọc 9:16`
+- `/openmontage-video dựng video từ thư mục D:\Tu lieu\Xe A`
+
+Bỏ video vào `input\`, bản xuất nằm ở `output\`.
+
+## Những thứ KHÔNG có trên GitHub — tự mang sang
+- **API key** (fal.ai, OpenAI, ElevenLabs…): điền vào `OpenMontage\.env` trên máy mới. Chỉ cần khi dùng tạo ảnh/video/giọng bằng AI qua dịch vụ.
+- **Video, ảnh tư liệu, bản xuất** (`input\`, `output\`).
+- **Sổ giao thức và trí nhớ của Claude** (cách xưng hô, các luật anh đã dặn): chép từ máy cũ
+  `C:\Users\<tên>\.claude\CLAUDE.md` và `C:\Users\<tên>\.claude\giao-thuc-anh-em.md`
+  sang cùng chỗ trên máy mới. Trí nhớ riêng nằm ở `C:\Users\<tên>\.claude\projects\...\memory\` — chép theo nếu cần.
+
+## Gặp lỗi
+- Dòng chữ đỏ `LOI`: chụp màn hình gửi người hỗ trợ, hoặc mở Claude Code trong thư mục Editor và nhờ sửa.
+- `claude is not recognized`: đóng PowerShell, mở cửa sổ mới rồi thử lại.
+- Không có winget: mở Microsoft Store, cài **App Installer**, rồi chạy lại.

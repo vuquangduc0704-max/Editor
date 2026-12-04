@@ -1,6 +1,12 @@
 # Editor
 Chỉnh sửa cắt ghép hình ảnh video
 
+## Cài trên máy mới (Windows)
+
+Tải repo (Code → Download ZIP hoặc `git clone`), bấm đúp **`CAI-DAT-EDITOR.bat`**, đợi chữ **XONG**,
+rồi mở Claude Code trong thư mục repo: `cd "<thư mục Editor>"; claude`.
+Chi tiết: [HUONG-DAN-CAI-DAT.md](HUONG-DAN-CAI-DAT.md).
+
 ## OpenMontage
 
 Mở thư mục `Editor-main` trong Codex và gọi `$openmontage-video`. Ví dụ:
