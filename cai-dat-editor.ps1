@@ -184,7 +184,39 @@ if ($CoBan) {
         Note "Cai giong doc offline Piper (khong bat buoc)..."
         & $Venv -m pip install piper-tts -q 2>$null | Out-Host
         if ($LASTEXITCODE -eq 0) { OK "Co Piper TTS" } else { Note "Bo qua Piper (se dung TTS qua dich vu)" }
+        $VgReq = Join-Path $Repo ".claude\skills\video-giai-thich\requirements.txt"
+        if (Test-Path $VgReq) {
+            Note "Cai thu vien skill video-giai-thich (ban do, giong AI, moc tu)..."
+            & $Venv -m pip install -r $VgReq -q | Out-Host
+            if ($LASTEXITCODE -eq 0) { OK "Da cai thu vien video-giai-thich" } else { Loi "pip install video-giai-thich bi loi (xem tren)" }
+        }
     } else { Loi "Khong tao duoc OpenMontage\.venv" }
+
+    Buoc 8b "Blender 4.5 LTS portable (video-giai-thich kieu B - hoat hinh 3D)"
+    $BlRoot = Join-Path $env:LOCALAPPDATA "video-giai-thich"
+    $BlExe = Get-ChildItem $BlRoot -Filter blender.exe -Recurse -Depth 2 -ErrorAction SilentlyContinue | Select-Object -First 1
+    if ($BlExe) { OK ("Da co Blender: " + $BlExe.FullName) }
+    else {
+        try {
+            New-Item -ItemType Directory -Force $BlRoot | Out-Null
+            $BlUrl = "https://download.blender.org/release/Blender4.5/"
+            $ProgressPreference = 'SilentlyContinue'
+            $ls = Invoke-WebRequest $BlUrl -UseBasicParsing -TimeoutSec 60
+            $zip = $ls.Links.href | Where-Object { $_ -match '^blender-4\.5\.(\d+)-windows-x64\.zip$' } |
+                Sort-Object { [int]([regex]::Match($_, '4\.5\.(\d+)').Groups[1].Value) } | Select-Object -Last 1
+            $ver = [regex]::Match($zip, '4\.5\.\d+').Value
+            Note "Tai $zip (~400 MB)..."
+            $zp = Join-Path $BlRoot $zip
+            Invoke-WebRequest ($BlUrl + $zip) -OutFile $zp -UseBasicParsing -TimeoutSec 3600
+            $shaTxt = (Invoke-WebRequest ($BlUrl + "blender-$ver.sha256") -UseBasicParsing -TimeoutSec 60).Content
+            if ($shaTxt -is [byte[]]) { $shaTxt = [Text.Encoding]::UTF8.GetString($shaTxt) }
+            $h = (Get-FileHash $zp -Algorithm SHA256).Hash.ToLower()
+            if ($shaTxt -match "$h\s+$([regex]::Escape($zip))") {
+                Expand-Archive $zp -DestinationPath $BlRoot -Force; Remove-Item $zp
+                OK "Da cai Blender $ver tai $BlRoot"
+            } else { Remove-Item $zp; Loi "Blender tai ve sai ma SHA-256 - da xoa, chay lai sau" }
+        } catch { Loi ("Khong tai duoc Blender: " + $_.Exception.Message) }
+    }
 
     Buoc 9 "Remotion composer (npm install)"
     $Rc = Join-Path $OM "remotion-composer"

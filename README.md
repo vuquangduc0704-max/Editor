@@ -19,3 +19,8 @@ motion graphics và tạo media theo nhà cung cấp dùng mã nguồn trong
 để cài các phụ thuộc cần cho quy trình anh chọn.
 
 Nguồn OpenMontage được nhập từ bản GitHub `2e003e65fa99a0f329478a2c1cdcf26bc481933a`.
+
+## Video giải thích 9:16 (bản đồ số liệu · bản đồ + MC · hoạt hình 3D)
+
+Skill `.claude/skills/video-giai-thich` — gọi `/video-giai-thich` trong Claude Code. Ba kiểu: bản đồ vệ tinh tối + số liệu, bản đồ vùng màu + chỉ số,
+hoạt hình 3D Blender. Tự soạn kịch bản có nguồn, giọng AI tiếng Việt miễn phí, chữ khớp từng từ, -14 LUFS. Ví dụ chạy được ở `examples/`.
