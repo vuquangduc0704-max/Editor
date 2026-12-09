@@ -24,3 +24,9 @@ Nguồn OpenMontage được nhập từ bản GitHub `2e003e65fa99a0f329478a2c1
 
 Skill `.claude/skills/video-giai-thich` — gọi `/video-giai-thich` trong Claude Code. Ba kiểu: bản đồ vệ tinh tối + số liệu, bản đồ vùng màu + chỉ số,
 hoạt hình 3D Blender. Tự soạn kịch bản có nguồn, giọng AI tiếng Việt miễn phí, chữ khớp từng từ, -14 LUFS. Ví dụ chạy được ở `examples/`.
+
+## Âm thanh giọng MC (trong, rõ, sạch ồn)
+
+Skill `.claude/skills/am-thanh-mc` — gọi `/am-thanh-mc`. Tự đo từng file rồi xử lý: lọc tạp âm AI DeepFilterNet theo mức nền ồn, chặn ù điện,
+vá kịch đỉnh/tiếng tách, hạ ồn khoảng nghỉ mềm, EQ thích nghi cho giọng rõ chữ, khử xì, nén 2 tầng, chuẩn độ to; soát ĐẠT/CẦN NGHE LẠI
+kèm ảnh phổ trước/sau và file nghe A/B. Gắn vào bản dựng clip bằng 2 dòng trong `build.py` của dự án (xem SKILL.md).
