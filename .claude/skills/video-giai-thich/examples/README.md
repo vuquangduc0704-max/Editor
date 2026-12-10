@@ -4,7 +4,7 @@
 |---|---|---|---|
 | `c_metro_ban_do/dung_c.py` | C — bản đồ số liệu | Metro số 1 sau một năm chạy | `python dung_c.py --thu` → xem `thu_*.jpg` → `python dung_c.py` |
 | `a_tphcm_moi/dung_a.py` | A — bản đồ vùng + chỉ số | TP.HCM mới sau hợp nhất 1/7/2025 | như trên |
-| `d_vector_2d_thu_duc/` | D — vector 2D giấy kem (10/12/2026) | Một buổi chiều ở Thủ Đức có gì? | `python ../../scripts/giong.py kich_ban.json am --giong vi-VN-HoaiMyNeural --toc +6%` → `python am_thanh.py` → `python dung_thuduc.py --thu` → `python dung_thuduc.py` |
+| `d_vector_2d_thu_duc/` | D — vector 2D giấy kem (10/12/2026) | Một buổi chiều ở Thủ Đức có gì? | `python ../../scripts/giong.py kich_ban.json am --giong vi-VN-HoaiMyNeural --toc +6%` → `python am_thanh.py` → `python dung_thuduc.py --thu` → `python dung_thuduc.py` (v1 vector); `dung_thuduc_v2.py` (bản đồ kiểu Google); `dung_thuduc_v3.py` (bản đồ 2D + 3D, nhà mọc khối, cầu cạn) |
 | `b_hoat_hinh_3d/` | B — hoạt hình 3D | Một chiếc xe, ba câu chuyện | `python -c "…giong.lam_giong(kich_ban.KB, 'am', …)"` → `blender -b -P canh_3d.py [-- --thu]` → `python dung_b.py` |
 
 Mỗi file tự tìm `../../scripts` (bộ máy skill). Giọng sinh vào `am/`, ô vệ tinh cache ở `%LOCALAPPDATA%\video-giai-thich\tiles`.

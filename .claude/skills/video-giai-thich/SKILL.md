@@ -1,6 +1,6 @@
 ﻿---
 name: video-giai-thich
-description: "Dựng video giải thích dọc 9:16 kiểu TikTok/Reels theo 4 phong cách đã học: (C) bản đồ vệ tinh tối nghiêng 3D + số liệu, biểu đồ, thẻ trích báo, phụ đề karaoke; (A) bản đồ vệ tinh màu tự nhiên, vùng tô màu, tiêu đề số tròn cam, thẻ chỉ số có icon, phụ đề trái kiểu MC; (B) hoạt hình 3D Blender tông xanh lá, linh vật, chữ rất to theo từng cụm từ; (D) đồ hoạ vector 2D nền giấy kem, một nét mực biến hình xuyên suốt, thẻ ảnh thật pop up. Tự soạn kịch bản có nguồn, giọng AI tiếng Việt miễn phí, mốc từng từ, nhạc nén theo giọng, -14 LUFS. Dùng khi người dùng nói 'video giải thích', 'video bản đồ', 'bản đồ số liệu', 'kiểu Nhật An / kiểu metro', 'hoạt hình 3D kể chuyện', 'clip kiểu BigBoss demo', hoặc đưa chủ đề địa danh / quy hoạch / số liệu và muốn ra clip dọc."
+description: "Dựng video giải thích dọc 9:16 kiểu TikTok/Reels theo các phong cách đã học: (C) bản đồ vệ tinh tối nghiêng 3D + số liệu, biểu đồ, thẻ trích báo, phụ đề karaoke; (A) bản đồ vệ tinh màu tự nhiên, vùng tô màu, tiêu đề số tròn cam, thẻ chỉ số có icon, phụ đề trái kiểu MC; (B) hoạt hình 3D Blender tông xanh lá, linh vật, chữ rất to theo từng cụm từ; (D) đồ hoạ vector 2D nền giấy kem, một nét mực biến hình xuyên suốt, thẻ ảnh thật pop up; bản đồ kiểu Google Maps kết hợp 2D + 3D (nhà mọc khối, cầu cạn); (E) vệ tinh tối tiêu đề vàng ánh kim, (F) viền vùng neon + checklist, (G) bản đồ xám tối giản phụ đề viền đen. Tự soạn kịch bản có nguồn, giọng AI tiếng Việt miễn phí, mốc từng từ, nhạc nén theo giọng, -14 LUFS. Dùng khi người dùng nói 'video giải thích', 'video bản đồ', 'bản đồ số liệu', 'kiểu Nhật An / kiểu metro', 'hoạt hình 3D kể chuyện', 'clip kiểu BigBoss demo', hoặc đưa chủ đề địa danh / quy hoạch / số liệu và muốn ra clip dọc."
 ---
 
 # Video giải thích 9:16 — bản đồ số liệu · bản đồ + MC · hoạt hình 3D
@@ -68,6 +68,27 @@ Demo đã dựng bằng chính bộ máy này (ví dụ chạy được): `examp
   đường đi xanh dương (66,133,244) viền đậm vẽ dần, thẻ địa điểm (ảnh nhỏ + tên + mô tả), "+ Thêm điểm dừng". Bầu trời khi nghiêng: sáng `(214,226,238)` (`chieu_man(..., troi=)`).
 - Cảnh bay dọc tuyến: camera đặt trên đường đi, `xoay = huong_len(a, b)` để hướng đi luôn chỉ lên trên; tiêu đề mục đặt trên nền trắng để đọc được trên vệ tinh.
 - Vật chuyển động trên mặt đất (tàu chạy theo tuyến metro, chấm xe máy trên xa lộ) vẽ vào `flat` nên nghiêng theo bản đồ. Ví dụ: `examples/d_vector_2d_thu_duc/dung_thuduc_v2.py`.
+
+### Bản đồ kết hợp 2D + 3D — 10/12/2026, anh yêu cầu "kết hợp 2D và 3D hơn nữa ở các đoạn bản đồ"
+- Ví dụ: `examples/d_vector_2d_thu_duc/dung_thuduc_v3.py`. **3D**: nhà dựng khối từ dấu nhà OSM (`building:levels` × 3,3 m, không có thì 6,5–16,5 m theo băm id),
+  chiếu vector hoá (`flat_vec` → `perspectiveTransform`), chiều cao px = mét × px/m tại chỗ × (0,18 + 1,05·nghiêng); vẽ xa → gần, tường sáng theo hướng, mái màu sa bàn trắng,
+  công trình chính tô màu (ga xanh, chợ cam); **mọc lên theo sóng** từ điểm đang kể (trễ theo khoảng cách), hạ xuống khi về bản đồ 2D. Bỏ nhà sát đường chân trời (lơ lửng).
+  Cầu cạn metro nổi trên trụ (~34 m/trụ), tàu chạy trên mặt cầu.
+- **2D**: bản đồ đường phố phẳng ở đoạn mở/kết; ghim, đường đi, nhãn, sticker tròn viền trắng (vẽ bằng bút kiểu D) và thẻ hình vẽ 2D dán trên nền 3D.
+- **Ảnh minh hoạ phải đúng thời điểm hiện tại + đúng địa điểm**: ảnh cũ (vd. chợ chụp 2014) hoặc chụp nơi khác → bỏ, thay bằng hình vẽ 2D/mô hình 3D, báo người dùng xin ảnh mới.
+  Chú thích ảnh ghi năm chụp.
+
+## Kiểu E / F / G — học 3 mẫu TikTok bản đồ (10/12/2026)
+Phân tích: `references/mau-tiktok-ban-do.md`. Lớp đồ hoạ: `scripts/phong_cach_ban_do.py` (mỗi lớp có `.ve(fr, t)` như `lop_chu`).
+
+| Kiểu | Khi nào | Nền | Chữ / đồ hoạ |
+|---|---|---|---|
+| **E** "Sài Gòn trên bản đồ" | lịch sử, địa danh, đổi tên đường | `nen_toi_ve_tinh` (vệ tinh tối khử màu) | `TieuDeHaiTang` (dòng nhỏ trắng + dòng to vàng ánh kim, tên cũ mờ phía sau), `gach_ten_cu`, tuyến vàng dày vẽ dần, `NhanVienThuoc`, ảnh tư liệu nhỏ có năm + nguồn |
+| **F** "Võ Nam" neon | dự án, quy hoạch, tiến độ hạ tầng | vệ tinh tối nhẹ | `vung_neon` + `SoNeon` ("14,01 HA"), `tuyen_neon` mỗi hạng mục một màu (`NEON`), `ChipVang` ("TIN VUI 1/3"), `mo_nen` + `CheckListNeon` |
+| **G** "Fujihome" sáng | so sánh khu vực, chọn chỗ ở, đi lại, clip dài | `nen_sang_toi_gian` / bản đồ xám nhạt, ranh giới đen dày | `TieuDeTraiTren` (chip đen + tiêu đề đen đậm), `PhuDeVienDen` (trắng viền đen, từ khoá vàng), `HopChuThich`, `vong_net_dut`, `dau_x`, `DongHo` |
+
+Luật chung rút ra: một ý = một thay đổi trên bản đồ (không đứng yên > 3 s); tiêu đề đoạn luôn hiện; mã màu nhất quán theo hạng mục; số liệu to đặt ngay trên bản đồ;
+ảnh thật nhỏ có năm + nguồn, ảnh AI ghi "ảnh minh hoạ AI"; nguồn dữ liệu bản đồ chữ nhỏ trên khung; kết bằng câu hỏi tương tác.
 ## Cài đặt
 
 ```
