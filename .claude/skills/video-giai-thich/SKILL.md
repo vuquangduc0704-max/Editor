@@ -76,7 +76,8 @@ Demo đã dựng bằng chính bộ máy này (ví dụ chạy được): `examp
   Cầu cạn metro nổi trên trụ (~34 m/trụ), tàu chạy trên mặt cầu.
 - **2D**: bản đồ đường phố phẳng ở đoạn mở/kết; ghim, đường đi, nhãn, sticker tròn viền trắng (vẽ bằng bút kiểu D) và thẻ hình vẽ 2D dán trên nền 3D.
 - **Ảnh minh hoạ phải đúng thời điểm hiện tại + đúng địa điểm**: ảnh cũ (vd. chợ chụp 2014) hoặc chụp nơi khác → bỏ, thay bằng hình vẽ 2D/mô hình 3D, báo người dùng xin ảnh mới.
-  Chú thích ảnh ghi năm chụp.
+  Chú thích ảnh ghi năm chụp. Đoạn cần nhiều ảnh thật (vd. chợ): thẻ ảnh lớn zoom chậm (`the_kb`, Ken Burns) lia đúng chi tiết lời đang nói
+  (vòm cửa → đỉnh mái nhọn, có vòng đánh dấu + chip), tối nền 3D 30 % khi ảnh nổi; đoạn "từ xa | lại gần" ghép đôi 2 thẻ nghiêng ±3°; nhãn/sticker 2D bật theo từng chữ.
 
 ## Kiểu E / F / G — học 3 mẫu TikTok bản đồ (10/12/2026)
 Phân tích: `references/mau-tiktok-ban-do.md`. Lớp đồ hoạ: `scripts/phong_cach_ban_do.py` (mỗi lớp có `.ve(fr, t)` như `lop_chu`).

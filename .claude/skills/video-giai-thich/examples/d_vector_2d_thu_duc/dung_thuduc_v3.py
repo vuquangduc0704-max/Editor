@@ -214,6 +214,118 @@ def the_ben_trong(t, ten="Bên trong: cân, giỏ rau, bàn tay", rong=820, buoc
     return V.obj(("v3bt", tq, ten, rong), mk)
 
 
+# ---------------------------------------------------------------- đoạn chợ: ảnh thật (anh yêu cầu thêm ảnh thực tế, 10/12/2026)
+NG_MT = "Ảnh 04/2014 · Bùi Thụy Đào Nguyên · Wikimedia Commons · CC BY-SA 3.0"
+NG_SAP = "Ảnh 01/2014 · Richard Allaway · Flickr · CC BY 2.0"
+_ANH = {}
+
+
+def _anh_goc(ten, rong_max=1800):
+    if ten not in _ANH:
+        from PIL import Image
+        a = Image.open(D / "anh" / f"{ten}.jpg").convert("RGB"); a.thumbnail((rong_max, rong_max), Image.LANCZOS)
+        _ANH[ten] = np.asarray(a)
+    return _ANH[ten]
+
+
+def the_kb(ten, rong, cao, cx, cy, z, chu, nguon, goc=0.0):
+    """Thẻ ảnh thật có zoom chậm (Ken Burns): cửa sổ cắt tâm (cx, cy) phân số, phóng z; khung trắng + chú thích + nguồn."""
+    from PIL import Image, ImageDraw
+    L = V.S()["L"]; a = _anh_goc(ten); h, w = a.shape[:2]
+    ar = rong / cao
+    cw = min(w, h * ar) / z; ch = cw / ar
+    x0 = float(np.clip(cx * w - cw / 2, 0, w - cw)); y0 = float(np.clip(cy * h - ch / 2, 0, h - ch))
+    M_ = np.float32([[rong / cw, 0, -x0 * rong / cw], [0, cao / ch, -y0 * cao / ch]])
+    img = cv2.warpAffine(a, M_, (rong, cao), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    b = 18; out = Image.new("RGBA", (rong + 2 * b, cao + b + 100), (255, 255, 255, 255)); out.paste(Image.fromarray(img), (b, b))
+    m = Image.new("L", out.size); ImageDraw.Draw(m).rounded_rectangle((0, 0, out.width - 1, out.height - 1), 26, fill=255); out.putalpha(m)
+    d = ImageDraw.Draw(out)
+    d.text((b + 6, cao + b + 12), chu, font=L.font(L.F_DEN, 36), fill=V.MUC + (255,))
+    d.text((b + 6, cao + b + 62), nguon, font=L.font(L.F_DAM, 22), fill=(120, 118, 110, 255))
+    if goc: out = out.rotate(goc, Image.BICUBIC, expand=True)
+    return L.np_rgba(L.bong(out, 14, 0.4, 10)), (x0, y0, cw, ch, w, h, b)
+
+
+def _diem_tren_the(info, px, py, rong, cao, X, Y, the_w, the_h):
+    """Đổi điểm ảnh gốc (phân số) → toạ độ màn hình của thẻ đặt tâm (X, Y)."""
+    x0, y0, cw, ch, w, h, b = info
+    u = (px * w - x0) / cw * rong + b; v = (py * h - y0) / ch * cao + b
+    return X - the_w / 2 + u, Y - the_h / 2 + v
+
+
+def doan_cho(fr, t):
+    """Bố cục đoạn chợ (c1–c6), ảnh thật làm chính, hình vẽ 2D làm điểm nhấn:
+    c1 thẻ địa điểm có ảnh mặt tiền → c2–c4 ảnh mặt tiền lớn: toàn cảnh → zoom vào vòm cửa (đánh dấu đỉnh nhọn) → lùi ra "từ xa"
+    → c5 ảnh sạp chợ, nhãn cân / giỏ rau / bàn tay bật theo lời → c6 ghép đôi "Từ xa | Lại gần"."""
+    L = V.S()["L"]; pop = V.pop
+    # c1: thẻ địa điểm
+    tc1 = t_tu("c1", "chợ") - 0.1
+    fr = pop(fr, M.obj("tdd_cho", lambda: M.the_dia_diem("Chợ Thủ Đức", ["Đường Kha Vạn Cân · Thủ Đức", "Ảnh 04/2014 · Bùi Thụy Đào Nguyên · CC BY-SA 3.0"], "cho_mat_tien")), W / 2, 1400, t - tc1, ts("c2") - tc1 - 0.15)
+    # c2–c4: ảnh mặt tiền lớn, zoom chậm
+    t2, t3, t4, t4e = ts("c2") - 0.05, ts("c3"), ts("c4"), te("c4") + 0.15
+    if t2 - 0.01 < t < t4e + 0.31:
+        tz_in, tz_out = t_tu("c3", "vòm") - 0.3, t4 - 0.1
+        u_in = ez((t - tz_in) / 1.2); u_out = ez((t - tz_out) / 1.2); u_up = ez((t - (t_tu("c3", "nhọn") - 0.35)) / 0.9)
+        k = u_in * (1 - u_out)
+        z = 1.0 + 0.06 * cl((t - t2) / 3) + (0.8 - 0.2 * u_up) * k            # vòm cửa (z 1,8) → lia lên đỉnh mái nhọn (z 1,6)
+        cx = 0.5 + (0.507 - 0.5) * k; cy = 0.5 + (0.62 + (0.33 - 0.62) * u_up - 0.5) * k
+        rong, cao = 940, 640
+        chu = "Từ xa: nhận ra chợ nhờ dáng cửa" if t > t4 - 0.1 else "Đỉnh mái nhọn phía trên vòm cửa" if t > t_tu("c3", "nhọn") else "Vòm cửa cao" if t > tz_in + 0.3 else "Chợ Thủ Đức nhìn từ đường Kha Vạn Cân"
+        im, info = the_kb("cho_mat_tien", rong, cao, cx, cy, z, chu, NG_MT)
+        X, Y = W / 2, 960
+        if t > t2 + 0.2: fr = fr * (1 - 0.3 * cl((t - t2) / 0.4) * (1 - cl((t - t4e) / 0.3)))   # tối nền 3D cho ảnh nổi
+        fr = pop(fr, im, X, Y, t - t2, t4e - t2)
+        # đánh dấu đỉnh vòm nhọn đúng lúc đọc "nhọn ở đỉnh"
+        tn = t_tu("c3", "nhọn") - 0.1
+        if tn < t < t4 + 0.35:
+            a = cl((t - tn) / 0.3) * (1 - cl((t - (t4 + 0.05)) / 0.3))
+            x, y = _diem_tren_the(info, 0.503, 0.215, rong, cao, X, Y, im.shape[1], im.shape[0])
+            r = 26 + 6 * math.sin((t - tn) * 6)
+            if a > 0.05: cv2.circle(fr, (int(x), int(y)), int(r), (255, 140, 40), max(1, int(7 * a)), cv2.LINE_AA)
+            fr = pop(fr, M.obj("chip_nhon", lambda: V.nhan_chip("ĐỈNH NHỌN", V.CAM, V.TRANG, 32)), x + 190, y + 90, t - tn, t4 + 0.05 - tn)
+        fr = pop(fr, M.obj("chip_vom", lambda: V.nhan_chip("VÒM CỬA CAO", V.DO, V.TRANG, 34)), 250, 610, t - (t_tu("c3", "vòm") - 0.05), t4 - t_tu("c3", "vòm") - 0.35)
+        fr = pop(fr, M.obj("chip_tuxa", lambda: V.nhan_chip("TỪ XA", V.MUC, V.TRANG, 36)), 190, 610, t - (t4 - 0.05), t4e - t4)
+    # c5: ảnh sạp chợ thật + nhãn bật theo lời
+    t5, t5e = t_tu("c5", "lại") - 0.05, te("c5") + 0.15
+    if t5 - 0.01 < t < t5e + 0.31:
+        z = 1.0 + 0.12 * cl((t - t5) / (t5e - t5))
+        im, info = the_kb("cho_sap", 760, 560, 0.55, 0.55, z, "Lại gần: sạp hàng, cái cân, giỏ rau", NG_SAP + " · ảnh minh hoạ", 1.5)
+        fr = fr * (1 - 0.3 * cl((t - t5) / 0.4) * (1 - cl((t - t5e) / 0.3)))
+        fr = pop(fr, im, W / 2, 930, t - t5, t5e - t5)
+        for k, (tu, ten, x, y, mau) in enumerate((("cân", "Cái cân", 250, 1330, V.CAM), ("giỏ", "Giỏ rau", 540, 1360, V.XANH), ("bàn", "Bàn tay lựa đồ", 830, 1330, V.DO))):
+            tk = t_tu("c5", tu) - 0.12
+            fr = pop(fr, M.obj(("chip5", ten), lambda ten=ten, mau=mau: V.nhan_chip(ten, mau, V.TRANG, 34)), x, y, t - tk, t5e - tk)
+        fr = pop(fr, sticker_can(), 170, 560, t - (t_tu("c5", "cân") - 0.12), t5e - t_tu("c5", "cân"))
+        fr = pop(fr, sticker_gio(), 910, 560, t - (t_tu("c5", "giỏ") - 0.12), t5e - t_tu("c5", "giỏ"))
+    # c6: ghép đôi Từ xa | Lại gần
+    t6 = ts("c6") - 0.05; dai6 = te("c6") - ts("c6") + 0.6
+    if t6 - 0.01 < t < t6 + dai6 + 0.31:
+        fr = fr * (1 - 0.3 * cl((t - t6) / 0.4))
+        a1, _ = M.obj("c6a", lambda: the_kb("cho_mat_tien", 440, 520, 0.5, 0.55, 1.15, "Từ xa: vòm cửa", "Ảnh 04/2014 · CC BY-SA 3.0", -3))
+        a2, _ = M.obj("c6b", lambda: the_kb("cho_sap", 440, 520, 0.55, 0.55, 1.05, "Lại gần: sạp hàng", "Ảnh 01/2014 · CC BY 2.0", 3))
+        fr = pop(fr, a1, 300, 960, t - t6, dai6)
+        fr = pop(fr, a2, 790, 1000, t - t6 - 0.3, dai6 - 0.3)
+        fr = pop(fr, M.obj("c6_chu", lambda: V.nhan_chip("Hai khoảng cách · hai nét riêng", V.MUC, V.TRANG, 36)), W / 2, 1400, t - t_tu("c6", "hai", 2) + 0.1, 99)
+    return fr
+
+
+def _sticker_ve(key, ham):
+    def mk():
+        img = _giay(); v = V.Ve(img, V.Cam(540, 960, 1.0)); ham(v)
+        cr = img[760:1160, 340:740]
+        from PIL import Image, ImageDraw
+        L = V.S()["L"]; im = Image.fromarray(cr).convert("RGBA")
+        m = Image.new("L", (400, 400)); ImageDraw.Draw(m).ellipse((8, 8, 392, 392), fill=255); im.putalpha(m)
+        ring = Image.new("RGBA", (400, 400)); ImageDraw.Draw(ring).ellipse((8, 8, 392, 392), outline=(255, 255, 255, 255), width=14)
+        im.alpha_composite(ring); im = im.resize((200, 200), Image.LANCZOS)
+        return L.np_rgba(L.bong(im, 12, 0.4, 8))
+    return V.obj(("v3st2", key), mk)
+
+
+def sticker_can(): return _sticker_ve("can", lambda v: V.can(v, 540, 1110, 1.0, 0.0))
+def sticker_gio(): return _sticker_ve("gio", lambda v: V.gio(v, 540, 1100, 1.25))
+
+
 # ---------------------------------------------------------------- khung hình
 def ve_khung(t):
     s = M.S(); B, L = s["B"], V.S()["L"]
@@ -314,14 +426,7 @@ def ve_khung(t):
     if t_c - 0.1 < t < k1:
         fr = pop(fr, M.obj("td3", lambda: M.tieu_de_nen("3", "Những vòm cửa chợ Thủ Đức")), W / 2, 200, t - (t_c - 0.1), k1 - t_c)
         fr = pop(fr, M.obj("chip_cho", lambda: V.nhan_chip("Chợ Thủ Đức · Kha Vạn Cân", V.DO, V.TRANG, 38)), W / 2, 330, t - t_tu("c1", "kha"), k1 - t_tu("c1", "kha") - 0.2)
-        t3 = t_tu("c3", "những") - 0.1
-        hl = ez((t - t_tu("c3", "nhọn") + 0.1) / 0.5) * (1 - ez((t - te("c3") - 0.6) / 0.6))
-        fr = pop(fr, the_mat_tien(hl), W / 2, 1010, t - t3, te("c4") - t3 + 0.1)
-        t5 = t_tu("c5", "lại") - 0.05
-        fr = pop(fr, the_ben_trong(t), W / 2, 1010, t - t5, te("c5") - t5 + 0.15)
-        tc6 = ts("c6") - 0.05; dai6 = te("c6") - ts("c6") + 0.6
-        fr = pop(fr, the_mat_tien(0.0, "Từ xa: dáng vòm cửa", 430), 300, 900, t - tc6, dai6)
-        fr = pop(fr, the_ben_trong(te("c5") + 2, "Lại gần: sạp hàng", 430, 99), 780, 1180, t - tc6 - 0.35, dai6 - 0.35)
+        fr = doan_cho(fr, t)
     if t > k1:
         fr = pop(fr, M.obj("td4", lambda: M.tieu_de_nen("4", "Điểm thứ tư")), W / 2, 200, t - (k1 + 0.6), 99)
         x, y = P(s["CA"])
@@ -350,5 +455,5 @@ if __name__ == "__main__":
             cv2.imwrite(str(D / "thu" / f"v3_{k:02d}_{tt:05.1f}.jpg"), cv2.cvtColor(np.clip(ve_khung(tt), 0, 255).astype(np.uint8), cv2.COLOR_RGB2BGR))
             print(k, f"{tt:.1f}s", f"{time.time() - t0:.2f}s", flush=True)
         sys.exit()
-    dung.xuat(__file__, "ve_khung", dai=moc["dai"], ra=D.parent / "ThuDuc_mot_buoi_chieu_v3_2D3D.mp4",
-              giong=D / "am" / "giong_sfx.wav", nhac=D / "nhac.mp3", nhac_db=-22, so_tien_trinh=10)
+    dung.xuat(__file__, "ve_khung", dai=moc["dai"], ra=D.parent / "ThuDuc_mot_buoi_chieu_v4_cho_anh_that.mp4",
+              giong=D / "am" / "giong_sfx.wav", nhac=r"D:\Clip Ai\assets\music\_downloaded\mixkit_sounds_good_1077.mp3", nhac_db=-22, so_tien_trinh=10)
