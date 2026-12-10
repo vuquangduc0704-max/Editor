@@ -1,6 +1,6 @@
----
+﻿---
 name: video-giai-thich
-description: "Dựng video giải thích dọc 9:16 kiểu TikTok/Reels theo 3 phong cách đã học: (C) bản đồ vệ tinh tối nghiêng 3D + số liệu, biểu đồ, thẻ trích báo, phụ đề karaoke; (A) bản đồ vệ tinh màu tự nhiên, vùng tô màu, tiêu đề số tròn cam, thẻ chỉ số có icon, phụ đề trái kiểu MC; (B) hoạt hình 3D Blender tông xanh lá, linh vật, chữ rất to theo từng cụm từ. Tự soạn kịch bản có nguồn, giọng AI tiếng Việt miễn phí, mốc từng từ, nhạc nén theo giọng, -14 LUFS. Dùng khi người dùng nói 'video giải thích', 'video bản đồ', 'bản đồ số liệu', 'kiểu Nhật An / kiểu metro', 'hoạt hình 3D kể chuyện', 'clip kiểu BigBoss demo', hoặc đưa chủ đề địa danh / quy hoạch / số liệu và muốn ra clip dọc."
+description: "Dựng video giải thích dọc 9:16 kiểu TikTok/Reels theo 4 phong cách đã học: (C) bản đồ vệ tinh tối nghiêng 3D + số liệu, biểu đồ, thẻ trích báo, phụ đề karaoke; (A) bản đồ vệ tinh màu tự nhiên, vùng tô màu, tiêu đề số tròn cam, thẻ chỉ số có icon, phụ đề trái kiểu MC; (B) hoạt hình 3D Blender tông xanh lá, linh vật, chữ rất to theo từng cụm từ; (D) đồ hoạ vector 2D nền giấy kem, một nét mực biến hình xuyên suốt, thẻ ảnh thật pop up. Tự soạn kịch bản có nguồn, giọng AI tiếng Việt miễn phí, mốc từng từ, nhạc nén theo giọng, -14 LUFS. Dùng khi người dùng nói 'video giải thích', 'video bản đồ', 'bản đồ số liệu', 'kiểu Nhật An / kiểu metro', 'hoạt hình 3D kể chuyện', 'clip kiểu BigBoss demo', hoặc đưa chủ đề địa danh / quy hoạch / số liệu và muốn ra clip dọc."
 ---
 
 # Video giải thích 9:16 — bản đồ số liệu · bản đồ + MC · hoạt hình 3D
@@ -14,6 +14,7 @@ Demo đã dựng bằng chính bộ máy này (ví dụ chạy được): `examp
 |---|---|---|---|
 | **C — bản đồ số liệu** | địa danh, quy hoạch, BĐS, hạ tầng, có nhiều con số | vệ tinh Esri **tối, khử màu**, nghiêng 3D, mây bay vào, vùng tô/khối nổi, tuyến phát sáng, ghim | tiêu đề 2 dòng giữa trên (trắng + vàng), chip ngày, tên kênh, thẻ số navy, biểu đồ cột, thẻ trích báo, phụ đề karaoke vàng từ khoá |
 | **A — bản đồ + MC** | so sánh vùng, sáp nhập, tuyến đường; có/không có MC | vệ tinh **màu tự nhiên**, vùng tô màu đậm viền trắng, tuyến vẽ dần; xen MC/flycam nếu có | tiêu đề **số tròn cam** ①②③ + hàng chỉ số, thẻ chỉ số icon nền xanh chanh, phụ đề trái có vạch vàng |
+| **D — vector 2D giấy kem** | kể chuyện địa điểm/trải nghiệm, kịch bản yêu cầu "đồ hoạ vector", không có quay thực tế | nền giấy kem có vân, biểu tượng phẳng viền mực + bóng giấy, **một nét mực xuyên suốt biến hình** qua các cảnh (vd. ray → que xiên → vòm cửa), camera 2D phóng/thu; ảnh thật chỉ làm **thẻ polaroid pop up** có ghi tác giả + giấy phép | tiêu đề mục số tròn cam hiện **trước** phụ đề, phụ đề tối đa 2 dòng nền trắng (chữ đang đọc tô cam), bong bóng tin nhắn, chip nhãn địa điểm, câu hỏi kết khối mực |
 | **B — hoạt hình 3D** | ý tưởng, tư duy, so sánh khái niệm, kể chuyện ngắn 30–40 s | Blender EEVEE: linh vật đầu tròn mũ vàng, vật thể trên bệ phát sáng, tông xanh lá tối, đèn treo | chữ **rất to** in hoa giữa dưới theo từng cụm 1–2 từ, chip nhãn ("HƯỚNG 1"), tiêu đề màu phía trên, cắt cảnh 2–4 s |
 
 ## Quy trình (em tự làm hết, chỉ hỏi khi thiếu chủ đề)
@@ -45,6 +46,18 @@ Demo đã dựng bằng chính bộ máy này (ví dụ chạy được): `examp
 - Chữ 3D trong Blender: font phải đủ dấu tiếng Việt (Georgia thiếu "Ớ" → ra ô vuông). Dùng Arial / Times New Roman / Be Vietnam Pro; soát ảnh thử trước khi render cả cảnh.
 - Ghép "3 hướng" thành 3 cột: render dư đuôi các cảnh hướng 1–3 (`DUOI`) để cột nào cũng chuyển động.
 - Blender trên ổ D từng hỏng file (lỗi NTFS) → dùng bản portable ở `%LOCALAPPDATA%\video-giai-thich\blender-4.5.x-windows-x64` (tải từ download.blender.org, so SHA-256).
+
+## Kiểu D — vector 2D (học khi dựng clip Thủ Đức, 10/12/2026)
+
+- Khung mẫu: `examples/d_vector_2d_thu_duc/dung_thuduc.py` — lớp `Cam` 2D (điểm giữa + phóng, `Cam.tron` nội suy log), bút `Ve` vẽ qua camera bằng OpenCV `LINE_AA` + `shift=4`,
+  mỗi hình có bóng giấy lệch (7, 9); biểu tượng dựng bằng hàm (toa tàu, que xiên cá viên, giỏ, xe máy, ly nước, cân, bàn tay, vòm nhọn).
+- **Nét biến hình**: lấy mẫu 2 đường cùng số điểm rồi nội suy (ray ngang → que xiên; que gập đôi → vòm nhọn chân trái–đỉnh–chân phải). Trước khi biến, làm mờ mọi thứ khác 0,5 s để chỉ còn nét đó.
+- Chuyển cảnh: phóng sát vào biểu tượng (z≈7) rồi hoà 0,3 s sang cảnh sau đang thu từ z 1,35 → 1; cảnh kết thu ngược về sơ đồ mở đầu (vòng tròn câu chuyện).
+- Mốc hình theo **từng chữ** (`t_tu(câu, chữ, lần)`): biểu tượng bật đúng lúc chữ được đọc. Chuyển cảnh chỉ bắt đầu **sau** khi câu cuối của mục đọc xong.
+- Thẻ ảnh thật: Wikimedia Commons (CC0 / CC BY / CC BY-SA), dòng tác giả + giấy phép in ngay trên thẻ; ảnh không chụp đúng địa điểm ghi "(ảnh minh hoạ)". API Commons giới hạn tần suất → nghỉ 3–4 s giữa các lần tải.
+- Hiệu ứng âm tự tổng hợp bằng numpy (`am_thanh.py`): tàu, xèo dầu, xe máy, chợ, chuông 2 nốt, "pốp" khi bật biểu tượng → trộn vào giọng trước khi `dung.xuat`.
+- Edge TTS tiếng Việt chỉ có 2 giọng (HoaiMy, NamMinh), đều giọng Bắc — kịch bản đòi giọng miền Nam thì báo người dùng.
+- Dữ liệu OSM vùng nhỏ: Overpass hay lỗi → dùng API chính thức `api.openstreetmap.org/api/0.6/map?bbox=...` (vùng < 0,25 độ²).
 
 ## Cài đặt
 

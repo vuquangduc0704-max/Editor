@@ -113,7 +113,7 @@ def _moc_chu(wav, chu, dai):
 
 def lam_giong(kich_ban, thu_muc, giong=GIONG_NAM, toc="+8%", lap=False):
     thu_muc = Path(thu_muc); tam = thu_muc / "_giong"; tam.mkdir(parents=True, exist_ok=True)
-    kb = json.loads(Path(kich_ban).read_text(encoding="utf-8")) if not isinstance(kich_ban, dict) else kich_ban
+    kb = json.loads(Path(kich_ban).read_text(encoding="utf-8-sig")) if not isinstance(kich_ban, dict) else kich_ban
     cau = kb["cau"]; ds = []; t = 0.25; out = []
     for i, c in enumerate(cau):
         mp3 = tam / f"{i:03d}_{c['id']}.mp3"; wav = mp3.with_suffix(".wav")

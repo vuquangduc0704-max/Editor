@@ -1,9 +1,10 @@
-# Ví dụ — 3 demo đã dựng (08/12/2026)
+﻿# Ví dụ — 3 demo đã dựng (08/12/2026)
 
 | Thư mục | Kiểu | Chủ đề | Lệnh |
 |---|---|---|---|
 | `c_metro_ban_do/dung_c.py` | C — bản đồ số liệu | Metro số 1 sau một năm chạy | `python dung_c.py --thu` → xem `thu_*.jpg` → `python dung_c.py` |
 | `a_tphcm_moi/dung_a.py` | A — bản đồ vùng + chỉ số | TP.HCM mới sau hợp nhất 1/7/2025 | như trên |
+| `d_vector_2d_thu_duc/` | D — vector 2D giấy kem (10/12/2026) | Một buổi chiều ở Thủ Đức có gì? | `python ../../scripts/giong.py kich_ban.json am --giong vi-VN-HoaiMyNeural --toc +6%` → `python am_thanh.py` → `python dung_thuduc.py --thu` → `python dung_thuduc.py` |
 | `b_hoat_hinh_3d/` | B — hoạt hình 3D | Một chiếc xe, ba câu chuyện | `python -c "…giong.lam_giong(kich_ban.KB, 'am', …)"` → `blender -b -P canh_3d.py [-- --thu]` → `python dung_b.py` |
 
 Mỗi file tự tìm `../../scripts` (bộ máy skill). Giọng sinh vào `am/`, ô vệ tinh cache ở `%LOCALAPPDATA%\video-giai-thich\tiles`.
@@ -15,3 +16,5 @@ Hai file lớn không kèm repo, tải lại khi chạy demo A:
 - `vn_adm1_cu.geojson` — geoBoundaries VNM ADM1 simplified (https://github.com/wmgeolab/geoBoundaries/raw/main/releaseData/gbOpen/VNM/ADM1/geoBoundaries-VNM-ADM1_simplified.geojson)
 
 Số liệu và nguồn ghi trong docstring đầu mỗi file dựng.
+
+Kiểu D: ảnh thẻ pop up đặt trong `anh/` (tải từ Wikimedia Commons theo danh sách trong docstring, không kèm repo); nhạc đặt `nhac.mp3` (Mixkit "Sounds Good").

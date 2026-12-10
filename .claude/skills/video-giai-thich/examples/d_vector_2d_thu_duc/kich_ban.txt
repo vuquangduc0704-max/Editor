@@ -1,0 +1,32 @@
+﻿Một buổi chiều ở Thủ Đức có gì?
+Kịch bản dựng bằng Claude Code · Video dọc 9:16 · 90 giây
+
+
+Yêu cầu dựng
+Xuất MP4 1080 × 1920, 30 fps. Tạo toàn bộ hình bằng đồ họa vector 2D, chữ động và chuyển động camera trong khung hình. Dùng một nét vẽ xuyên suốt: đường ray ở ga biến thành xiên cá viên, rồi uốn thành vòm cửa chợ. Ba điểm trên sơ đồ chỉ minh họa thứ tự kể chuyện.
+Tạo giọng đọc tiếng Việt bằng TTS nếu môi trường có hỗ trợ, ưu tiên giọng miền Nam tự nhiên. Hiển thị phụ đề từ lời đọc, tối đa hai dòng mỗi nhịp. Nếu thiếu TTS, dùng chính phụ đề để kể chuyện trên nền âm thanh tự tổng hợp. Chữ tiêu đề xuất hiện trước phụ đề để dễ đọc trên điện thoại.
+
+
+00–10 giây | Hẹn ở đâu?
+Lời đọc: “Có người hẹn ở ga Thủ Đức. Có người nghe tới Thủ Đức là thèm cá viên chiên trên đường Võ Văn Ngân. Còn bạn, nhắc tới Thủ Đức là nhớ chỗ nào?”
+Hình và âm: Trên nền giấy màu kem, ba biểu tượng lần lượt bật lên theo lời đọc: toa tàu, xiên cá viên, giỏ đi chợ. Một đường mực nối chúng lại. Hiện tiêu đề “Một chiều ở quận Thủ Đức cũ” rồi phóng vào toa tàu.
+
+
+10–29 giây | Ga Thủ Đức
+Lời đọc: “Bắt đầu ở ga Thủ Đức trên tuyến metro số 1. Nhìn từ cầu bộ hành, điều thú vị nhất là thấy hai dòng người đi ngang qua nhau ở hai độ cao. Bên dưới, xe máy nối đuôi nhau. Phía trên, đoàn tàu lướt vào ga. Nếu hẹn bạn ở đây, chắc phải nhắn thêm: gặp trên cầu hay dưới đường?”
+Hình và âm: Dựng khung hình hai tầng. Cho các biểu tượng xe chạy ở tầng dưới rồi mới đưa tàu vào tầng trên. Hiện nhãn “Ga Thủ Đức”. Kết bằng hai nốt chuông điện tử tự tạo.
+
+
+29–50 giây | Phố sinh viên Võ Văn Ngân
+Lời đọc: “Từ ga về phía chợ là đường Võ Văn Ngân. Muốn hình dung một buổi chiều ở đây, cứ bắt đầu bằng câu quen nhất lúc tan học: ‘Ăn gì rồi về không?’. Một bạn gọi cá viên, một bạn lấy thêm ly nước. Quán ăn quanh trường thành chỗ hẹn của cả nhóm, nhiều khi chỉ vì đứa nào cũng muốn ngồi thêm chút nữa.”
+Hình và âm: Hai đường ray thu nhỏ thành hai que xiên. Cá viên lần lượt trượt vào que. Mở rộng khung thành mặt bàn với vài ly nước và bong bóng tin nhắn “Ăn gì rồi về không?”. Thêm tiếng xèo ngắn bằng nhiễu âm nhỏ dần.
+
+
+50–74 giây | Những vòm cửa chợ Thủ Đức
+Lời đọc: “Xuống tới đường Kha Vạn Cân là chợ Thủ Đức. Trước khi nhìn vào các sạp hàng, thử nhìn lên mặt chợ một chút. Bạn sẽ thấy những vòm cửa cao, nhọn ở đỉnh. Từ xa, mình nhận ra chợ nhờ dáng cửa ấy. Lại gần, sự chú ý chuyển sang cái cân, giỏ rau, bàn tay đang lựa đồ cho bữa chiều. Một nơi mà nhìn ở hai khoảng cách lại thấy hai nét rất riêng.”
+Hình và âm: Uốn nét xiên thành vòm nhọn, nhân thành dãy cửa cách điệu rồi đẩy khung hình qua một vòm. Bên trong, lần lượt hiện giỏ rau, kim cân lay nhẹ và bàn tay nhấc giỏ. Giữ nhãn “Chợ Thủ Đức · Kha Vạn Cân”.
+
+
+74–90 giây | Điểm thứ tư
+Lời đọc: “Một buổi chiều đi từ ga xuống chợ, có khi thứ nhớ lâu nhất lại là câu ‘ăn gì rồi về’ của đám bạn trên đường Võ Văn Ngân. Nếu dẫn một người mới tới Thủ Đức lần đầu, bạn sẽ thêm chỗ nào vào hành trình này?”
+Hình và âm: Thu khung hình về sơ đồ ba điểm đầu video. Nét mực kéo tiếp tới một chấm trống. Hiện câu “Điểm thứ tư của bạn ở đâu?” và giữ hai giây cuối để người xem đọc.

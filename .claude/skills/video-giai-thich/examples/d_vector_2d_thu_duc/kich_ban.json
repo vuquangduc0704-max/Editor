@@ -1,0 +1,22 @@
+﻿{"cau": [
+ {"id": "h1", "chu": "Có người hẹn ở ga Thủ Đức.", "nghi": 0.35},
+ {"id": "h2", "chu": "Có người nghe tới Thủ Đức là thèm cá viên chiên trên đường Võ Văn Ngân.", "nghi": 0.35},
+ {"id": "h3", "chu": "Còn bạn, nhắc tới Thủ Đức là nhớ chỗ nào?", "nghi": 1.5},
+ {"id": "g1", "chu": "Bắt đầu ở ga Thủ Đức trên tuyến metro số 1.", "nghi": 0.35},
+ {"id": "g2", "chu": "Nhìn từ cầu bộ hành, điều thú vị nhất là thấy hai dòng người đi ngang qua nhau ở hai độ cao.", "nghi": 0.35},
+ {"id": "g3", "chu": "Bên dưới, xe máy nối đuôi nhau.", "nghi": 0.3},
+ {"id": "g4", "chu": "Phía trên, đoàn tàu lướt vào ga.", "nghi": 0.4},
+ {"id": "g5", "chu": "Nếu hẹn bạn ở đây, chắc phải nhắn thêm: gặp trên cầu hay dưới đường?", "nghi": 1.4},
+ {"id": "v1", "chu": "Từ ga về phía chợ là đường Võ Văn Ngân.", "nghi": 0.35},
+ {"id": "v2", "chu": "Muốn hình dung một buổi chiều ở đây, cứ bắt đầu bằng câu quen nhất lúc tan học: “Ăn gì rồi về không?”", "nghi": 0.4},
+ {"id": "v3", "chu": "Một bạn gọi cá viên, một bạn lấy thêm ly nước.", "nghi": 0.3},
+ {"id": "v4", "chu": "Quán ăn quanh trường thành chỗ hẹn của cả nhóm, nhiều khi chỉ vì đứa nào cũng muốn ngồi thêm chút nữa.", "nghi": 1.1},
+ {"id": "c1", "chu": "Xuống tới đường Kha Vạn Cân là chợ Thủ Đức.", "nghi": 0.35},
+ {"id": "c2", "chu": "Trước khi nhìn vào các sạp hàng, thử nhìn lên mặt chợ một chút.", "nghi": 0.3},
+ {"id": "c3", "chu": "Bạn sẽ thấy những vòm cửa cao, nhọn ở đỉnh.", "nghi": 0.35},
+ {"id": "c4", "chu": "Từ xa, mình nhận ra chợ nhờ dáng cửa ấy.", "nghi": 0.35},
+ {"id": "c5", "chu": "Lại gần, sự chú ý chuyển sang cái cân, giỏ rau, bàn tay đang lựa đồ cho bữa chiều.", "nghi": 0.35},
+ {"id": "c6", "chu": "Một nơi mà nhìn ở hai khoảng cách lại thấy hai nét rất riêng.", "nghi": 1.1},
+ {"id": "k1", "chu": "Một buổi chiều đi từ ga xuống chợ, có khi thứ nhớ lâu nhất lại là câu “ăn gì rồi về” của đám bạn trên đường Võ Văn Ngân.", "nghi": 0.4},
+ {"id": "k2", "chu": "Nếu dẫn một người mới tới Thủ Đức lần đầu, bạn sẽ thêm chỗ nào vào hành trình này?", "nghi": 2.6}
+]}
