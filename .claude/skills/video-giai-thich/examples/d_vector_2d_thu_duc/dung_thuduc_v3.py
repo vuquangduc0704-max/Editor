@@ -456,4 +456,4 @@ if __name__ == "__main__":
             print(k, f"{tt:.1f}s", f"{time.time() - t0:.2f}s", flush=True)
         sys.exit()
     dung.xuat(__file__, "ve_khung", dai=moc["dai"], ra=D.parent / "ThuDuc_mot_buoi_chieu_v4_cho_anh_that.mp4",
-              giong=D / "am" / "giong_sfx.wav", nhac=r"D:\Clip Ai\assets\music\_downloaded\mixkit_sounds_good_1077.mp3", nhac_db=-22, so_tien_trinh=10)
+              giong=D / "am" / "giong_sfx.wav", nhac=D / "nhac.mp3", nhac_db=-22, so_tien_trinh=10)
