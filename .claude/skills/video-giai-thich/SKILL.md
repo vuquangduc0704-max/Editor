@@ -59,6 +59,15 @@ Demo đã dựng bằng chính bộ máy này (ví dụ chạy được): `examp
 - Edge TTS tiếng Việt chỉ có 2 giọng (HoaiMy, NamMinh), đều giọng Bắc — kịch bản đòi giọng miền Nam thì báo người dùng.
 - Dữ liệu OSM vùng nhỏ: Overpass hay lỗi → dùng API chính thức `api.openstreetmap.org/api/0.6/map?bbox=...` (vùng < 0,25 độ²).
 
+### Bản đồ kiểu ứng dụng bản đồ (Google Maps) — 10/12/2026, anh yêu cầu "dùng bản đồ Google Maps cho sinh động, chân thực"
+- **Không tải ô bản đồ Google** (điều khoản cấm dùng ô ngoài API có key). Dùng `scripts/ban_do_duong.py`: tải OSM bằng API chính thức (chia ô, cache),
+  tự vẽ nền đường phố theo màu Google (đường chính vàng viền cam, đường nhỏ trắng, nhà xám, cây xanh, sông xanh, tên đường xoay theo hướng đường).
+  `NenDuong` dùng y như `NenVeTinh` → cùng camera nghiêng 3D của `bando`; trộn 2 lớp (đường phố ↔ vệ tinh `kieu="sang"`) bằng hệ số `lam` khi bay sát.
+- `duong_di(du, a, b, uu_tien={"Võ Văn Ngân": 0.25})` — Dijkstra trên mạng đường OSM, ưu tiên đúng con đường kịch bản nhắc (không có ưu tiên thì hay rẽ hẻm).
+- Giao diện quen mắt: thanh tìm kiếm gõ dần, ghim giọt nước rơi + nảy (icon tàu/ăn uống/chợ/trường/?), nhãn địa điểm chữ đậm viền trắng,
+  đường đi xanh dương (66,133,244) viền đậm vẽ dần, thẻ địa điểm (ảnh nhỏ + tên + mô tả), "+ Thêm điểm dừng". Bầu trời khi nghiêng: sáng `(214,226,238)` (`chieu_man(..., troi=)`).
+- Cảnh bay dọc tuyến: camera đặt trên đường đi, `xoay = huong_len(a, b)` để hướng đi luôn chỉ lên trên; tiêu đề mục đặt trên nền trắng để đọc được trên vệ tinh.
+- Vật chuyển động trên mặt đất (tàu chạy theo tuyến metro, chấm xe máy trên xa lộ) vẽ vào `flat` nên nghiêng theo bản đồ. Ví dụ: `examples/d_vector_2d_thu_duc/dung_thuduc_v2.py`.
 ## Cài đặt
 
 ```

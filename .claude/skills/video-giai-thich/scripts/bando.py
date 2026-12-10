@@ -1,4 +1,4 @@
-"""Bản đồ vệ tinh cho video giải thích 9:16 — ảnh vệ tinh tối, nghiêng 3D, mây, vùng tô sáng, khối nổi, tuyến phát sáng, ghim.
+﻿"""Bản đồ vệ tinh cho video giải thích 9:16 — ảnh vệ tinh tối, nghiêng 3D, mây, vùng tô sáng, khối nổi, tuyến phát sáng, ghim.
 
 Nguồn: ảnh vệ tinh Esri World Imagery (ghi "Ảnh vệ tinh © Esri, Maxar"), ranh giới/tuyến © OpenStreetMap (ODbL).
 Học từ clip mẫu kiểu C (08/12/2026) + bộ bản đồ clip TPHCM100Nam (27/11/2026).
@@ -35,6 +35,9 @@ class Muc:
             a = g + (a - g) * 0.30
             a = 255 * (a / 255) ** 1.25 * 0.62
             a[..., 2] *= 1.10; a[..., 1] *= 1.02; a[..., 0] *= 0.92
+        elif kieu == "sang":                                     # kiểu ứng dụng bản đồ: sáng, màu tươi tự nhiên
+            a = g + (a - g) * 1.12
+            a = 255 * (a / 255) ** 0.92 * 1.04
         else:                                                    # KIỂU A: màu tự nhiên, hơi tối + tương phản
             a = g + (a - g) * 0.85
             a = 255 * (a / 255) ** 1.12 * 0.80
@@ -221,15 +224,15 @@ def duong_sang(flat, kh, coords, mau=(90, 255, 140), u=1.0, day=7, a=1.0, glow=1
     return np.clip(flat * (1 - k) + (c * 0.55 + 255 * 0.45) * k, 0, 255)
 
 
-def chieu_man(flat, kh):
+def chieu_man(flat, kh, troi=(24, 32, 50)):
     """Đưa flat lên màn hình + bầu trời tối phía trên (đường chân trời mờ)."""
-    fr = cv2.warpPerspective(flat, kh.M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=(22, 30, 46))
+    fr = cv2.warpPerspective(flat, kh.M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=tuple(float(c) for c in troi))
     k = kh.cam.nghieng
     if k > 0.02:
         top = kh.man([[0, 0], [FW, 0]])[:, 1].mean()
         yy = np.arange(H, dtype=np.float32)[:, None]
         f = np.clip((yy - (top - 10)) / (260 * (0.4 + k)), 0, 1) ** 1.3          # mờ dần lên chân trời
-        sky = np.array((24, 32, 50), np.float32)
+        sky = np.array(troi, np.float32)
         fr = fr * f[..., None] + sky * (1 - f[..., None])
     return fr
 
