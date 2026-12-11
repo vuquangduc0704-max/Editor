@@ -74,3 +74,12 @@ Thêm `--overlays "output/rough-cut-overlays.json"` vào cả lệnh `validate` 
    python .claude/skills/rough-cut/rough_cut.py render "input" "output/rough-cut-16x9.mp4" --aspect "16:9" --cuts "output/rough-cut-kept.json"
    ```
 2. Kiểm tra MP4 có H.264, đúng kích thước đã chọn, 30 fps, thời lượng phù hợp với tổng các đoạn giữ và track tiếng nếu có đoạn nguồn có tiếng. Khi có chữ và hiệu ứng, trích frame tại đầu, giữa và cuối từng đoạn quan trọng để soát dấu tiếng Việt, ngắt dòng, khung an toàn và nhịp hiệu ứng. Trả đường dẫn từng MP4, bản cắt và JSON chữ/hiệu ứng đã dùng.
+
+## Bổ sung học từ OpenMontage (11/12/2026)
+
+Chi tiết và lệnh ở `.agents/skills/openmontage-video/references/hoc-openmontage.md` (mục 5, 6, 7, 12). Luật cũ ở trên giữ nguyên.
+
+- **Khi ghi `keep`:** rút lặng >1,5 s còn khoảng 0,5 s; giữ nghỉ thở 0,3–0,8 s giữa câu; chừa đệm khoảng 0,08 s trước và sau lời để không cụt âm; với câu vấp, chỉ giữ lần đọc cuối hoặc tốt nhất. Ghi lý do vào `review`.
+- **Jump cut cùng góc máy:** che bằng `push-in` rất nhẹ (`strength` 0.03–0.05), hoặc để lớp minh hoạ đè lên chỗ nối. Không đặt hiệu ứng ở mọi điểm cắt. Chỉ dùng `flash` ở 1–2 điểm nhấn của cả clip, và không dùng như glow/flare.
+- **Chữ:** mỗi khối 3–5 chữ, hiện 2–4 s, vào bằng `pop` hoặc `fade` trong 0,2–0,3 s. Chữ hook phải hiện trong 0,5 s đầu. Bản 9:16 tránh dải trên 108 px, dưới 320 px và mép phải 120 px. Dùng lệnh `drawbox` ở mục 12 của file tham khảo để xuất ảnh kiểm tra.
+- **Sau render:** chạy thêm `blackdetect`/`freezedetect` và `ebur128` để kiểm độ to và đỉnh. Trích ít nhất 4 khung: hook, điểm cắt, đoạn có chữ, khung cuối. Thứ tự tên file chỉ là thứ tự quay. Khi cần kể theo thứ tự khác hoặc cần J/L-cut, dùng FFmpeg theo mục 6 của file tham khảo.

@@ -61,3 +61,16 @@ VF3 × 3M, Sony (mic thu nóng, -7 LUFS, SNR 18–26 dB, giọng mỏng + tối:
 nền ồn so giọng **-17 → -40 LU**, SNR **18 → 40 dB**, EQ tự thêm rõ +4 dB / khí +3 dB; C9869 (SNR 25) tự nâng vua → manh, ĐẠT.
 Cả thư mục 113 file: 19 file MC → 17 ĐẠT + 2 sát ngưỡng (-38 LU); 84 file thi công không lời → KHÔNG THẤY GIỌNG đúng.
 Pocket ngoài trời không có giọng → báo KHÔNG THẤY GIỌNG, không khuếch đại ồn.
+
+## Học từ OpenMontage (11/12/2026)
+Đọc thư viện `OpenMontage/` (chỉ đọc) → `references/hoc-openmontage.md`: mức nhạc/SFX so giọng, duck theo giọng (thông số + lỗi attack chậm/bơm),
+khoét nhạc 2–4 kHz, chọn đoạn nhạc theo năng lượng, nhạc theo đoạn, lỗi ffmpeg khi trộn (`amix normalize=0`, fade trước `adelay`, `aresample` sau loudnorm),
+độ to theo nền tảng, chuỗi xử lý giọng AI + duyệt mẫu giọng, phụ đề khớp giọng, mốc SFX. **Luật cũ của skill và luật anh chốt vẫn thắng** — chỗ vênh chỉ ghi chú.
+Công cụ mới `scripts/tron_nhac.py` — trộn nhạc dưới giọng MC: mức nhạc theo LU đo được (khi nói -20 LU, nghỉ dài -10 LU), nhạc hạ trước chữ đầu 0,12 s,
+giữ duck qua khoảng nghỉ < 1,2 s (không bơm), khoét nhạc 3 kHz, tổng -14 LUFS / đỉnh thật ≤ -1,5 dBTP, soát bằng ebur128:
+```
+<python> scripts/tron_nhac.py <giọng_đã_xử_lý.wav|mp4> <nhạc> -o mix.wav [--stem] [--video clip.mp4] [--duoi 20] [--nghi 10]
+<python> scripts/tron_nhac.py --selftest
+```
+Đã thử trên VF3 C9859 + nhạc Mixkit: -14,0 LUFS, đỉnh thật -5…-2,8 dBTP, nhạc dưới giọng 19,3–20,5 LU khi nói, 10,3 LU khi nghỉ → ĐẠT.
+Không thay `final_mix` của edit-auto365 (skill khác); dùng khi trộn tay / nghe thử nhạc / gắn vào build.py của DỰ ÁN nếu anh muốn.

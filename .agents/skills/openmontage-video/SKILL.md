@@ -25,3 +25,27 @@ Xác định thư mục gốc Editor từ vị trí skill (`../../..`). Giữ c�
 - Tiếp tục từ kiểm kê tới bản xuất trong cùng lượt khi đã có đủ nguồn và công cụ. Tạm dừng nếu người dùng yêu cầu duyệt tay hoặc một trở ngại thực sự làm thay đổi đầu ra.
 - Theo tỷ lệ, độ phân giải, định dạng và thông số người dùng yêu cầu. Với video ngắn đăng mạng xã hội khi brief chưa ghi tỷ lệ, dùng 9:16 ở 1080 × 1920. Với bản ngang 16:9, dùng 1920 × 1080. Mặc định xuất MP4 H.264 với AAC khi có âm thanh.
 - Kiểm tra bản xuất bằng FFprobe và xem khung hình tại hook, điểm cắt, đoạn có chữ và cảnh cuối. Rà thời lượng, tỷ lệ, crop chủ thể, dấu tiếng Việt, độ rõ của lời thoại và đồng bộ hình tiếng. Sửa lỗi và kiểm tra lại trước khi bàn giao. Trả đường dẫn MP4 thực tế, kèm bản cắt hoặc phụ đề nếu đã tạo và người dùng cần.
+
+## 4. Học từ OpenMontage (11/12/2026)
+
+Bổ sung, không thay các mục trên. Chi tiết, thông số và lệnh FFmpeg đã chạy thử: `references/hoc-openmontage.md`. Chỗ vênh với luật xưởng (không grain, không mũi tên/tracking 3D/glow, hình thật đúng xe, nháp → duyệt → CapCut) thì luật xưởng thắng, xem mục 14 của file đó.
+
+- **Kiểm kê có số đo:** probe (VFR, xoay), ảnh tóm tắt `tile`, độ sáng `signalstats`, độ nhoè `blurdetect`, dò cảnh cắt `scdet`; ghi bảng log máy quay, vai trò và rủi ro trước khi lập timeline.
+- **Phân tích clip mẫu theo 5 khía cạnh:** chủ thể, chuyển động, bối cảnh (lớp chữ ghi riêng), khung hình và máy quay; đo ASL và số cắt/phút; học kiểu mới thì làm mẫu 10–15 s trước, không sao chép mẫu.
+- **Bảng lời → hình:** lập theo từng câu MC; chấm mỗi hình 1–5 và chỉ dùng từ 3; sai góc nhìn thì tìm shot khác; thiếu hình đúng thì để trống và báo.
+- **Cắt lời MC:** bỏ lặng >1,5 s, giữ nghỉ thở 0,3–0,8 s, đệm 0,08 s, cắt đúng ranh giới từ; dùng từ điển sửa ASR cho tên sản phẩm.
+- **J/L-cut và chuyển cảnh:** dùng ≤4 kiểu chuyển cảnh, phần lớn cắt thẳng; dùng J/L-cut 0,3–0,5 s ở điểm nối khó; fade tiếng 5–10 ms ở mọi điểm cắt.
+- **Nhịp và beat:** đổi độ dài shot có chủ đích, không để 3 shot liền cùng độ dài; cắt quan trọng trên phách; chỉ ngắt nhạc một lần trước khoảnh khắc đẹp nhất; không freeze frame cuối; speed ramp không được che thao tác.
+- **Màu:** khớp các máy trước (so YAVG/UAVG/VAVG) rồi phủ một tông chung; thứ tự bộ lọc từ cân trắng tới LUT 60–80 %; thử trên 1 khung trước; màu sơn xe và độ tối phim là bất biến.
+- **Quảng cáo sản phẩm:** tách bất biến (xe, mã phim, logo) khỏi biến số sáng tạo; vai trò shot gồm hero ¾, insert, thao tác, khoảnh khắc và packshot; khung 15/30/60 s; hook ở khung 1, chữ hiện trong 0,5 s.
+- **Clip-factory:** lấy transcript làm gốc, chấm 5 tiêu chí, áp phép thử đứng một mình; đa dạng loại clip (thi công, trước/sau, thông số, cảm nhận, giá/bảo hành); mỗi clip render và soát riêng.
+- **Duyệt và soát:** cổng cứng là nháp → duyệt → CapCut; tự soát theo mức độ, tối đa 2 vòng, mỗi lỗi kèm cách sửa; kiểm `blackdetect`, `freezedetect`, `ebur128` (-14 LUFS, ≤ -1 dBTP), ảnh vùng an toàn và ≥4 khung; đi hết checklist cuối file trước khi giao.
+
+## 5. Công cụ AI tạo/xử lý media (học từ OpenMontage, 11/12/2026)
+
+- Trước khi tạo/xử lý media bằng AI (tách nền, phóng nét, ảnh/video/nhạc AI, lip-sync), đọc `references/cong-cu-ai-openmontage.md` để chọn công cụ chạy trên máy, hợp GPU 8 GB.
+- Ưu tiên công cụ cục bộ miễn phí (`bg_remove`, `upscale`, `face_restore`, `local_diffusion`, `wan_video` 1.3B, `audio_enhance`, `music_library`); công cụ cần API key/trả phí → báo tên dịch vụ + chi phí ước tính, được anh đồng ý mới chạy.
+- Ảnh/video AI chỉ minh hoạ khái niệm, không làm bằng chứng thông số hay trước/sau; không vẽ chữ, logo, biển số trong prompt (chèn bằng lớp riêng); cần đúng đời xe → dùng footage/ảnh thật.
+- Tách nền, phóng nét, phục hồi mặt là bước chuẩn bị tư liệu trước khi dựng; ảnh AI phải phóng nét + chỉnh màu cho đồng với footage.
+- Prompt video theo 5 ô (chủ thể, chuyển động, bối cảnh, không gian, máy quay); ưu tiên image-to-video từ khung hình thật; mỗi đoạn ≤ 5 s làm cảnh chèn.
+- Giọng MC: dùng skill `am-thanh-mc` (chính); `audio_enhance` của OpenMontage chỉ là phương án dự phòng.

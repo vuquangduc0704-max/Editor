@@ -161,6 +161,41 @@ Ví dụ chạy được: `examples/j_giao_thong/` — `lay_tuyen.py` (chuẩn b
 - Biển/ghim chiếu từ bản đồ có thể bay lên vùng tiêu đề khi camera nghiêng → **ẩn khi y < 640–700**. Chip đặt dưới phụ đề (y ≈ 1560) nếu trùng nhãn trên bản đồ.
 - Ảnh thật: Commons quanh QL13 / cầu Bình Triệu / Phạm Văn Đồng chỉ có ảnh Panoramio cũ (trước 2016) → không dùng (luật ảnh phải mới), báo người dùng.
 
+## Học từ OpenMontage (11/12/2026)
+Chi tiết, thông số, nguồn và **checklist soát trước khi giao** nằm ở `references/hoc-openmontage.md`. Chỗ nào vênh với luật ở trên thì **luật ở trên thắng**.
+
+- **Hook 3 giây:**
+  - khung 0 đã có chuyển động, chữ hook hiện trong 0,5 s đầu, giọng vào ngay;
+  - hook ≤ 25 chữ, có số liệu có nguồn, không chào hỏi;
+  - nối ý bằng "nhưng / vì vậy" (không "và rồi"), nêu ngộ nhận trước rồi lật lại.
+- **Ngân sách chữ đo thật:** giọng Edge +8 % ≈ **4,3 chữ/s**, tức 30 s ≈ 115–130 chữ, 60 s ≈ 230–260 chữ. Câu nào dài hơn dự kiến > 15 % thì viết lại.
+- **Kịch bản:** mỗi câu có `"hinh"` và `"may"`, tả bằng hình chứ không bằng tính từ cảm xúc.
+- **Nhịp dựng:**
+  - giữ 1,5–3 s sau khi phần tử lộ ra, phần tử vào so le 0,1–0,2 s, ≤ 3–4 phần tử mới cùng lúc;
+  - chuyển động không tuyến tính (`ease` vào, `u**3` ra, `back` bật);
+  - mỗi clip chỉ 2–3 loại chuyển cảnh, mỗi loại một nghĩa;
+  - ≥ 3 loại cảnh, không quá 3 cảnh liền nhau cùng loại.
+- **Số liệu:**
+  - < 3 số thì dùng thẻ số; cột ≤ 7, đường ≤ 12 điểm, vành khuyên ≤ 5 lát;
+  - trục từ 0, biểu đồ phẳng (vẽ sau `chieu_man`);
+  - điểm chính màu nhấn, phần còn lại mờ 30 %;
+  - biểu đồ ≥ 3 số đứng yên ≥ 3 s;
+  - tiêu đề biểu đồ ≥ 32 px (`BieuDoCot` đang 30 px).
+- **Vùng an toàn chung 900×1400** (x 90–990, y 260–1660). Né thêm cột nút bên phải TikTok (x > 960, y 900–1600).
+- **Chữ:**
+  - chữ đứng ≥ 1 s cho mỗi 13 ký tự, tương phản ≥ 4,5:1 bằng viền hoặc dải tối, không bằng glow;
+  - font TTF đầy đủ dấu;
+  - không lặp phụ đề với chữ đọc nguyên văn.
+- **Gu:**
+  - viết một câu "đọc thiết kế" cho mỗi clip, đặt 3 núm đa dạng / chuyển động / mật độ;
+  - thiết bị đặc trưng chỉ ở 1–2 nhịp đỉnh;
+  - thử "đổi tiêu đề có thành clip khác không".
+- **Công cụ:** giữ bộ máy Python khung-theo-khung (tất định, `rng` có hạt giống). Blender chỉ khi không gian là khái niệm. Manim cho đồ thị hàm.
+- **Soát sau xuất:**
+  - `ffprobe` (có tiếng, ±5 % độ dài);
+  - faster-whisper nghe lại file xuất (≥ 80 % số chữ, chữ cuối đủ);
+  - xem ảnh thu nhỏ 360×640.
+
 ## Cài đặt
 
 ```
