@@ -1,6 +1,6 @@
 ﻿---
 name: video-giai-thich
-description: "Dựng video giải thích dọc 9:16 kiểu TikTok/Reels theo các phong cách đã học: (C) bản đồ vệ tinh tối nghiêng 3D + số liệu, biểu đồ, thẻ trích báo, phụ đề karaoke; (A) bản đồ vệ tinh màu tự nhiên, vùng tô màu, tiêu đề số tròn cam, thẻ chỉ số có icon, phụ đề trái kiểu MC; (B) hoạt hình 3D Blender tông xanh lá, linh vật, chữ rất to theo từng cụm từ; (D) đồ hoạ vector 2D nền giấy kem, một nét mực biến hình xuyên suốt, thẻ ảnh thật pop up; bản đồ kiểu Google Maps kết hợp 2D + 3D (nhà mọc khối, cầu cạn); (E) vệ tinh tối tiêu đề vàng ánh kim, (F) viền vùng neon + checklist, (G) bản đồ xám tối giản phụ đề viền đen. Tự soạn kịch bản có nguồn, giọng AI tiếng Việt miễn phí, mốc từng từ, nhạc nén theo giọng, -14 LUFS. Dùng khi người dùng nói 'video giải thích', 'video bản đồ', 'bản đồ số liệu', 'kiểu Nhật An / kiểu metro', 'hoạt hình 3D kể chuyện', 'clip kiểu BigBoss demo', hoặc đưa chủ đề địa danh / quy hoạch / số liệu và muốn ra clip dọc."
+description: "Dựng video giải thích dọc 9:16 kiểu TikTok/Reels theo các phong cách đã học: (C) bản đồ vệ tinh tối nghiêng 3D + số liệu, biểu đồ, thẻ trích báo, phụ đề karaoke; (A) bản đồ vệ tinh màu tự nhiên, vùng tô màu, tiêu đề số tròn cam, thẻ chỉ số có icon, phụ đề trái kiểu MC; (B) hoạt hình 3D Blender tông xanh lá, linh vật, chữ rất to theo từng cụm từ; (D) đồ hoạ vector 2D nền giấy kem, một nét mực biến hình xuyên suốt, thẻ ảnh thật pop up; bản đồ kiểu Google Maps kết hợp 2D + 3D (nhà mọc khối, cầu cạn); (E) vệ tinh tối tiêu đề vàng ánh kim, (F) viền vùng neon + checklist, (G) bản đồ xám tối giản phụ đề viền đen; (H) 'giải mã dòng tiền' nền b-roll tối, tiêu đề serif đậm từ khoá cam gạch chân, đồ hoạ số liệu ẩn dụ (chồng xu, lưới 100 ô, con dấu BÁN/MUA), dòng thời gian xuyên suốt. Tự soạn kịch bản có nguồn, giọng AI tiếng Việt miễn phí, mốc từng từ, nhạc nén theo giọng, -14 LUFS. Dùng khi người dùng nói 'video giải thích', 'video bản đồ', 'bản đồ số liệu', 'kiểu Nhật An / kiểu metro', 'hoạt hình 3D kể chuyện', 'clip kiểu BigBoss demo', 'giải mã dòng tiền', 'kiểu mag.studio / Trà Đá Biz', 'video phân tích doanh nghiệp', hoặc đưa chủ đề địa danh / quy hoạch / số liệu và muốn ra clip dọc."
 ---
 
 # Video giải thích 9:16 — bản đồ số liệu · bản đồ + MC · hoạt hình 3D
@@ -90,6 +90,31 @@ Phân tích: `references/mau-tiktok-ban-do.md`. Lớp đồ hoạ: `scripts/phon
 
 Luật chung rút ra: một ý = một thay đổi trên bản đồ (không đứng yên > 3 s); tiêu đề đoạn luôn hiện; mã màu nhất quán theo hạng mục; số liệu to đặt ngay trên bản đồ;
 ảnh thật nhỏ có năm + nguồn, ảnh AI ghi "ảnh minh hoạ AI"; nguồn dữ liệu bản đồ chữ nhỏ trên khung; kết bằng câu hỏi tương tác.
+
+## Kiểu H — "Giải mã dòng tiền" (học mẫu Facebook Reels, 11/12/2026)
+Phân tích đầy đủ (cấu trúc kịch bản, bố cục, bảng hàm): `references/mau-giai-ma-dong-tien.md`. Lớp đồ hoạ: `scripts/phong_cach_giai_ma.py`; ảnh thử: `examples/h_giai_ma/thu_h.py <ảnh nền>`.
+
+- **Khi nào:** kinh doanh, doanh nghiệp, thị trường xe, dự án, "tiền đi đâu / vì sao". Clip dài 1–4 phút, kể theo chương.
+- **Kịch bản:**
+  - móc nghịch lý (3 sự việc có vẻ trái nhau);
+  - một câu hỏi lõi ("Ai đang giữ khoản nợ?");
+  - các chương theo mốc thời gian, mỗi con số kèm **ẩn dụ đời thường** (1 đồng ↔ 14 đồng nợ, bán nhà rồi thuê lại, 100 chỗ có 67 xe);
+  - so sánh với tiền lệ;
+  - lật lại để giải nghịch lý;
+  - "hãy nhìn 3 thứ" ①②③;
+  - CTA, rồi câu chốt lặp lại câu mở (vòng lặp).
+- **Hình:**
+  - b-roll thật tối ~30 % làm nền suốt chương, không nền đen trơn;
+  - kicker cam in hoa "MỐC · CHỦ ĐỀ" + tiêu đề serif đen đậm (`NotoSerif-Black`) căn trái, từ khoá cam gạch chân (`TieuDeSerif(["Nợ *đi theo*", "nhà máy"])`);
+  - không phụ đề chạy theo lời.
+- **Đồ hoạ số liệu ẩn dụ:**
+  - `SoDem` (đếm lên), `ChongXu`, `LuoiO`, `CotSoSanh`, `thanh_tien_do`, `TheSoToi`;
+  - ảnh: `the_anh` + `ConDau` (BÁN/MUA/DỪNG), `o_logo`, `Chip`;
+  - sơ đồ: `so_do_nha`, `xe_cam_bien`;
+  - bản đồ: `bando` + `ghim`, `cung_bay`, `TheLichTrinh`.
+- **Dòng thời gian làm xương sống** (`DongThoiGian` + `vach_do`): thẻ số đã nói được ghim lên trục. Chuyển chương thì máy lùi ra trục rồi lướt tới mốc mới. Kết bài thu toàn trục + `CheckSoTron`. CTA dùng `cta_kenh`, chuyển cảnh dùng `chuyen_mo` (nhoè–nét).
+- **Nhịp:** hình đổi mỗi 2–4 s (thêm thẻ, chip, dấu, số); số đếm lên đúng lúc giọng đọc tới. Vùng trên ~280 px và dưới y 1540 để trống cho giao diện nền tảng.
+
 ## Cài đặt
 
 ```
