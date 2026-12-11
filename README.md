@@ -18,7 +18,7 @@ motion graphics và tạo media theo nhà cung cấp dùng mã nguồn trong
 [`OpenMontage/`](OpenMontage/). Xem [hướng dẫn thiết lập](OpenMontage/README.md#quick-start)
 để cài các phụ thuộc cần cho quy trình anh chọn.
 
-Nguồn OpenMontage được nhập từ bản GitHub `2e003e65fa99a0f329478a2c1cdcf26bc481933a`.
+Nguồn OpenMontage được nhập từ bản GitHub `2e003e65fa99a0f329478a2c1cdcf26bc481933a`, cập nhật lên `d56b9ab8d55af571f53b13f74257dd8e2929bc74` (11/12/2026: chặn import nguy hiểm trong math_animate, tách props khi render Remotion song song, sửa import hunyuan_video).
 
 ## Video giải thích 9:16 (bản đồ số liệu · bản đồ + MC · hoạt hình 3D)
 
