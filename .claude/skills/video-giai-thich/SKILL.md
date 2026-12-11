@@ -115,6 +115,23 @@ Phân tích đầy đủ (cấu trúc kịch bản, bố cục, bảng hàm): `r
 - **Dòng thời gian làm xương sống** (`DongThoiGian` + `vach_do`): thẻ số đã nói được ghim lên trục. Chuyển chương thì máy lùi ra trục rồi lướt tới mốc mới. Kết bài thu toàn trục + `CheckSoTron`. CTA dùng `cta_kenh`, chuyển cảnh dùng `chuyen_mo` (nhoè–nét).
 - **Nhịp:** hình đổi mỗi 2–4 s (thêm thẻ, chip, dấu, số); số đếm lên đúng lúc giọng đọc tới. Vùng trên ~280 px và dưới y 1540 để trống cho giao diện nền tảng.
 
+## Review địa điểm "X có gì chơi?" — kết hợp các kiểu (11/12/2026, clip "Thủ Đức có gì chơi?")
+Ví dụ chạy được: `examples/i_review_dia_diem/dung_choi.py` (+ `kich_ban.json`; đặt `nhac.mp3` cạnh file).
+- **Bản đồ:** vệ tinh thật `NenVeTinh(kieu="sang")`. Mức z12 → z18 quanh từng điểm. Mở đầu ở góc rộng (trung tâm thành phố) rồi bay vào vùng, ghim rơi đúng chữ ("ăn uống" / "giải trí" / "hẹn hò").
+  - Mỗi điểm: bay xuống nghiêng ~0,5; **nhà OSM mọc khối 3D theo sóng** từ điểm đó (`song_nha`); con đường chính phát sáng; biển tên đường xanh; ghim quán ăn thật từ OSM.
+  - Chuyển điểm: `cung_bay` cam/tím giữa 2 ghim lúc máy lên cao rồi hạ xuống điểm sau. Trung tâm thương mại dùng `khoi_noi` (khối tím); hồ dùng `to_vung` (nước xanh viền sáng), kênh dùng `duong_sang`.
+  - Bản đồ đường phố OSM chỉ phủ vùng đã tải → vùng rộng 8 km thì nền dùng vệ tinh, đường quan trọng vẽ sáng đè lên.
+- **Chữ:** tiêu đề kiểu H (kicker "01 · PHỐ ĂN VẶT" + serif đậm từ khoá cam) trên **dải tối phía trên** (`dai_toi`) để đọc được trên ảnh vệ tinh sáng. Phụ đề kiểu G (`PhuDeVienDen`, y≈1420, ≤6 chữ/nhịp, tên địa điểm vàng). Chip, con dấu ("CẢ TÚI ĐỒ ĂN!", "HỢP LÝ!", "LÝ TƯỞNG!") bật đúng chữ.
+- **Cảnh minh hoạ vector** xen giữa bản đồ (chuyển bằng `chuyen_mo`):
+  - phố ăn vặt chiều → tối, món ăn bật theo lời;
+  - gag "dự định 1 ly → thực tế cả túi";
+  - mặt cắt trung tâm thương mại 4 tầng (thang cuốn chạy, tầng sáng theo lời);
+  - nắng | mưa tách đôi → vào trong;
+  - hồ hoàng hôn → đêm, **nhạc nước** cột nước đổi màu có phản chiếu;
+  - checklist lịch trình.
+- **Kết:** thu về bản đồ toàn vùng, mỗi câu tóm tắt nhấn ghim tương ứng (phóng 1,35×) + chip, ghim "?" xám + cung bay + hộp bình luận.
+- **Số liệu trong kịch bản người dùng gửi cũng phải kiểm.** Đo được trên OSM thì đo, ví dụ diện tích hồ bằng công thức shoelace trên polygon. Sai thì đọc câu an toàn hơn và báo người dùng.
+
 ## Cài đặt
 
 ```
