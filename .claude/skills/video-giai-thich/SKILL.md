@@ -129,6 +129,12 @@ Ví dụ chạy được: `examples/i_review_dia_diem/dung_choi.py` (+ `kich_ban
   - nắng | mưa tách đôi → vào trong;
   - hồ hoàng hôn → đêm, **nhạc nước** cột nước đổi màu có phản chiếu;
   - checklist lịch trình.
+- **Ảnh thật cho từng địa điểm** (anh yêu cầu 11/12/2026, `the_that` / `hien_that` trong ví dụ):
+  - **Nguồn:** tìm trên Wikimedia Commons bằng `list=geosearch` quanh toạ độ điểm (bán kính 800–1500 m), xem cả ảnh của các tác giả hay chụp khu đó (`usercontribs`). Openverse dùng để dò thêm.
+  - **Đúng chỗ:** lấy `prop=coordinates` rồi đo khoảng cách tới đường OSM. Ảnh cách tên đường dưới ~20 m mới được ghi tên đường đó.
+  - **Đúng thời điểm:** chỉ dùng ảnh chụp ≥ 2023. Ghi tháng/năm, tác giả và giấy phép ngay trên thẻ.
+  - **Cách hiện:** thẻ viền trắng có nhãn cam "ẢNH THẬT", nghiêng ±2°, nền bản đồ tối 30–55 % khi thẻ hiện. Mỗi thẻ đứng 1,5–2,5 s, bật đúng chữ.
+  - **Thiếu ảnh:** không có ảnh mặt tiền hay món ăn thật thì giữ hình vẽ và báo người dùng.
 - **Kết:** thu về bản đồ toàn vùng, mỗi câu tóm tắt nhấn ghim tương ứng (phóng 1,35×) + chip, ghim "?" xám + cung bay + hộp bình luận.
 - **Số liệu trong kịch bản người dùng gửi cũng phải kiểm.** Đo được trên OSM thì đo, ví dụ diện tích hồ bằng công thức shoelace trên polygon. Sai thì đọc câu an toàn hơn và báo người dùng.
 

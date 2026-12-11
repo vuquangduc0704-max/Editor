@@ -69,7 +69,8 @@ def S():
         N = du["nodes"]; Wy = {w["id"]: w for w in du["ways"]}
         tc = lambda w: [(N[i][0], N[i][1]) for i in w["nd"] if i in N]
         hd2 = [tc(w) for w in du["ways"] if w["tags"].get("name") == "Hoàng Diệu 2" and w["tags"].get("highway")]
-        pvd = [tc(w) for w in du["ways"] if w["tags"].get("name") == "Phạm Văn Đồng" and w["tags"].get("highway") and len(w["nd"]) > 1]
+        pvd = [c for c in (tc(w) for w in du["ways"] if w["tags"].get("name") == "Phạm Văn Đồng" and w["tags"].get("highway") and len(w["nd"]) > 1)
+               if c and min(abs(p[0] - GIGA[0]) + abs(p[1] - GIGA[1]) for p in c) < 0.012]
         giga = Polygon(tc(Wy["665759768"])) if "665759768" in Wy else None
         ho = Polygon(tc(Wy["1170378129"])) if "1170378129" in Wy else None
         kenh = tc(Wy["1170378135"]) if "1170378135" in Wy else []
@@ -132,7 +133,7 @@ def camera(t):
         return c, 1
     if t < t_b:
         return C(HD2[0], HD2[1], 0.8, 0.5, 40, cy=0.55), 1
-    if t < ts("b2") + 0.9:                                        # lên cao, bay sang Gigamall
+    if t < t_tu("b2", "nơi"):                                     # lên cao, bay sang Gigamall
         u = ez((t - t_b) / max(1.0, ts("b1") + 2.6 - t_b))
         mid = C((HD2[0] + GIGA[0]) / 2, (HD2[1] + GIGA[1]) / 2, 4.2, 0.30, 0, cy=0.52)
         c = C.tron(C(HD2[0], HD2[1], 0.95, 0.48, 30, cy=0.55), mid, ez(u * 2)) if u < 0.5 else C.tron(mid, c_gi, ez(u * 2 - 1))
@@ -252,6 +253,50 @@ def bien_duong(txt):
 
 def nguon_ban_do():
     L = S()["L"]; return L.np_rgba(L.chu_anh("Ảnh vệ tinh © Esri, Maxar · Bản đồ © OpenStreetMap", L.F_DAM, 20, (60, 64, 74), vien=3, mau_vien=(255, 255, 255)))
+
+
+
+# ---------------------------------------------------------------- ảnh thật (Wikimedia Commons, giấy phép mở)
+ANH = {
+    "ktx": ("ktx_spkt.jpg", "KTX ĐH Sư phạm Kỹ thuật – cạnh Hoàng Diệu 2", "07/2023 · Syced · CC0"),
+    "hd2": ("hd2_pho.jpg", "Đầu đường Hoàng Diệu 2", "07/2023 · Syced · CC0"),
+    "hd2b": ("hd2_pho2.jpg", "Khu Hoàng Diệu 2 – Kha Vạn Cân", "07/2023 · Syced · CC0"),
+    "giga": ("giga_dem.jpg", "Thủ Đức về đêm nhìn từ sân thượng Gigamall", "11/2024 · Xuanphuocle · CC BY-SA 4.0"),
+    "pvd": ("pvd.jpg", "Đại lộ Phạm Văn Đồng", "11/2024 · Xuanphuocle · CC BY-SA 4.0"),
+    "vp": ("vp_diamond.jpg", "Quảng trường Diamond – Vạn Phúc City", "01/2023 · Mickey Đại Phát · CC BY-SA 4.0"),
+}
+
+
+def the_that(k, rong=820, cao=560, goc=0):
+    """Thẻ ảnh thật viền trắng + nhãn địa điểm (ẢNH THẬT) + dòng nguồn → np RGBA."""
+    def mk():
+        L = S()["L"]; G = S()["G"]; fn, nhan_, ng = ANH[k]
+        a = np.asarray(Image.open(D / "anh" / fn).convert("RGB"))
+        the = G.the_anh(a, rong, cao)                                   # np RGBA (có bóng)
+        ti = Image.fromarray(np.clip(the, 0, 255).astype(np.uint8), "RGBA")
+        c1 = L.chu_anh("ẢNH THẬT", L.F_DEN, 24, (255, 255, 255)); c2 = L.chu_anh(nhan_, L.F_DEN, 34, (25, 28, 36))
+        c3 = L.chu_anh(ng, L.F_DAM, 20, (90, 96, 110))
+        w = max(c2.width, c3.width) + 48; h = c2.height + c3.height + 34
+        tag = Image.new("RGBA", (w, h)); d = ImageDraw.Draw(tag)
+        d.rounded_rectangle((0, 0, w - 1, h - 1), 14, fill=(255, 255, 255, 250))
+        tag.alpha_composite(c2, (24, 12)); tag.alpha_composite(c3, (24, 18 + c2.height))
+        pill = Image.new("RGBA", (c1.width + 28, c1.height + 14)); ImageDraw.Draw(pill).rounded_rectangle((0, 0, pill.width - 1, pill.height - 1), 10, fill=CAM_ + (255,))
+        pill.alpha_composite(c1, (14, 6))
+        W2 = max(ti.width, w + 40); H2 = ti.height + h - 20
+        out = Image.new("RGBA", (W2, H2)); out.alpha_composite(ti, ((W2 - ti.width) // 2, 0))
+        out.alpha_composite(tag, (30, ti.height - 40)); out.alpha_composite(pill, (34, 26))
+        if goc: out = out.rotate(goc, expand=True, resample=Image.BICUBIC)
+        return L.np_rgba(out)
+    return obj(("that", k, rong, cao, goc), mk)
+
+
+def hien_that(fr, k, t, t0, t1, x=W / 2, y=900, rong=820, cao=560, goc=0, toi=0.45):
+    """Hiện thẻ ảnh thật từ t0 đến t1 (nảy vào, trượt nhẹ, mờ ra); nền tối nhẹ cho thẻ nổi."""
+    if not (t0 - 0.05 <= t < t1 + 0.3): return fr
+    u = t - t0; a = cl(u / 0.2) * (1 - cl((t - t1) / 0.3))
+    if toi: fr = fr * (1 - toi * a) + np.array((8, 10, 16), np.float32) * (toi * a)
+    L = S()["L"]; s = (0.85 + 0.15 * L.back(cl(u / 0.4))) * (1 + 0.015 * u)
+    return dan(fr, the_that(k, rong, cao, goc), x, y - 8 * u, a=a, s=s)
 
 
 # ---------------------------------------------------------------- tiêu đề kiểu H trên dải tối
@@ -592,8 +637,8 @@ def khung_ban_do(t):
         if t > ts("h2") - 0.1:
             fr = S()["PB"].dau_x(fr, (xt + x) / 2, (yt + y) / 2 - 120, 90, ez((t - ts("h2") + 0.1) / 0.4))
     if ts("a1") + 0.6 < t < ts("a3"):
-        fr = pop(fr, obj("b_hd2", lambda: bien_duong("ĐƯỜNG HOÀNG DIỆU 2")), W / 2, 1180, t - t_tu("a1", "hoàng"), ts("a3") - t_tu("a1", "hoàng") - 0.3)
-        fr = pop(fr, chip("Quán ăn · thức uống bình dân", CAM_, True, 32), W / 2, 640, t - t_tu("a2", "quán"), ts("a3") - t_tu("a2", "quán") - 0.3)
+        fr = pop(fr, obj("b_hd2", lambda: bien_duong("ĐƯỜNG HOÀNG DIỆU 2")), W / 2, 1250, t - t_tu("a1", "hoàng"), ts("a3") - t_tu("a1", "hoàng") - 0.3)
+        fr = pop(fr, chip("Quán ăn · thức uống bình dân", CAM_, True, 32), W / 2, 492, t - t_tu("a2", "quán"), ts("a3") - t_tu("a2", "quán") - 0.3)
     if ts("b1") <= t < ts("b3"):
         for k, (w, txt) in enumerate((("ăn", "VỪA ĂN UỐNG"), ("mua", "VỪA MUA SẮM"), ("vui", "VỪA VUI CHƠI"))):
             tt = t_tu("b1", w, 1 if w != "ăn" else 1)
@@ -608,6 +653,13 @@ def khung_ban_do(t):
         if s["kenh"]:
             c = s["kenh"][len(s["kenh"]) // 2]; x, y = P(c); fr = pop(fr, obj("nk", lambda: nhan("Kênh Sông Trăng", 32, (20, 110, 170))), x, y + 30, t - t_tu("c3", "kênh"), 99)
         fr = pop(fr, chip("Đi dạo ven mặt nước", (40, 150, 200), True, 30), W / 2, 1240, t - t_tu("c3", "đi"), 99)
+    # --- ảnh thật trên bản đồ
+    fr = hien_that(fr, "ktx", t, t_tu("a1", "hội"), t_tu("a1", "hoàng") - 0.1, y=880, goc=2)
+    fr = hien_that(fr, "hd2", t, t_tu("a2", "con"), t_tu("a2", "thức") - 0.05, y=860, goc=-2, toi=0.3)
+    fr = hien_that(fr, "hd2b", t, t_tu("a2", "thức"), ts("a3") - 0.25, y=880, goc=2, toi=0.3)
+    fr = hien_that(fr, "giga", t, t_tu("b1", "giga") - 0.05, t_tu("b2", "đại") - 0.1, y=860, rong=900, cao=400)
+    fr = hien_that(fr, "pvd", t, t_tu("b2", "đại"), t_tu("b2", "nơi") - 0.05, y=840, rong=600, cao=640, goc=-2, toi=0.3)
+    fr = hien_that(fr, "vp", t, t_tu("c3", "quảng"), t_tu("c3", "cùng") - 0.05, x=W / 2 + 40, y=860, rong=560, cao=700, goc=2, toi=0.3)
     fr = dan(fr, obj("ngbd", nguon_ban_do), W / 2, H - 16, a=0.9, neo="bc")
     return fr
 
@@ -648,7 +700,7 @@ def khung_minh_hoa(t):
             if t > t_tu("a5", "túi") - 0.1: fr = dau("CẢ TÚI ĐỒ ĂN!", (226, 50, 44), -8, 52).ve(fr, t - t_tu("a5", "túi") + 0.1, W / 2, 1300)
         return tieu_de(fr, t - ts("a3") + 2, "01 · phố ăn vặt", ("*Hoàng Diệu 2*",)) if t < ts("a5") else tieu_de(fr, t - ts("a5") + 2, "01 · phố ăn vặt", ("Chỉ định mua *1 ly…*",))
     # --- Gigamall: mặt cắt + nhóm khách + thời tiết
-    if ts("b2") + 0.9 <= t < ts("c1") - 0.25:
+    if t_tu("b2", "nơi") <= t < ts("c1") - 0.25:
         if t < ts("b3") - 0.1:
             sang = [cl((t - t_tu("b2", w, n)) / 0.5) for w, n in (("ẩm", 1), ("búp", 1), ("cửa", 1), ("rạp", 1))]
             fr = canh_mall(t, sang)
@@ -685,6 +737,7 @@ def khung_minh_hoa(t):
     if ts("c4") - 0.2 <= t < ts("k1") - 0.4:
         if t < ts("c5"):
             fr = nen_ho(2.0); fr = nhac_nuoc(fr, t, ez((t - ts("c4")) / 0.8))
+            fr = hien_that(fr, "vp", t, ts("c4"), t_tu("c4", "thưởng") - 0.1, y=900, rong=600, cao=760, goc=-2, toi=0.55)
             fr = pop(fr, chip("NHẠC NƯỚC + ÁNH SÁNG", HONG, True, 36), W / 2, 1580, t - t_tu("c4", "nhạc"), 99)
             fr = pop(fr, chip("Theo lịch biểu diễn", (40, 44, 60), False, 26), W / 2, 1660, t - t_tu("c4", "nhạc") - 0.3, 99)
             fr = dai_toi(fr, 0.8)
@@ -736,7 +789,7 @@ def ve_khung(t):
                     fr = pop(fr, bb, W / 2, 1180, t - ts("k5") - 0.2, 99)
     else:
         # chuyển cảnh nhoè-nét giữa bản đồ và minh hoạ
-        for t0 in (ts("a3") - 0.2, ts("b2") + 0.9, ts("c4") - 0.2):
+        for t0 in (ts("a3") - 0.2, t_tu("b2", "nơi"), ts("c4") - 0.2):
             if t0 <= t < t0 + 0.35:
                 u = (t - t0) / 0.35; fb = dai_toi(khung_ban_do(t0 - 0.01), 1.0); fr = G.chuyen_mo(fb, fr, 0.5 + 0.5 * u)
     for t0 in (ts("b1") - 0.25, ts("c1") - 0.25, ts("k1") - 0.4):
@@ -764,5 +817,5 @@ if __name__ == "__main__":
             cv2.imwrite(str(D / "thu" / f"{k:02d}_{tt:05.1f}.jpg"), cv2.cvtColor(np.clip(ve_khung(tt), 0, 255).astype(np.uint8), cv2.COLOR_RGB2BGR))
             print(k, f"{tt:.1f}s", f"{time.time() - t0:.2f}s", flush=True)
         sys.exit()
-    dung.xuat(__file__, "ve_khung", dai=MOC()["dai"], ra=D.parent / "ThuDuc_co_gi_choi_v1.mp4", giong=D / "am" / "giong.wav",
+    dung.xuat(__file__, "ve_khung", dai=MOC()["dai"], ra=D.parent / "ThuDuc_co_gi_choi_v2_anh_that.mp4", giong=D / "am" / "giong.wav",
               nhac=D / "nhac.mp3", nhac_db=-20, so_tien_trinh=12)
