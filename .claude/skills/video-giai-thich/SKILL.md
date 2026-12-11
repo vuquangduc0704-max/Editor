@@ -1,6 +1,6 @@
 ﻿---
 name: video-giai-thich
-description: "Dựng video giải thích dọc 9:16 kiểu TikTok/Reels theo các phong cách đã học: (C) bản đồ vệ tinh tối nghiêng 3D + số liệu, biểu đồ, thẻ trích báo, phụ đề karaoke; (A) bản đồ vệ tinh màu tự nhiên, vùng tô màu, tiêu đề số tròn cam, thẻ chỉ số có icon, phụ đề trái kiểu MC; (B) hoạt hình 3D Blender tông xanh lá, linh vật, chữ rất to theo từng cụm từ; (D) đồ hoạ vector 2D nền giấy kem, một nét mực biến hình xuyên suốt, thẻ ảnh thật pop up; bản đồ kiểu Google Maps kết hợp 2D + 3D (nhà mọc khối, cầu cạn); (E) vệ tinh tối tiêu đề vàng ánh kim, (F) viền vùng neon + checklist, (G) bản đồ xám tối giản phụ đề viền đen; (H) 'giải mã dòng tiền' nền b-roll tối, tiêu đề serif đậm từ khoá cam gạch chân, đồ hoạ số liệu ẩn dụ (chồng xu, lưới 100 ô, con dấu BÁN/MUA), dòng thời gian xuyên suốt. Tự soạn kịch bản có nguồn, giọng AI tiếng Việt miễn phí, mốc từng từ, nhạc nén theo giọng, -14 LUFS. Dùng khi người dùng nói 'video giải thích', 'video bản đồ', 'bản đồ số liệu', 'kiểu Nhật An / kiểu metro', 'hoạt hình 3D kể chuyện', 'clip kiểu BigBoss demo', 'giải mã dòng tiền', 'kiểu mag.studio / Trà Đá Biz', 'video phân tích doanh nghiệp', hoặc đưa chủ đề địa danh / quy hoạch / số liệu và muốn ra clip dọc."
+description: "Dựng video giải thích dọc 9:16 kiểu TikTok/Reels theo các phong cách đã học: (C) bản đồ vệ tinh tối nghiêng 3D + số liệu, biểu đồ, thẻ trích báo, phụ đề karaoke; (A) bản đồ vệ tinh màu tự nhiên, vùng tô màu, tiêu đề số tròn cam, thẻ chỉ số có icon, phụ đề trái kiểu MC; (B) hoạt hình 3D Blender tông xanh lá, linh vật, chữ rất to theo từng cụm từ; (D) đồ hoạ vector 2D nền giấy kem, một nét mực biến hình xuyên suốt, thẻ ảnh thật pop up; bản đồ kiểu Google Maps kết hợp 2D + 3D (nhà mọc khối, cầu cạn); (E) vệ tinh tối tiêu đề vàng ánh kim, (F) viền vùng neon + checklist, (G) bản đồ xám tối giản phụ đề viền đen; (H) 'giải mã dòng tiền' nền b-roll tối, tiêu đề serif đậm từ khoá cam gạch chân, đồ hoạ số liệu ẩn dụ (chồng xu, lưới 100 ô, con dấu BÁN/MUA), dòng thời gian xuyên suốt; giải thích giao thông/kẹt xe (chia đôi HÔM QUA|HÔM NAY, chấm xe từ hẻm dồn ra trục lớn trên tuyến OSM thật, hàng xe dài dần ở điểm thắt, mô phỏng chu kỳ đèn). Tự soạn kịch bản có nguồn, giọng AI tiếng Việt miễn phí, mốc từng từ, nhạc nén theo giọng, -14 LUFS. Dùng khi người dùng nói 'video giải thích', 'video bản đồ', 'bản đồ số liệu', 'kiểu Nhật An / kiểu metro', 'hoạt hình 3D kể chuyện', 'clip kiểu BigBoss demo', 'giải mã dòng tiền', 'kiểu mag.studio / Trà Đá Biz', 'video phân tích doanh nghiệp', 'kẹt xe', 'giao thông', 'sao sáng nào cũng kẹt', hoặc đưa chủ đề địa danh / quy hoạch / số liệu và muốn ra clip dọc."
 ---
 
 # Video giải thích 9:16 — bản đồ số liệu · bản đồ + MC · hoạt hình 3D
@@ -143,6 +143,23 @@ Ví dụ chạy được: `examples/i_review_dia_diem/dung_choi.py` (+ `kich_ban
     - Ví dụ: ảnh Gigamall toàn cảnh có logo, chụp góc Đường số 20 – Phạm Văn Đồng.
 - **Kết:** thu về bản đồ toàn vùng, mỗi câu tóm tắt nhấn ghim tương ứng (phóng 1,35×) + chip, ghim "?" xám + cung bay + hộp bình luận.
 - **Số liệu trong kịch bản người dùng gửi cũng phải kiểm.** Đo được trên OSM thì đo, ví dụ diện tích hồ bằng công thức shoelace trên polygon. Sai thì đọc câu an toàn hơn và báo người dùng.
+
+## Giải thích giao thông / kẹt xe — "Sao sáng nào cũng kẹt?" (11/12/2026, clip Thủ Đức kẹt xe)
+Ví dụ chạy được: `examples/j_giao_thong/` — `lay_tuyen.py` (chuẩn bị tuyến từ OSM) → `am_thanh.py` (hiệu ứng + ngắt nhạc) → `dung_ketxe.py` (+ `canh_vector.py`, `kich_ban.json`).
+- **Mở/kết chia đôi "HÔM QUA | HÔM NAY"** (ô trên/dưới cho khung dọc): mỗi ô có đồng hồ kim + số, xe máy (mũ cam = "mình"), xe buýt, đèn đỏ.
+  Câu "đi sớm 10 phút" → kim đồng hồ ô HÔM NAY tua lùi + chip xanh; câu chốt → cả 2 xe dừng sau xe buýt, kim tua tới, con dấu đỏ "KẸT SỚM 10 PHÚT!".
+  **Ngắt nhạc trước câu chốt** (đặt âm lượng nhạc 0 từ đầu câu chốt, vào lại đúng lúc đóng dấu) — làm trong `am_thanh.py` trước khi đưa vào `dung.xuat`. Kết: quay lại màn chia đôi, xe HÔM NAY nhích lên một chút, câu hỏi giữ ≥ 2 s.
+- **Tuyến thật từ OSM**: `duong_di` với `uu_tien` đúng tên đường (Quốc lộ 13, Cầu Bình Triệu 2, Xô Viết Nghệ Tĩnh; Phạm Văn Đồng, Cầu Bình Lợi). Giao lộ tìm bằng **nút chung** của 2 đường cùng tên
+  (không có nút chung = cầu vượt/hầm → lấy cặp điểm gần nhất). Nhánh nhập vào trục = đường có đầu mút nằm trên trục.
+- **Chấm xe từ hẻm dồn ra trục lớn**: dựng đồ thị đường một lần, chạy **Dijkstra ngược từ 2 điểm đích** (trục lớn rẻ hơn ×0,3) → mỗi nút hẻm có sẵn đường đi; gán đích theo trục **gần nhất về địa lý**
+  (gán theo chi phí thì mọi chấm dồn về một trục). Màu chấm theo trục (cam QL13, tím PVĐ), có đuôi ngắn; trục phát sáng đúng chữ đọc tên đường.
+- **Hàng xe dài dần ở điểm thắt** (`hang_xe_tuyen`): xe chạy tự do tới đuôi hàng `sB − Q(t)` thì bị nén (×0,13) và đổi màu đỏ; Q(t) tăng theo lời ("xe sau vẫn tới đều").
+  Chấm "MÌNH Ở ĐÂY" cam ở đuôi hàng + nét đứt tới cầu. Đoạn hẹp tô đỏ phát sáng. Chấm trắng phải có **viền tối** mới đọc được trên ảnh vệ tinh; chấm ≥ 8 px.
+- **Cảnh "Ví dụ minh họa" chu kỳ đèn** (`canh_vector.hang_xe`): nhìn từ trên, 6 làn, vạch dừng; chu kỳ (a0, a1, g0, g1): 40 xe tới đều, đèn xanh cho 30 xe qua (số qua liên tục `E(t)`).
+  Xe j giữ làn j % 6, hàng = (j − E)/6 → hàng chờ tự dồn lên; bộ đếm XE TỚI 40 / XE QUA 30 / CÒN CHỜ 10 → 20 → 30. Câu "đèn xanh mà xe mình vẫn đứng yên": **làn sóng xuất phát** chỉ cho vài hàng đầu nhích, xe "mình" ở cuối có vòng cam đứng yên.
+  Nhãn "VÍ DỤ MINH HỌA" hiện suốt cảnh vì số liệu chỉ minh hoạ.
+- Biển/ghim chiếu từ bản đồ có thể bay lên vùng tiêu đề khi camera nghiêng → **ẩn khi y < 640–700**. Chip đặt dưới phụ đề (y ≈ 1560) nếu trùng nhãn trên bản đồ.
+- Ảnh thật: Commons quanh QL13 / cầu Bình Triệu / Phạm Văn Đồng chỉ có ảnh Panoramio cũ (trước 2016) → không dùng (luật ảnh phải mới), báo người dùng.
 
 ## Cài đặt
 
