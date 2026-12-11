@@ -262,7 +262,7 @@ ANH = {
     "hd2": ("hd2_pho.jpg", "Đầu đường Hoàng Diệu 2", "07/2023 · Syced · CC0"),
     "hd2b": ("hd2_pho2.jpg", "Khu Hoàng Diệu 2 – Kha Vạn Cân", "07/2023 · Syced · CC0"),
     "giga": ("giga_dem.jpg", "Thủ Đức về đêm nhìn từ sân thượng Gigamall", "11/2024 · Xuanphuocle · CC BY-SA 4.0"),
-    "pvd": ("pvd.jpg", "Đại lộ Phạm Văn Đồng", "11/2024 · Xuanphuocle · CC BY-SA 4.0"),
+    "pvd": ("giga_toan_canh.jpg", "Gigamall – 240-242 Phạm Văn Đồng", "Ảnh đường phố KartaView · CC BY-SA 4.0"),
     "vp": ("vp_diamond.jpg", "Quảng trường Diamond – Vạn Phúc City", "01/2023 · Mickey Đại Phát · CC BY-SA 4.0"),
 }
 
@@ -643,7 +643,7 @@ def khung_ban_do(t):
         for k, (w, txt) in enumerate((("ăn", "VỪA ĂN UỐNG"), ("mua", "VỪA MUA SẮM"), ("vui", "VỪA VUI CHƠI"))):
             tt = t_tu("b1", w, 1 if w != "ăn" else 1)
             fr = pop(fr, chip(txt, TIM, True, 32), 250 + k * 0, 640 + k * 76, t - tt, ts("b2") - tt + 0.5, neo="cl")
-        fr = pop(fr, obj("b_pvd", lambda: bien_duong("ĐẠI LỘ PHẠM VĂN ĐỒNG")), W / 2, 1180, t - t_tu("b2", "đại"), te("b2") - t_tu("b2", "đại"))
+        fr = pop(fr, obj("b_pvd", lambda: bien_duong("ĐẠI LỘ PHẠM VĂN ĐỒNG")), W / 2, 1295, t - t_tu("b2", "đại"), te("b2") - t_tu("b2", "đại"))
     if ts("c1") <= t < ts("c4"):
         for k, (w, txt) in enumerate((("thoáng", "THOÁNG ĐÃNG"), ("cảnh", "CẢNH ĐẸP"), ("chụp", "THÍCH CHỤP HÌNH"))):
             tt = t_tu("c1", w); fr = pop(fr, chip(txt, HONG, True, 32), 110, 640 + k * 76, t - tt, ts("c3") - tt, neo="cl")
@@ -657,8 +657,8 @@ def khung_ban_do(t):
     fr = hien_that(fr, "ktx", t, t_tu("a1", "hội"), t_tu("a1", "hoàng") - 0.1, y=880, goc=2)
     fr = hien_that(fr, "hd2", t, t_tu("a2", "con"), t_tu("a2", "thức") - 0.05, y=860, goc=-2, toi=0.3)
     fr = hien_that(fr, "hd2b", t, t_tu("a2", "thức"), ts("a3") - 0.25, y=880, goc=2, toi=0.3)
-    fr = hien_that(fr, "giga", t, t_tu("b1", "giga") - 0.05, t_tu("b2", "đại") - 0.1, y=860, rong=900, cao=400)
-    fr = hien_that(fr, "pvd", t, t_tu("b2", "đại"), t_tu("b2", "nơi") - 0.05, y=840, rong=600, cao=640, goc=-2, toi=0.3)
+    fr = hien_that(fr, "giga", t, t_tu("b1", "giga") - 0.05, t_tu("b2", "nằm") - 0.1, y=860, rong=900, cao=400)
+    fr = hien_that(fr, "pvd", t, t_tu("b2", "nằm") - 0.05, t_tu("b2", "nơi") - 0.05, y=860, rong=900, cao=520, goc=-2, toi=0.35)
     fr = hien_that(fr, "vp", t, t_tu("c3", "quảng"), t_tu("c3", "cùng") - 0.05, x=W / 2 + 40, y=860, rong=560, cao=700, goc=2, toi=0.3)
     fr = dan(fr, obj("ngbd", nguon_ban_do), W / 2, H - 16, a=0.9, neo="bc")
     return fr
@@ -817,5 +817,5 @@ if __name__ == "__main__":
             cv2.imwrite(str(D / "thu" / f"{k:02d}_{tt:05.1f}.jpg"), cv2.cvtColor(np.clip(ve_khung(tt), 0, 255).astype(np.uint8), cv2.COLOR_RGB2BGR))
             print(k, f"{tt:.1f}s", f"{time.time() - t0:.2f}s", flush=True)
         sys.exit()
-    dung.xuat(__file__, "ve_khung", dai=MOC()["dai"], ra=D.parent / "ThuDuc_co_gi_choi_v2_anh_that.mp4", giong=D / "am" / "giong.wav",
+    dung.xuat(__file__, "ve_khung", dai=MOC()["dai"], ra=D.parent / "ThuDuc_co_gi_choi_v3_gigamall.mp4", giong=D / "am" / "giong.wav",
               nhac=D / "nhac.mp3", nhac_db=-20, so_tien_trinh=12)
