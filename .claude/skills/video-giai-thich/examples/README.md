@@ -18,3 +18,5 @@ Hai file lớn không kèm repo, tải lại khi chạy demo A:
 Số liệu và nguồn ghi trong docstring đầu mỗi file dựng.
 
 Kiểu D: ảnh thẻ pop up đặt trong `anh/` (tải từ Wikimedia Commons theo danh sách trong docstring, không kèm repo); nhạc đặt `nhac.mp3` (Mixkit "Sounds Good").
+
+Kiểu I (cắt dán giấy): `k_cat_dan_giay/demo_cat_dan.py <ra.mp4>` — demo 12 s không tiếng, thử đủ đồ vật (nhãn xé, gắp thú, lịch bóc, đồng hồ lật, trục năm, bản đồ giấy); nội dung minh hoạ, không phải số liệu thật.
