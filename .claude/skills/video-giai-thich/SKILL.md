@@ -233,3 +233,12 @@ Món ăn / quy trình: vẽ bằng vector từng trạng thái (bọc → cán �
   (2) KHÔNG dùng `hash()` chuỗi làm seed (mỗi tiến trình ra số khác → mép giấy nhấp nháy), dùng `zlib.crc32`.
 - **Tách lớp cho CapCut** (`lop_capcut.py`, chạy sau khi anh duyệt): không sửa file dựng, chỉ thay tạm hàm `nhan/dau/pop` để ghi lại mốc, rồi xuất hình từng cảnh không chữ + mỗi nhãn 1 MOV trong suốt
   + thanh chương / nguồn / giấy chuyển cảnh / phụ đề riêng; danh sách lớp + khung bắt đầu ở `capcut/lop.json`. Đưa vào xong phải ghép lại theo đúng track trong draft và so với bản duyệt (lệch TB ~1/255 là khớp).
+
+## Cảnh thật chạy song song với hình vẽ (15/12/2026, Bánh pía v3)
+Clip kiểu I **không chỉ có minh hoạ**: nói về món ăn / sản phẩm / nơi bán / cách làm thì phải có cảnh thật (sản phẩm, gian hàng, người mua, người ăn, thao tác làm).
+- **Tìm**: YouTube lọc giấy phép Creative Commons (`yt_dlp` với URL tìm kiếm kèm `&sp=EgIwAQ%3D%3D`), đọc lại trường `license` của TỪNG video phải là *Creative Commons Attribution*; loại video ghép lại của người khác, ảnh AI.
+- **Cắt**: khai báo trong `scripts/hinh_that.py` (bảng `NG`, `ID`, `C` là ví dụ của tập Bánh pía: nguồn, giây, tốc độ, cỡ thẻ, khung cắt bỏ logo) → `python hinh_that.py` cắt sẵn JPG → `that(fr, t, [("ten", giây)…], x, y)`.
+- **Bắt buộc** chạy `do_cat.py` (dò điểm chuyển cảnh) và xem khung ĐẦU + CUỐI từng cảnh: giây ước lượng từ contact sheet hay lệch 0,3–0,7 s, lọt shot trước hoặc phụ đề gốc.
+- **Bố cục**: trên = hình vẽ giải thích (thu ~0,68–0,85), dưới = đúng thao tác đó ngoài đời; nhãn bước nằm giữa. Thẻ ảnh không che nhãn địa danh trên bản đồ.
+- **Ghi nguồn**: nhãn "Video: <kênh> · CC BY" trên thẻ + `NGUON_HINH.txt` để dán vào mô tả bài đăng.
+- Đổi hình không đổi tiếng: so MD5 phần tiếng với bản trước để chắc giọng/nhạc giữ nguyên.
