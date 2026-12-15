@@ -215,3 +215,14 @@ python -m pip install -r .claude/skills/video-giai-thich/requirements.txt
 ```
 FFmpeg trong PATH. Kiểu B cần Blender 4.5 LTS (portable, không cần cài). Máy có GPU NVIDIA thì EEVEE nhanh (~0,5 s/khung 1080×1920).
 Nguồn ghi ở chân khung: "Ảnh vệ tinh © Esri, Maxar · Ranh giới © OpenStreetMap" (+ geoBoundaries nếu dùng).
+
+### Kiểu I cho clip lịch sử / địa giới hành chính (clip "Nguồn gốc quận Thủ Đức", 15/12/2026)
+Ví dụ chạy được: `examples/l_lich_su_dia_gioi/` — `giong.py kich_ban.json am` → `am_thanh.py` → `dung_nguongoc.py` (đặt `nhac_goc.mp3` cạnh file).
+- **Mảnh bản đồ = ranh giới thật**, cắt thành tờ giấy rời: tách (huyện → 3 quận), ghép lại (TP), đặt phường mới lên ranh quận cũ. Ranh giới quận/huyện trước 2021: geoBoundaries `VNM/ADM2` (CC BY, ghi nguồn);
+  ranh phường/xã sau 07/2025: Nominatim `polygon_geojson=1`. Nhãn không che mảnh đang nói → đặt ra ngoài, nối vạch đỏ.
+- **Câu đố mở đầu**: hai tấm bảng treo + vòng đếm ngược 2 giây (nhạc hạ xuống), đáp án quay lại ở chương sau bằng trục thời gian + con dấu.
+- **Câu thơ/trích dẫn**: dải giấy ngang đủ rộng để mỗi câu nằm trọn 1 dòng, hiện từng chữ theo lời đọc, tô vàng cụm chính. Vẽ mọi từ trên ô cao cố định để chung chân chữ.
+- **Giả thuyết chưa chắc**: giữ nhãn "MỘT CÁCH GIẢI THÍCH…" suốt đoạn, đóng dấu "CÒN BÀN LUẬN"; nhân vật lịch sử vẽ dáng tượng trưng không nét mặt + chip MINH HOẠ. Chữ Hán: đối chiếu nguồn từng mặt chữ, phông `msjhbd.ttc`.
+- Phụ đề: lời đọc viết số bằng chữ, `moc_sub()` đổi lại thành số và ngắt theo dấu câu.
+- **Lỗi đã gặp**: (1) câu bị `giong.py` tách đôi để đọc lại → có khoảng lặng >1 s giữa câu: soát `moc.json` và cắt lặng bằng `silenceremove=stop_periods=-1`;
+  (2) KHÔNG dùng `hash()` chuỗi làm seed (mỗi tiến trình ra số khác → mép giấy nhấp nháy), dùng `zlib.crc32`.
