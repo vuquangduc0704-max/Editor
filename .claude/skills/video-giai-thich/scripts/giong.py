@@ -10,21 +10,40 @@ Mốc từng chữ: Edge TTS tiếng Việt chỉ trả mốc theo câu → em �
 rồi khớp với chữ trong kịch bản (giữ đúng chính tả kịch bản). Không có whisper thì chia đều theo độ dài chữ.
 Lưu ý: kịch bản được gửi lên dịch vụ của Microsoft để đọc.
 """
-import argparse, asyncio, difflib, json, re, subprocess, sys, unicodedata
+import argparse, asyncio, difflib, hashlib, json, re, shutil, subprocess, sys, unicodedata
 from pathlib import Path
 
 GIONG_NU, GIONG_NAM = "vi-VN-HoaiMyNeural", "vi-VN-NamMinhNeural"
 
 
+def _kho(chu, giong, ra):
+    """Kho câu đã đọc được (theo nội dung + giọng) → chạy lại không phải xin dịch vụ lần nữa."""
+    k = Path(ra).parent / "_kho"; k.mkdir(exist_ok=True)
+    return k / (hashlib.md5(f"{giong}|{chu.strip()}".encode("utf-8")).hexdigest() + ".mp3")
+
+
+async def _doc_truoc(ds, thu_muc, vong=5, song_song=4):
+    """Đọc trước mọi câu song song; câu hỏng để vòng sau thử lại. ds = [(chữ, giọng)]."""
+    for v in range(vong):
+        con = [(c, g) for c, g in ds if not _kho(c, g, thu_muc / "x").exists()]
+        if not con: break
+        print(f"  doc truoc vong {v + 1}: con {len(con)} cau", file=sys.stderr, flush=True)
+        sem = asyncio.Semaphore(song_song)
+        async def mot(i, c, g):
+            async with sem: await _doc_1(c, g, thu_muc / f"_truoc_{i}.mp3", 4)
+        await asyncio.gather(*(mot(i, c, g) for i, (c, g) in enumerate(con)))
+
+
 async def _doc_1(chu, giong, ra, lan_thu=6):
     import edge_tts
-    goc = chu.strip()
+    goc = chu.strip(); kho = _kho(chu, giong, ra)
+    if kho.exists(): shutil.copy(kho, ra); return True
     bien = [goc, goc.rstrip(",.;:") + ".", goc.rstrip(",.;:"), goc.replace(",", "") , "... " + goc]   # dịch vụ hay từ chối ngẫu nhiên → đổi nhẹ cách gửi
     for lan in range(lan_thu):
         try:
-            await edge_tts.Communicate(bien[lan % len(bien)], giong).save(str(ra))
+            await asyncio.wait_for(edge_tts.Communicate(bien[lan % len(bien)], giong).save(str(ra)), 25)
             if ra.exists() and ra.stat().st_size > 1000:
-                return True
+                shutil.copy(ra, kho); return True
         except Exception as e:
             print("  doc lai", lan + 1, type(e).__name__, file=sys.stderr)
         await asyncio.sleep(1.5 + 1.5 * lan)
@@ -43,9 +62,13 @@ async def _doc(chu, giong, toc, ra):
         for k, p in enumerate(phan):
             f = ra.with_suffix(f".p{k}.mp3")
             if not await _doc_1(p, giong, f, 8): raise RuntimeError("Edge TTS khong doc duoc: " + p[:40])
-            files.append(f)
+            w = f.with_suffix(".wav")   # cắt lặng 2 đầu từng đoạn rồi chừa nghỉ ngắn → nối liền, không hụt hơi giữa câu
+            nghi = 0.18 if re.search(r"[,;:.]$", p) else 0.02
+            cat = "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse"
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(f), "-af", f"{cat},apad=pad_dur={nghi}", "-ar", "48000", "-ac", "1", str(w)], check=True)
+            files.append(w)
         lst = ra.with_suffix(".txt"); lst.write_text("".join(f"file '{f.name}'\n" for f in files), encoding="utf-8")
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(tam)], check=True, cwd=ra.parent)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), str(tam)], check=True, cwd=ra.parent)
     m = re.match(r"([+-]\d+)%", toc or "+0%"); he_so = 1 + int(m.group(1)) / 100 if m else 1.0
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(tam), "-af", f"atempo={he_so:.3f}", str(ra)], check=True)
 
@@ -114,6 +137,7 @@ def _moc_chu(wav, chu, dai):
 def lam_giong(kich_ban, thu_muc, giong=GIONG_NAM, toc="+8%", lap=False):
     thu_muc = Path(thu_muc); tam = thu_muc / "_giong"; tam.mkdir(parents=True, exist_ok=True)
     kb = json.loads(Path(kich_ban).read_text(encoding="utf-8-sig")) if not isinstance(kich_ban, dict) else kich_ban
+    asyncio.run(_doc_truoc([(c["chu"], c.get("giong", giong)) for c in kb["cau"]], tam))
     cau = kb["cau"]; ds = []; t = 0.25; out = []
     for i, c in enumerate(cau):
         mp3 = tam / f"{i:03d}_{c['id']}.mp3"; wav = mp3.with_suffix(".wav")

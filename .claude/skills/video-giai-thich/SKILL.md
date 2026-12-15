@@ -218,6 +218,11 @@ Nguồn ghi ở chân khung: "Ảnh vệ tinh © Esri, Maxar · Ranh giới © O
 
 ### Kiểu I cho clip lịch sử / địa giới hành chính (clip "Nguồn gốc quận Thủ Đức", 15/12/2026)
 Ví dụ chạy được: `examples/l_lich_su_dia_gioi/` — `giong.py kich_ban.json am` → `am_thanh.py` → `dung_nguongoc.py` (đặt `nhac_goc.mp3` cạnh file).
+
+**Khung dựng chung cho series kiểu I (15/12/2026, "Xe Ôm Biết Tuốt")** — `scripts/khung_cat_dan.py`: gom sẵn mốc lời (`ts/te/tt`), phụ đề đổi chữ → số,
+nhãn giấy, dấu, `minh_hoa`, vòng `dem_nguoc`, thanh chương, chip nguồn, tờ giấy quét giữa chương, ảnh soát `--thu`. Mỗi tập chỉ viết các cảnh `c1(fr, t)…` + `K.cau_hinh(...)`.
+`giong.py` nay đọc trước các câu song song (4 luồng), giữ kho `_giong/_kho` nên chạy lại không phải đọc lại, và tự cắt lặng khi câu phải tách đôi.
+Món ăn / quy trình: vẽ bằng vector từng trạng thái (bọc → cán → cuộn → cán → nướng → bẻ đôi), đổi trạng thái đúng chữ trong lời; mảng bóc vỏ phải có mép cong + thấy mặt trong, không cắt vuông.
 - **Mảnh bản đồ = ranh giới thật**, cắt thành tờ giấy rời: tách (huyện → 3 quận), ghép lại (TP), đặt phường mới lên ranh quận cũ. Ranh giới quận/huyện trước 2021: geoBoundaries `VNM/ADM2` (CC BY, ghi nguồn);
   ranh phường/xã sau 07/2025: Nominatim `polygon_geojson=1`. Nhãn không che mảnh đang nói → đặt ra ngoài, nối vạch đỏ.
 - **Câu đố mở đầu**: hai tấm bảng treo + vòng đếm ngược 2 giây (nhạc hạ xuống), đáp án quay lại ở chương sau bằng trục thời gian + con dấu.
