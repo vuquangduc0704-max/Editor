@@ -226,3 +226,5 @@ Ví dụ chạy được: `examples/l_lich_su_dia_gioi/` — `giong.py kich_ban.
 - Phụ đề: lời đọc viết số bằng chữ, `moc_sub()` đổi lại thành số và ngắt theo dấu câu.
 - **Lỗi đã gặp**: (1) câu bị `giong.py` tách đôi để đọc lại → có khoảng lặng >1 s giữa câu: soát `moc.json` và cắt lặng bằng `silenceremove=stop_periods=-1`;
   (2) KHÔNG dùng `hash()` chuỗi làm seed (mỗi tiến trình ra số khác → mép giấy nhấp nháy), dùng `zlib.crc32`.
+- **Tách lớp cho CapCut** (`lop_capcut.py`, chạy sau khi anh duyệt): không sửa file dựng, chỉ thay tạm hàm `nhan/dau/pop` để ghi lại mốc, rồi xuất hình từng cảnh không chữ + mỗi nhãn 1 MOV trong suốt
+  + thanh chương / nguồn / giấy chuyển cảnh / phụ đề riêng; danh sách lớp + khung bắt đầu ở `capcut/lop.json`. Đưa vào xong phải ghép lại theo đúng track trong draft và so với bản duyệt (lệch TB ~1/255 là khớp).
