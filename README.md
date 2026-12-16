@@ -30,3 +30,9 @@ hoạt hình 3D Blender. Tự soạn kịch bản có nguồn, giọng AI tiến
 Skill `.claude/skills/am-thanh-mc` — gọi `/am-thanh-mc`. Tự đo từng file rồi xử lý: lọc tạp âm AI DeepFilterNet theo mức nền ồn, chặn ù điện,
 vá kịch đỉnh/tiếng tách, hạ ồn khoảng nghỉ mềm, EQ thích nghi cho giọng rõ chữ, khử xì, nén 2 tầng, chuẩn độ to; soát ĐẠT/CẦN NGHE LẠI
 kèm ảnh phổ trước/sau và file nghe A/B. Gắn vào bản dựng clip bằng 2 dòng trong `build.py` của dự án (xem SKILL.md).
+
+## Kịch bản chữ → phim ngắn tâm lý 9:16
+
+Skill `.claude/skills/drama-editor` — gọi `/drama-editor <kịch bản hoặc file .txt/.md/.docx>`. Không cần footage, diễn viên, voice hay nhạc. Mặc định là Motion Storytelling:
+nhân vật vẽ bằng code có biểu cảm, động tác, nhép miệng; nhịp + nhạc đi theo cảm xúc; giọng Việt, phụ đề, soát chất lượng; duyệt xong đưa thẳng vào CapCut tách lớp.
+Máy mới: `python .claude/skills/drama-editor/scripts/drama.py setup`. Chế độ `--mode film` (ảnh + video AI trên GPU 8 GB, ~33 GB model) là tuỳ chọn.

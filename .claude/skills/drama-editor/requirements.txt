@@ -1,0 +1,17 @@
+# torch + torchvision: cai rieng tu https://download.pytorch.org/whl/cu128 (xem drama.py setup)
+diffusers>=0.40
+transformers
+accelerate
+peft
+safetensors
+huggingface_hub
+sentencepiece
+ftfy
+numpy
+scipy
+pillow
+opencv-python
+edge-tts
+faster-whisper
+av<17          # PyAV moi bo metadata_errors -> faster-whisper 1.2.1 loi
+skia-python
