@@ -51,12 +51,12 @@ def grip_front(c, L, tap=None, tips=True):
 
 
 # ---------- cả dáng
-def upper(c, L, t, face, seed, pose, lean, reach=None, **k):
+def upper(c, L, t, face, seed, pose, lean, reach=None, amp=1.0, freq=13.0, **k):
     """Thân + đầu + tay từ hông (0, 0), đang quay mặt về +x. pose: lap phone cross self umbrella swing reach"""
     F = L["long"]; w = 68 if F else 82; yw = k.pop("yaw", 0) * face; gz = k.pop("gaze", (0, 0)); tl = k.pop("tilt", 0) * face; W1 = 42; far = mix(L["top2"], "#000000", .15)
     H = lambda x, y, a=0, kd="fist": palm(c, L, x, y, .40, a, kd)
     with at(c, 0, 0, 1, lean * 8):
-        if pose == "swing": a = math.sin(t * 13) * 70; c.drawPath(path(("M", 10, -216), ("Q", 10 - a * .5, -130, 40 - a, -92)), line(far, W1))
+        if pose == "swing": a = math.sin(t * freq) * 70 * amp; c.drawPath(path(("M", 10, -216), ("Q", 10 - a * .5, -130, 40 - a, -92)), line(far, W1))
         if pose == "umbrella" and reach: limb(c, L, ((20, -212), (66, -120), reach), W1 - 2, far); palm(c, L, *reach, .36, 80, "flat")
         c.drawPath(path(("M", -w, -6), ("C", -w - 14, -120, -w - 4, -226, -w + 20, -252), ("C", -20, -276, 20, -276, w - 20, -252), ("C", w + 4, -226, w + 10, -120, w, -6), "Z"), fill(L["top"]))
         with at(c, 0, -338, (.44 * face, .44)): person(c, L, 0, 0, 1, t, seed=seed, body=False, yaw=yw, gaze=(gz[0] * face, gz[1]), tilt=tl, **k)
@@ -66,7 +66,18 @@ def upper(c, L, t, face, seed, pose, lean, reach=None, **k):
         elif pose in ("cross", "self"):                                        # khoanh tay / tự ôm mình cho ấm
             y = -128 if pose == "cross" else -146; c.drawPath(path(("M", w - 16, -206), ("Q", w + 20, -120, -6, y + 12)), line(far, W1)); limb(c, L, (s0, (-w + 2, -70), (w - 22, y)), W1); palm(c, L, w - 24, y, .36, 82, "flat")
         elif pose == "umbrella": limb(c, L, (s0, (-6, -70), (66, -176)), W1); palm(c, L, 64, -170, .42, 10, "fist")
-        elif pose == "swing": a = math.sin(t * 13) * 70; limb(c, L, (s0, (-w + 20 + a * .4, -110), (-10 + a, -96)), W1); H(-10 + a, -92, 60)
+        elif pose == "side": a = math.sin(t * freq) * 46 * amp; limb(c, L, (s0, (-w + 22, -110), (-w + 46 + a, -26)), W1); palm(c, L, -w + 46 + a, -28, .38, 176, "flat")
+        elif pose == "point": j = math.sin(t * 7) * 5; limb(c, L, (s0, (10, -190), (132 + j, -214)), W1); palm(c, L, 130 + j, -214, .42, 84, "fist"); c.drawLine(156 + j, -222, 196 + j, -226, line(L["skin"], 11))
+        elif pose == "wave": a = math.sin(t * 8) * 14; limb(c, L, (s0, (-w - 46, -190), (-w - 34 + a, -330)), W1); palm(c, L, -w - 34 + a, -328, .46, a, "open")
+        elif pose in ("hold", "reach") and reach: limb(c, L, (s0 if reach[0] > -40 else (w - 60, -206), ((s0[0] + reach[0]) / 2, max(-60, reach[1] + 46)), reach), W1); palm(c, L, *reach, .38, 92 if reach[0] > 0 else -92, "flat")
+        elif pose == "none": pass
+        elif pose == "carry": [limb(c, L, ((q * (w - 30), -214), (q * (w + 62), -330), (q * 62, -560)), W1) or palm(c, L, q * 62, -552, .44, -q * 6, "flat", q) for q in (1, -1)]
+        elif pose == "pockets":
+            for q in (1, -1): c.drawPath(path(("M", q * (w - 22), -18), ("L", q * (w + 34), 16), ("L", q * (w - 6), 40), "Z"), fill("#f4f1ea")); limb(c, L, ((q * (w - 26), -212), (q * (w + 58), -96), (q * (w + 22), -10)), W1); palm(c, L, q * (w + 20), -14, .36, 180 - q * 20, "fist")
+        elif pose == "table": limb(c, L, (s0, (-w + 22, -70), (104, -106)), W1); palm(c, L, 100, -106, .38, 88, "flat")
+        elif pose == "eat":
+            e = .5 + .5 * math.sin(t * 3.2); hx, hy = lerp(112, 74, e), lerp(-128, -258, e); limb(c, L, (s0, (10, -60), (hx, hy)), W1); palm(c, L, hx, hy, .38, 20, "fist"); [c.drawLine(hx - lerp(44, 34, e) + q * 4, hy - lerp(46, -18, e), hx + lerp(58, 10, e) + q * 9, hy + lerp(24, -66, e), line("#e8b57a", 4.5)) for q in (0, 1)]
+        elif pose == "swing": a = math.sin(t * freq) * 70 * amp; limb(c, L, (s0, (-w + 20 + a * .4, -110), (-10 + a, -96)), W1); H(-10 + a, -92, 60)
         else: limb(c, L, (s0, (-w + 8, -40), (64, -40)), W1); palm(c, L, 60, -40, .38, 86, "flat")
 
 
@@ -78,16 +89,16 @@ def sit(c, L, x, y, s, t, face=1, seed=0, pose="lap", lean=0.0, legs=1.0, **k):
         upper(c, L, t, face, seed, pose, lean, **k)
 
 
-def stand(c, L, x, y, s, t, face=1, seed=0, pose="swing", walk=0.0, lean=0.0, **k):
+def stand(c, L, x, y, s, t, face=1, seed=0, pose="swing", walk=0.0, lean=0.0, freq=13.0, **k):
     """Đứng / đi / chạy (walk 0 → 1); (x, y) = mặt đất dưới chân."""
-    F = L["long"]; leg = "#5b6b94" if F else "#2b3047"; shoe = "#f4efe6" if F else "#d9dde6"; A, B = 178, 170; bob = abs(math.sin(t * 13)) * 22 * walk
+    F = L["long"]; leg = "#5b6b94" if F else "#2b3047"; shoe = "#f4efe6" if F else "#d9dde6"; A, B = 178, 170; bob = abs(math.sin(t * freq)) * 22 * walk
     with at(c, x, y, (s * face, s)):
         hip = -(A + B + 22) - bob
         for i, dx in ((1, -14), (0, 16)):
-            p = t * 13 + i * math.pi; a = .62 * walk * math.sin(p) + (.06 if i == 0 else -.06); b = 1.25 * walk * max(0, math.cos(p)); kx, ky = dx + A * math.sin(a), hip + A * math.cos(a); fx, fy = kx + B * math.sin(a - b), ky + B * math.cos(a - b); col = leg if i == 0 else mix(leg, "#000000", .22)
+            p = t * freq + i * math.pi; a = .62 * walk * math.sin(p) + (.06 if i == 0 else -.06); b = 1.25 * walk * max(0, math.cos(p)); kx, ky = dx + A * math.sin(a), hip + A * math.cos(a); fx, fy = kx + B * math.sin(a - b), ky + B * math.cos(a - b); col = leg if i == 0 else mix(leg, "#000000", .22)
             c.drawPath(path(("M", dx, hip - 14), ("L", kx, ky), ("L", fx, fy)), line(col, 60))
             with at(c, fx, fy, 1, math.degrees(-(a - b)) * .6): c.drawRRect(rr(-32, -8, 104, 38, 19), fill(shoe if i == 0 else mix(shoe, "#000000", .25)))
-        with at(c, 0, hip + 10): upper(c, L, t, face, seed, pose, lean, **k)
+        with at(c, 0, hip + 10): upper(c, L, t, face, seed, pose, lean, amp=min(1, walk * 1.4), freq=freq, **k)
 
 
 CLOSED = (.2, .1, 1.0, .85)

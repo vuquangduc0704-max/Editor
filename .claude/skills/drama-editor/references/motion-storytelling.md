@@ -54,6 +54,14 @@ Số = giây từ đầu cảnh (âm = đã có sẵn). `"@từ trưa"` = lúc g
 - `dayring`: items [[chữ, phần 0–1, màu, giây]], gap_label + gap_at · `papers`: title, items [[chữ, giây tích]]
 - `strike`: như talk + word, word_at, strike_at · `threads`: hai người quay vào nhau, dây thành tim · `card` (END): hi, choices
 - Kể không chữ (`canh_dien.py`): `clockwait` (đợi cơm, trưa → đêm; spin, reply) · `spotlight` (bị hỏi cung; eyes) · `rift` (nứt đôi; open) · `teardrop` (nước mắt rơi lên story; hit) · `flood` (tin nhắn vây quanh rồi rơi rụng; calm) · `longwait` (ngày đêm trôi, chờ dưới mưa; cycles, stop, rain_at) · `umbrella` (chạy tới che ô, trời ấm; comes, at, stop) · `memory` (vỡ lẽ, ký ức hiện quanh đầu; panels)
+- Đời sống (`canh_doi.py`, tập 2–5), đều không chữ:
+  · Tiền bạc: `table2` (ngồi đối diện qua bàn; place restaurant|cafe|street, food fine|coffee|noodle, a/b có thể là bạn bè, bill [[giây, −1..1, độ dài]], card, away_a/b, eat, hold, laugh) · `wallet` (tiền bay khỏi ví; out, n) · `burden` (khối đè lên tay; items [[icon, giây]]) · `shrink` (hết tiền, thấy mình bé lại; other, at) · `noodle` (ăn mì gói cuối tháng; days, n, ping) · `hands` (tay đặt lên tay; item phone = đưa máy)
+  · Riêng tư: `whisper` (cả nhóm biết) · `leak` (chụp tin gửi nhóm; shot; back 1 = thu hồi) · `halfstory` (ảnh xé đôi, kể một phía; hide, cut, back 1 = ghép lại) · `accuse` (bị chỉ trỏ ngoài đường) · `monster` (con quỷ trong mắt người khác; at) · `keep` (dây thành tim + khoá; lock)
+  · Ranh giới: `bed` (11 giờ đêm, một người cầm máy; phone, pings, col) · `album` (ảnh cũ; items [{a, b, at, near}]) · `line` (vạch giữa tình bạn và tình yêu; me love friend at; mode draw = vẽ lại) · `walk` (nắm tay đi dạo)
+  · Lắng nghe: `rewind` (tua ngược) · `scold` (sếp la) · `pointed` (mọi ngón tay chĩa vào; at, calm) · `graded` (bị giơ bảng X hai lần; other, a, b) · `alone` · `sitdown` (bước tới ngồi cạnh; comes, at, touch, nod, warm) · `choice` (lắng nghe hay giải pháp; a, b)
+  · `thought` (người ở dưới, khung lớn chiếu một cảnh khác; panel {kind, p, at, t}) dùng cho điều đang nghĩ, so sánh, đảo vai.
+  · Vai phụ dùng ngay: ban_nu ban_nu2 ban_nam ban_nam2 nu_khac nam_khac sep.
+- Thẻ kết đổi nền: `END: [{p: {scene: {kind, t, p}}}]` (mặc định là cảnh ôm).
 - `dayring` nhận `icon:work|beer|game|heart` thay chữ; `gap_who` = chân dung bị ép mỏng, `gap_keep` = được giữ chỗ
 - Tâm trạng: normal happy confused frustrated angry disappointed sad regretful calm silent. Tone: night cold dark warm day.
 - Chuyển cảnh `tr`: cut snap fade slow slide up iris zoom. Tiếng `sfx` `[tên, giây, độ dài]`: pop ting whoosh thud paper tick clock key crowd cup phone door rain heart riser drone boom crack drop breath steps shimmer.
@@ -62,7 +70,9 @@ Số = giây từ đầu cảnh (âm = đã có sẵn). `"@từ trưa"` = lúc g
 ## Lỗi đã gặp
 - Phụ đề trắng chìm vào áo kem, đè ô nhắn tin → nền bo tròn, hạ thấp, ngắt ở dấu phẩy. Tay cầm máy che tin nhắn → ngón tay chỉ chạm mép máy.
 - Đồ vật phải có tay cầm (ly bia lơ lửng); nhãn không đè mặt; phủ xanh/tối lên da quá 20 % là mặt xám.
+- Mốc `"@cụm"` khớp LẦN ĐẦU cụm đó xuất hiện, không phân biệt hoa thường: "@Em muốn" trúng "Điều em muốn" → ghi dài thêm ("@Em muốn biết").
+- Cảnh sau phải nối tông màu cảnh trước: ôm sau một cảnh ấm thì `hug` thêm `tone: warm`.
 - Xem bảng duyệt chưa đủ: phụ đề chỉ có ở bản dựng, phải soi lại `qc/contact.jpg`.
 
 ## Mẫu đầy đủ
-`samples/motion_tap01.json` (tập "Có thời gian đăng story…", bản 3: 25 cảnh, 71 s, có nhịp + nhạc theo hồi + cử chỉ tay).
+`samples/motion_tap02.json` … `motion_tap05.json` (tiền bạc, riêng tư, ranh giới, lắng nghe) và `samples/motion_tap01.json` (tập "Có thời gian đăng story…", bản 3: 25 cảnh, 71 s, có nhịp + nhạc theo hồi + cử chỉ tay).

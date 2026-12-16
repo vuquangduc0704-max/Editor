@@ -354,14 +354,15 @@ def threads(c, t, D, p, X):
 def hug(c, t, D, p, X):
     """Bước lại gần rồi ôm thật, phòng ấm dần. at = giây bắt đầu bước tới, dur"""
     from dang import embrace
-    a, b = X.pair; u = ramp(t, p.get("at", .2), p.get("dur", 1.5)); v = ss(u); T = tuple(mix(i, j, v) for i, j in zip(TONES["night"], TONES["warm"])); c.save(); px = cam(c, t, D, p.get("cam", "push"), .10); room(c, t, T, px, .9, 0, 6); glow(c, W / 2, 900, 900, "#ffc98f", .30 * v)
+    a, b = X.pair; u = ramp(t, p.get("at", .2), p.get("dur", 1.5)); v = ss(u); T = tuple(mix(i, j, v) for i, j in zip(TONES[p.get("tone", "night")], TONES["warm"])); c.save(); px = cam(c, t, D, p.get("cam", "push"), .10); room(c, t, T, px, .9, 0, 6); glow(c, W / 2, 900, 900, "#ffc98f", .30 * v)
+    if X.look[b]["long"] and not X.look[a]["long"]: a, b = b, a; c.translate(W, 0); c.scale(-1, 1)       # cô luôn là người tựa vào anh, dù đứng bên nào
     embrace(c, X.look[a], X.look[b], W / 2, p.get("y", 760), p.get("s", 1.22), t, u, (T[3], .26, 1)); motes(c, t, T[3], 22, .3); vignette(c, .4); c.restore()
 
 
 def card(c, t, D, p, X):
     """Kết: hai người sát nhau trong phòng ấm; message → ask (từ ask_at) + choices. hi = cụm tô vàng."""
     k0 = p.get("ask_at", NEVER); sw = ss(ramp(t, k0 - .45, .35)); part = p.get("part")      # part: bg = bỏ chữ, msg / ask = chỉ chữ (tách lớp cho CapCut)
-    if part in (None, "bg"): hug(c, t + 9, D + 9, dict(at=-9, y=1010, s=1.02, cam="pull"), X)
+    if part in (None, "bg"): q = p.get("scene"); KINDS[q["kind"]](c, t + q.get("t", 0), D + q.get("t", 0), q["p"], X) if q else hug(c, t + 9, D + 9, dict(at=-9, y=1010, s=1.02, cam="pull"), X)
     if part in (None, "bg"): c.drawRect(skia.Rect.MakeWH(W, H), P(Shader=skia.GradientShader.MakeLinear([(0, 300), (0, 1150)], [rgb("#1d1230", .93), rgb("#1d1230", 0)])))
     msg = p.get("message", ""); low = msg.lower(); pos = k = 0; y = 300; z = 56
     if sw < 1 and part in (None, "msg"):

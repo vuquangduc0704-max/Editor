@@ -107,7 +107,7 @@ def scored(prj, b, voice, V, n):
         if not f: continue
         m = tn.load(f); e = np.sqrt(np.convolve((m.mean(1) ** 2)[::480], np.ones(200) / 200, "same")); e /= e.max(); st = next((k for k, q in enumerate(e) if q > .12), 0) * 480      # bỏ đoạn dạo đầu quá nhỏ
         if "swell" in s and len(m) > L + SR:
-            w = int((tm(s["swell"]) - a) * 100); c = range(0, (len(m) - L) // 480, 50); st = max(c, key=lambda k: e[k + w:k + w + 600].mean() - .9 * e[k:k + max(w, 50)].mean() + .4 * (e[k:k + 100].mean() < .5)) * 480
+            w = int((tm(s["swell"]) - a) * 100); c = range(0, (len(m) - L) // 480, 50); st = max(c, key=lambda k: e[k + w:k + w + 600].mean() - .9 * e[k:k + max(w, 50)].mean() + .4 * (e[k:k + 100].mean() < .5) - 2 * (e[k + L // 480 - 700:k + L // 480 - 200].mean() < .6 * e[k:k + L // 480].mean())) * 480      # không chọn đoạn rơi vào đuôi bài đang tắt dần
         m = tn.bed(m[st:], L, 0.0); m = lfilter(*tn.peaking(3000, -3, .9), m, axis=0); M = tn.integrated(m); mk = np.asarray(mask)[i // 480: i // 480 + L // 480 + 1]; g = tn.to_samples(tn.gain_curve(mk, V - s.get("under", 17) - M, V - s.get("rest", 9) - M, .15, .8), L); x = np.arange(L) / SR
         seg = m * (g * np.clip(x / s.get("fin", .8), 0, 1) * np.clip((x[-1] - x) / s.get("fout", 1.2), 0, 1))[:, None]; mus[i:i + L] += seg[: n - i]; names.append(f.name)
     return mus, names

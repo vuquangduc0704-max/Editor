@@ -3,16 +3,23 @@ import re
 from common import FONTS, dump
 
 
+JOIN = set("nhưng mà vì nên để thì và hay hoặc lại nếu khi lúc của với không như đang là tại vẫn mỗi cùng rồi còn".split())
+
+
 def chunks(words, size, lines, comma=False):
     """Gom chữ thành khối ≤ `lines` dòng × `size` ký tự, ngắt ở dấu câu khi được."""
-    out = []; cur = []
-    for w in words:
-        if cur and comma and cur[-1][2][-1] == "," and len(cur) >= 4: out.append(cur); cur = []
-        if cur and (len(wrap([x[2] for x in cur + [w]], size)) > lines or (cur[-1][2][-1] in ".?!…" and len(cur) >= 2)): out.append(cur); cur = []
-        cur.append(w)
-    if cur: out.append(cur)
-    if len(out) > 1 and len(out[-1]) == 1 and len(out[-2]) > 2: out[-1].insert(0, out[-2].pop())     # không để một chữ lẻ
-    return out
+    out = []; S = [[]]
+    for w in words:                                                          # mỗi câu một nhóm; câu một chữ ("Ủa?") đi cùng câu sau nếu nói liền
+        if S[-1] and S[-1][-1][2][-1] in ".?!…" and (len(S[-1]) >= 2 or w[0] - S[-1][-1][1] > .3): S.append([])
+        S[-1].append(w)
+    fits = lambda q: len(wrap([x[2] for x in q], size)) <= lines
+    def cost(q, i):                                                          # ngắt sau chữ i−1: dấu phẩy > quãng nghỉ > trước từ nối > cho đều
+        n = q[i][2].lower().strip(",.?!"); return abs(i / len(q) - .5) * 2 - 1.2 * (q[i - 1][2][-1] in ",;:") - .6 * (q[i][0] - q[i - 1][1] > .12) - .7 * (n in JOIN) + 3 * (min(i, len(q) - i) < 2)
+    def split(q):
+        if len(q) < 4 or fits(q) and not (comma and any(x[2][-1] == "," for x in q[3:-2]) and len(q) > 6): return [q]
+        i = min(range(1, len(q)), key=lambda i: cost(q, i)); return split(q[:i]) + split(q[i:])
+    for q in S: out += split(q)
+    return [q for q in out if q]
 
 
 def wrap(ws, size):

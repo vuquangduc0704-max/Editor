@@ -132,5 +132,15 @@ class Motion(unittest.TestCase):
         import subs
         C = subs.chunks([[0, 0, q] for q in "Anh bận không trả lời em, nhưng vẫn đăng story à?".split()], 28, 2, True); self.assertTrue(C[0][-1][2].endswith(","))
 
+    def test_canh_doi_ve_duoc(self):
+        """Mọi cảnh trong mẫu tập 2–5 đều có hàm vẽ; vài cảnh chính vẽ thật ra hình, không trống."""
+        import numpy as np, skia, canh, canh_dien, canh_doi, ve
+        for f in (Path(__file__).parent.parent / "samples").glob("motion_tap*.json"):
+            for q in json.loads(f.read_text(encoding="utf-8"))["shots"].values(): [self.assertIn(h.get("kind", "card"), canh.KINDS) for h in q]
+        class X: look = {"F": ve.LOOK["female"], "M": ve.LOOK["male"]}; side = {"F": -1, "M": 1}; pair = ("F", "M"); place = "living_room"; mouth = staticmethod(lambda w, t: (0, 0))
+        a = np.zeros((1920, 1080, 4), np.uint8); s = skia.Surface.MakeRasterDirect(skia.ImageInfo.MakeN32Premul(1080, 1920), a); c = s.getCanvas()
+        for k, p in (("table2", dict(place="street", hold=.1)), ("noodle", dict(who="M")), ("monster", dict(who="M")), ("line", dict(me="M", love="F")), ("sitdown", dict(who="F", comes="M")), ("graded", dict(who="F", other="M", a=.2, b=.5))):
+            c.save(); c.clear(0xFF000000); canh.KINDS[k](c, 1.5, 3, p, X()); c.restoreToCount(1); s.flushAndSubmit(); self.assertGreater(a[:, :, :3].std(), 10, k)
+
 
 if __name__ == "__main__": unittest.main()

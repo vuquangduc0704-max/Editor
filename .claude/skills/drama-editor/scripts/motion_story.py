@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 from common import CFG, SKILL, dump, ff, load, sha
 
-ENGINE = [SKILL / "scripts" / f for f in ("ve.py", "canh.py", "canh_dien.py", "dang.py", "motion_story.py")]
+ENGINE = [SKILL / "scripts" / f for f in ("ve.py", "canh.py", "canh_dien.py", "dang.py", "canh_doi.py", "motion_story.py")]
 TR = dict(cut=0, fade=.4, slow=.9, snap=.2, slide=.42, up=.42, iris=.5, zoom=.4)
 
 
@@ -104,7 +104,7 @@ class Ctx:
 
 
 def draw(c, X, h, t):
-    import canh, canh_dien
+    import canh, canh_dien, canh_doi
     X.t0 = h["start"]; n = c.save(); canh_dien.fx_under(c, t, h["fx"]); canh.KINDS[h["kind"]](c, t, h["end"] - h["start"], h["p"], X); c.restoreToCount(n); canh_dien.fx_over(c, t, h["fx"])
     for k in h["kin"]: canh.kinetic(c, t, k)
 
