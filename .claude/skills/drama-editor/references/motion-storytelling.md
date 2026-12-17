@@ -61,6 +61,15 @@ Số = giây từ đầu cảnh (âm = đã có sẵn). `"@từ trưa"` = lúc g
   · Lắng nghe: `rewind` (tua ngược) · `scold` (sếp la) · `pointed` (mọi ngón tay chĩa vào; at, calm) · `graded` (bị giơ bảng X hai lần; other, a, b) · `alone` · `sitdown` (bước tới ngồi cạnh; comes, at, touch, nod, warm) · `choice` (lắng nghe hay giải pháp; a, b)
   · `thought` (người ở dưới, khung lớn chiếu một cảnh khác; panel {kind, p, at, t}) dùng cho điều đang nghĩ, so sánh, đảo vai.
   · Vai phụ dùng ngay: ban_nu ban_nu2 ban_nam ban_nam2 nu_khac nam_khac sep.
+- Tập 6–10 (`canh_song.py`), đều không chữ:
+  · Đòi chia tay: `pull` (níu tay giữ lại; at 3 mốc = 3 khung, 1 mốc = toàn khung; slip = tay tuột) · `mendheart` (tim nứt rồi khâu lại, lần sau nứt tiếp; hits) · `muted` (muốn nói rồi nuốt vào; tries) · `leavedoor` (cửa khép lại, cao trào; go, shut [đầu, cuối])
+  · Việc nhà: `gaming` (giỏ đồ rơi, anh chơi game; at, pause) · `gamepad` (pause | off) · `chore` (item dishes|trash, reveal = cô đứng sau nhắc, t0 nối cảnh) · `mindload` (việc phải nhớ quay quanh đầu; items, heavy, stop) · `shift` (cùng đi làm, về nhà một người vẫn làm; rest, work) · `mess` (phòng bừa; clean 1 = gọn, who + at = về tới cửa, him) · `handover` (việc bay sang phía anh; 3 items) · `homejob` (item fridge|washer)
+  · Đùa quá trớn: `banquet` (bàn tiệc; laugh [đầu, cuối], prize + crack = điều tin cậy bị đem ra cười, focus, tease + stop = cô đưa tay ngăn) · `carout` · `carin` (trong xe; away_a/b, touch, still, warm) · `secret` (trao điều thầm kín; own 1 + crack) · `mask` (mặt nạ cười hạ xuống; drop)
+  · Mật khẩu: `tablephone` (mode grab|lay|pick|putdown|push) · `privacy` (ba ngăn có khoá) · `surveil` (camera, kính lúp; items) · `trust` (bấm thì sáng, nhả thì tắt; press [[bấm, nhả]])
+  · Ước mơ: `promo` · `climb` (leo bậc tới ngôi sao) · `balloons` (bóng ước mơ bay mất; items, reveal = bóng người kia còn nguyên) · `daybreak` (sang hôm sau) · `lift` (thang máy; out 1 = nền thẻ kết)
+  · Icon thêm: shirt water bolt cart calendar plane camera pin call star dish trash.
+- `talk` nhận `wear` (đổi trang phục) và `place` car | lift. `choice` nhận `syms`, `mood`, `tone`. Cấp phim: `"weather": "rain"` (mưa ngoài cửa sổ), `"places": {"S02": "car"}` (tiếng nền theo từng phân cảnh).
+- Cảnh đầu của câu: `at` của riêng cảnh phải nằm trong `p`; `at` ngoài `p` là giây cắt sang cảnh đó.
 - Thẻ kết đổi nền: `END: [{p: {scene: {kind, t, p}}}]` (mặc định là cảnh ôm).
 - `dayring` nhận `icon:work|beer|game|heart` thay chữ; `gap_who` = chân dung bị ép mỏng, `gap_keep` = được giữ chỗ
 - Tâm trạng: normal happy confused frustrated angry disappointed sad regretful calm silent. Tone: night cold dark warm day.
@@ -72,7 +81,11 @@ Số = giây từ đầu cảnh (âm = đã có sẵn). `"@từ trưa"` = lúc g
 - Đồ vật phải có tay cầm (ly bia lơ lửng); nhãn không đè mặt; phủ xanh/tối lên da quá 20 % là mặt xám.
 - Mốc `"@cụm"` khớp LẦN ĐẦU cụm đó xuất hiện, không phân biệt hoa thường: "@Em muốn" trúng "Điều em muốn" → ghi dài thêm ("@Em muốn biết").
 - Cảnh sau phải nối tông màu cảnh trước: ôm sau một cảnh ấm thì `hug` thêm `tone: warm`.
+- Xuống dòng xé đôi từ ghép ("thời / gian", "chia / tay") → `ngat_chu.py` lo cho phụ đề, thẻ kết, tin nhắn; gặp từ mới bị xé thì thêm vào `GHEP`.
+- Người trong khung hồi tưởng nhép miệng theo lời đang kể → `thought` tự khép miệng, `banquet` dùng `mute: 1`.
+- Vật bay quanh người không được lướt qua mặt: nửa dưới vòng quay phải đi sau lưng.
+- Chữ trắng/kem, trang phục: cảnh cầm máy (`chat`, `held`) phải nhận cùng `wear` + `place` với cảnh trước và sau.
 - Xem bảng duyệt chưa đủ: phụ đề chỉ có ở bản dựng, phải soi lại `qc/contact.jpg`.
 
 ## Mẫu đầy đủ
-`samples/motion_tap02.json` … `motion_tap05.json` (tiền bạc, riêng tư, ranh giới, lắng nghe) và `samples/motion_tap01.json` (tập "Có thời gian đăng story…", bản 3: 25 cảnh, 71 s, có nhịp + nhạc theo hồi + cử chỉ tay).
+`samples/motion_tap02.json` … `motion_tap10.json` (tiền bạc, riêng tư, ranh giới, lắng nghe, đòi chia tay, việc nhà, đùa quá trớn, mật khẩu, thăng chức) và `samples/motion_tap01.json` (tập "Có thời gian đăng story…", bản 3: 25 cảnh, 71 s, có nhịp + nhạc theo hồi + cử chỉ tay).

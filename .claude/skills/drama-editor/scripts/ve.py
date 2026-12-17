@@ -2,6 +2,7 @@
 import math, random
 import skia
 from common import FONTS
+from ngat_chu import xuong_dong
 
 W, H = 1080, 1920
 P = skia.Paint; AA = dict(AntiAlias=True)
@@ -64,12 +65,7 @@ def text(c, s, x, y, size, col="#ffffff", w="Bold", al="c", a=1.0, shadow=0):
     if shadow: c.drawString(s, x, y + size * .04, f, fill("#000000", shadow * a, size * .16))
     c.drawString(s, x, y, f, fill(col, a)); return n
 def wrap(s, size, width, w="Bold"):
-    L = [""]
-    for q in s.split():
-        if L[-1] and tw(L[-1] + " " + q, size, w) > width: L.append(q)
-        else: L[-1] = (L[-1] + " " + q).strip()
-    if len(L) > 1 and len(L[-1].split()) == 1 and len(L[-2].split()) > 2: a = L[-2].split(); L[-2] = " ".join(a[:-1]); L[-1] = a[-1] + " " + L[-1]
-    return L
+    return xuong_dong(s.split(), lambda q: tw(q, size, w), width)
 
 
 # ---------- nhân vật

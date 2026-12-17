@@ -1,9 +1,8 @@
 """Phụ đề: chữ lấy nguyên từ kịch bản, mốc từ giọng thật. Xuất SRT + ASS (ASS để in vào hình)."""
 import re
 from common import FONTS, dump
+from ngat_chu import JOIN, dinh, xuong_dong
 
-
-JOIN = set("nhưng mà vì nên để thì và hay hoặc lại nếu khi lúc của với không như đang là tại vẫn mỗi cùng rồi còn".split())
 
 
 def chunks(words, size, lines, comma=False):
@@ -14,7 +13,7 @@ def chunks(words, size, lines, comma=False):
         S[-1].append(w)
     fits = lambda q: len(wrap([x[2] for x in q], size)) <= lines
     def cost(q, i):                                                          # ngắt sau chữ i−1: dấu phẩy > quãng nghỉ > trước từ nối > cho đều
-        n = q[i][2].lower().strip(",.?!"); return abs(i / len(q) - .5) * 2 - 1.2 * (q[i - 1][2][-1] in ",;:") - .6 * (q[i][0] - q[i - 1][1] > .12) - .7 * (n in JOIN) + 3 * (min(i, len(q) - i) < 2)
+        n = q[i][2].lower().strip(",.?!"); return abs(i / len(q) - .5) * 2 - 1.2 * (q[i - 1][2][-1] in ",;:") - .6 * (q[i][0] - q[i - 1][1] > .12) - .7 * (n in JOIN) + 3 * (min(i, len(q) - i) < 2) + 2.5 * dinh(q[i - 1][2], q[i][2])
     def split(q):
         if len(q) < 4 or fits(q) and not (comma and any(x[2][-1] == "," for x in q[3:-2]) and len(q) > 6): return [q]
         i = min(range(1, len(q)), key=lambda i: cost(q, i)); return split(q[:i]) + split(q[i:])
@@ -23,14 +22,7 @@ def chunks(words, size, lines, comma=False):
 
 
 def wrap(ws, size):
-    L = [""]
-    for w in ws:
-        if L[-1] and len(L[-1]) + 1 + len(w) > size: L.append(w)
-        else: L[-1] = (L[-1] + " " + w).strip()
-    if len(L) == 2 and len(L[1]) < len(L[0]) * .45:                                                    # cân hai dòng
-        a = " ".join(L).split(); i = min(range(1, len(a)), key=lambda i: abs(len(" ".join(a[:i])) - len(" ".join(a[i:])))); b = [" ".join(a[:i]), " ".join(a[i:])]
-        if max(map(len, b)) <= size: L = b
-    return L
+    return xuong_dong(ws, len, size)
 
 
 def pill(lines, size, W, bottom):

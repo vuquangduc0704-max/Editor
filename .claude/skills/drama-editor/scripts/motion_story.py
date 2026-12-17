@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 from common import CFG, SKILL, dump, ff, load, sha
 
-ENGINE = [SKILL / "scripts" / f for f in ("ve.py", "canh.py", "canh_dien.py", "dang.py", "canh_doi.py", "motion_story.py")]
+ENGINE = [SKILL / "scripts" / f for f in ("ve.py", "ngat_chu.py", "canh.py", "canh_dien.py", "dang.py", "canh_doi.py", "canh_song.py", "motion_story.py")]
 TR = dict(cut=0, fade=.4, slow=.9, snap=.2, slide=.42, up=.42, iris=.5, zoom=.4)
 
 
@@ -60,7 +60,7 @@ def plan(prj):
         for j, h in enumerate(L): st.append(cur if j == 0 else x["s"] + h["_t"] if "_t" in h else when(h["at"], words, x["s"], x["e"]) - .08 if isinstance(h["at"], str) else x["s"] + h["at"])
         for j, h in enumerate(L):
             s = st[j]; f = lambda q, s=s: when(q, words, x["s"], x["e"]) - s
-            shots.append(dict(scene=x["scene"], element=e["id"], start=s, kind=h["kind"], p=resolve(h.get("p", {}), f), kin=resolve(h.get("kin", []), f), fx=resolve(h.get("fx", []), f), sfx=resolve(h.get("sfx", []), f), tr=h.get("tr", "cut"), speaker=e["character_id"], emotion=e["emotion"], beat=e["beat"]))
+            shots.append(dict(scene=x["scene"], element=e["id"], start=s, kind=h["kind"], p=resolve(h.get("p", {}), f), kin=resolve(h.get("kin", []), f), fx=resolve(h.get("fx", []), f), sfx=resolve(h.get("sfx", []), f), tr=h.get("tr", "cut"), place=h.get("place") or dr.get("places", {}).get(x["scene"]), speaker=e["character_id"], emotion=e["emotion"], beat=e["beat"]))
         cur = nxt
     h = (D.get("END") or [{}])[0]; p = dict(dict(message=sc["message"], ask=ask, hi=[]), **h.get("p", {}))
     if ask: p["ask_at"] = round(a + .35, 3)
@@ -69,10 +69,10 @@ def plan(prj):
         fa = round(h["start"] * fps); fb = round((shots[i + 1]["start"] if i + 1 < len(shots) else total) * fps)
         if fb - fa < 12: raise ValueError(f"Cảnh {h['kind']} của {h['element']} chỉ dài {fb - fa} khung: dời mốc at")
         who = [h["p"][k] for k in ("who",) if k in h["p"]] or list(bib)[:2]
-        h.update(id=f"SH{i + 1:02d}", start=fa / fps, end=fb / fps, frames=fb - fa, framing=h["kind"].upper(), subjects=who, face_characters=[], location=dr.get("place", "living_room"), camera_movement=h["p"].get("cam", "push"), transition=h["tr"],
-                 visual_prompt=f"{h['kind']} {json.dumps(h['p'], ensure_ascii=False)}", dialogue_id=h["element"] if (h["element"] or "").startswith("D") else None, lip_sync="miệng vẽ theo âm lượng giọng thật", sound=dict(ambience=dr.get("place", "living_room"), sfx=h.pop("sfx")))
+        h.update(id=f"SH{i + 1:02d}", start=fa / fps, end=fb / fps, frames=fb - fa, framing=h["kind"].upper(), subjects=who, face_characters=[], location=h.get("place") or dr.get("place", "living_room"), camera_movement=h["p"].get("cam", "push"), transition=h["tr"],
+                 visual_prompt=f"{h['kind']} {json.dumps(h['p'], ensure_ascii=False)}", dialogue_id=h["element"] if (h["element"] or "").startswith("D") else None, lip_sync="miệng vẽ theo âm lượng giọng thật", sound=dict(ambience=h.pop("place", None) or dr.get("place", "living_room"), sfx=h.pop("sfx")))
     order = ["id", "scene", "element", "start", "end", "kind"]
-    b = dict(mode="motion", total=shots[-1]["end"], card_start=shots[-1]["start"], director_reviewed=bool(D), place=dr.get("place", "living_room"), names=dr.get("names", {}), score=dr.get("score", []), look=dr.get("look", {}), auto=[x["id"] for x in els if x["id"] not in D],
+    b = dict(mode="motion", total=shots[-1]["end"], card_start=shots[-1]["start"], director_reviewed=bool(D), place=dr.get("place", "living_room"), weather=dr.get("weather"), names=dr.get("names", {}), score=dr.get("score", []), look=dr.get("look", {}), auto=[x["id"] for x in els if x["id"] not in D],
              dialogue=[dict(id=x["id"], type=x["el"]["type"], character=x["el"]["character_id"], start=round(x["s"], 3), end=round(x["e"], 3), beat=x["el"]["beat"], emotion=x["el"]["emotion"]) for x in els if x["el"]["type"] != "action"], shots=[{**{k: h[k] for k in order}, **h} for h in shots])
     dump(prj.p("storyboard", "storyboard.json"), b); storyboard.write_csv(prj, b)
 
@@ -81,7 +81,7 @@ def plan(prj):
 class Ctx:
     def __init__(s, prj):
         import ve
-        b = prj.board; s.look = {}; s.name = {}; s.side = {}; n = {}; s.place = b["place"]; s.t0 = 0.0
+        b = prj.board; s.look = {}; s.name = {}; s.side = {}; n = {}; s.place = b["place"]; s.wet = int(b.get("weather") == "rain"); s.t0 = 0.0
         alt = [dict(), dict(hair="#3b2620", shine="#6b4738", top="#8fb8a0", top2="#6b957e"), dict(hair="#151a26", top="#c9788a", top2="#a65a6d")]
         for c in prj.bible["characters"]: k = n.get(c["gender"], 0); n[c["gender"]] = k + 1; s.look[c["id"]] = {**ve.LOOK[c["gender"]], **alt[k % 3], **b["look"].get(c["id"], {})}; s.name[c["id"]] = b["names"].get(c["id"], c["name"]); s.side[c["id"]] = -1 if c["screen_side"] == "left" else 1
         ids = sorted(s.look, key=lambda c: s.side[c]); s.pair = (ids[0], ids[1 if len(ids) > 1 else 0]); s.env = []
@@ -104,8 +104,8 @@ class Ctx:
 
 
 def draw(c, X, h, t):
-    import canh, canh_dien, canh_doi
-    X.t0 = h["start"]; n = c.save(); canh_dien.fx_under(c, t, h["fx"]); canh.KINDS[h["kind"]](c, t, h["end"] - h["start"], h["p"], X); c.restoreToCount(n); canh_dien.fx_over(c, t, h["fx"])
+    import canh, canh_dien, canh_doi, canh_song
+    canh.WET[0] = X.wet; X.t0 = h["start"]; n = c.save(); canh_dien.fx_under(c, t, h["fx"]); canh.KINDS[h["kind"]](c, t, h["end"] - h["start"], h["p"], X); c.restoreToCount(n); canh_dien.fx_over(c, t, h["fx"])
     for k in h["kin"]: canh.kinetic(c, t, k)
 
 
@@ -170,7 +170,7 @@ def posters(prj):
 
 def render(prj):
     """Chỉ vẽ lại cảnh đã đổi (hoặc cảnh liền trước đổi, vì có chuyển cảnh). Cảnh dài chia khúc để các nhân CPU cùng làm."""
-    b = prj.board; S = b["shots"]; V = prj.p("assets", "video"); files = {}; jobs = []; todo = {}; fps = prj.get("fps"); base = [*ENGINE, b["names"], b["look"], b["place"], b["dialogue"], prj.voice, prj.W, prj.H, fps]
+    b = prj.board; S = b["shots"]; V = prj.p("assets", "video"); files = {}; jobs = []; todo = {}; fps = prj.get("fps"); base = [*ENGINE, *([b["weather"]] if b.get("weather") else []), b["names"], b["look"], b["place"], b["dialogue"], prj.voice, prj.W, prj.H, fps]
     for i, h in enumerate(S):
         f = V / f"{h['id']}.mp4"; files[h["id"]] = prj.rel(f); pv = {k: S[i - 1][k] for k in ("start", "end", "kind", "p", "kin", "fx")} if i and TR[h["tr"]] else None; k = sha({k: h[k] for k in ("start", "end", "kind", "p", "kin", "fx", "tr")}, pv, *base)
         if f.exists() and (load(f.with_suffix(".json"), {}) or {}).get("key") == k: continue

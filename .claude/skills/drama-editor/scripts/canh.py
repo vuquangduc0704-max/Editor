@@ -9,6 +9,7 @@ TONES = {  # (tường trên, tường dưới, đồ vật, ánh đèn, trời 
     "dark": ("#161a33", "#0c0e1f", "#232844", "#7f97e0", "#070a1a", "#1a2450"), "warm": ("#8a5560", "#5b3650", "#a86a68", "#ffd79a", "#2a2350", "#b8687a"), "day": ("#c9b8a4", "#a38d83", "#b79b87", "#fff1cf", "#7db6dc", "#f6dcb4")}
 GOLD, ROSE = "#ffd166", "#ff6f7d"
 NEVER = 1e9
+PLACES, WET = {}, [0]          # nền riêng cho cận cảnh (car, lift: canh_song.py); WET[0] = 1 → mưa ngoài cửa sổ (motion.json: "weather": "rain")
 
 
 def blur_layer(c, k): c.saveLayer(None, P(ImageFilter=skia.ImageFilters.Blur(k, k)))
@@ -60,6 +61,10 @@ def plant(c, x, y, s, t, T):
 def room(c, t, T, px=0.0, lampon=1.0, sky=0.0, blur=0, place="living_room", floor=1480):
     """px = máy quay trôi ngang; mỗi lớp trôi khác nhau nên có chiều sâu."""
     if blur: blur_layer(c, blur)
+    if place in PLACES:
+        PLACES[place](c, t, T, px)
+        if blur: c.restore()
+        return
     full(c, vgrad(0, floor, T[0], T[1])); c.drawRect(skia.Rect.MakeLTRB(-500, floor, W + 500, H + 500), fill(mix(T[1], "#000000", .28)))
     if place in ("restaurant", "cafe"):
         window(c, 130 + px * .3, 560, 820, 560, T, sky, 8)
@@ -68,6 +73,11 @@ def room(c, t, T, px=0.0, lampon=1.0, sky=0.0, blur=0, place="living_room", floo
             c.drawPath(path(("M", x - 20, y), ("L", x + 20, y), ("L", x + 74, y + 74), ("L", x - 74, y + 74), "Z"), fill(mix(T[2], "#000000", .2))); glow(c, x, y + 84, 360, T[3], .55); c.drawCircle(x, y + 80, 22, fill("#fff3d6"))
     else:
         window(c, 610 + px * .3, 330, 380, 560, T, sky)
+        if WET[0]:
+            r = random.Random(7); c.save(); c.clipRect(skia.Rect.MakeXYWH(610 + px * .3, 330, 380, 560)); full(c, fill("#0d1230", .25))
+            for i in range(46): x = 600 + r.random() * 460; y = 250 + (r.random() * 760 + t * r.uniform(900, 1300)) % 760; c.drawLine(x, y, x - 9, y + 62, line("#cfe0ff", 3.4, .55))
+            for i in range(14): x = 620 + r.random() * 360; y = 330 + (r.random() * 560 + t * r.uniform(20, 70)) % 560; c.drawCircle(x, y, r.uniform(3, 6), fill("#e6f0ff", .6)); c.drawLine(x, y - 34, x, y, line("#cfe0ff", 2.4, .3))
+            c.restore()
         for i, (x, y, w, h) in enumerate(((110, 420, 200, 260), (345, 500, 150, 190))):
             x += px * .3; c.drawRRect(rr(x, y, w, h, 8), fill(T[2])); c.drawRect(skia.Rect.MakeXYWH(x + 18, y + 18, w - 36, h - 36), fill(mix(T[0], T[3], .22 + .12 * i))); c.drawCircle(x + w * .55, y + h * .42, w * .17, fill(mix(T[3], T[2], .4)))
         lamp(c, 150 + px * .6, 900, T, lampon); plant(c, 965 + px * .7, 1360, 1.05, t, T)
@@ -107,7 +117,7 @@ def kinetic(c, t, p):
 # ---------- nhân vật nói
 def talk(c, t, D, p, X):
     """Cận / trung cảnh một người. who, mood → mood2 (đổi từ giây turn), tone, side, size, tear, over (vai người kia ở tiền cảnh), phone (ánh máy hắt lên), shrug, down (cúi mặt từ giây)"""
-    who = p["who"]; L = X.look[who]; T = TONES[p.get("tone", "night")]; s = p.get("size", 1.45); sd = p.get("side", X.side[who]); c.save(); px = cam(c, t, D, p.get("cam", "push"), p.get("zoom", .07))
+    who = p["who"]; L = {**X.look[who], **p.get("wear", {})}; T = TONES[p.get("tone", "night")]; s = p.get("size", 1.45); sd = p.get("side", X.side[who]); c.save(); px = cam(c, t, D, p.get("cam", "push"), p.get("zoom", .07))
     room(c, t, T, px, p.get("lamp", .8), p.get("sky", 0), 7, p.get("place", X.place)); op, rd = X.mouth(who, t); m = mood(p.get("mood", "normal"), p.get("mood2"), ramp(t, p.get("turn", D * .55), .5)); look = p.get("look", -sd)
     yw = look * .55 + wob(t, 3, .8) * .05
     if "gaze_turn" in p: yw = lerp(yw, -look * .35, io(ramp(t, p["gaze_turn"], .6)))
@@ -184,7 +194,7 @@ def held(c, t, p, X, ui, u=1.0, glowc="#8fb4ff", s=1.02):
     """Điện thoại trượt lên trong tay người xem."""
     inn = 1 - back(ramp(t, 0, .5), .9) if p.get("enter", True) else 0; dy = inn * 1100
     from dang import grip_back, grip_front
-    rot = wob(t, 2, .6) * 1.4 - 1.5; L = X.look[p["who"]]; d = p.get("draft"); tap = 0
+    rot = wob(t, 2, .6) * 1.4 - 1.5; L = {**X.look[p["who"]], **p.get("wear", {})}; d = p.get("draft"); tap = 0
     if d: k = ss(ramp(t, d[1] - .3, .3)) * (1 - ss(ramp(t, d[4], .3))); on = d[1] < t < d[2] or d[3] < t < d[4]; tap = k * (.86 + (.14 * math.sin(t * 24) if on else 0))      # ngón cái gõ thật khi đang gõ / xoá
     with at(c, W / 2, 760 + dy, s, rot): grip_back(c, L)
     phone(c, W / 2, 760 + dy, s, ui, rot, glowc=glowc, g=.32)
@@ -194,7 +204,7 @@ def held(c, t, p, X, ui, u=1.0, glowc="#8fb4ff", s=1.02):
 def chat(c, t, D, p, X):
     """Màn hình chat. msgs: [{from, text, at, time, heart}], clock, sky [trời lúc đầu, lúc cuối] chạy theo clock, draft (gõ rồi xoá), ring_at (viền story hiện), big_clock"""
     T = TONES[p.get("tone", "cold")]; k = p.get("clock"); u = io(ramp(t, k[2], k[3] - k[2])) if isinstance(k, list) else 1; s0, s1 = p.get("sky", [0, 0]); sky = lerp(s0, s1, u); T = tuple(mix(a, b, sky * .8) for a, b in zip(T, TONES["day"]))
-    c.save(); px = cam(c, t, D, p.get("cam", "push"), .05); room(c, t, T, px, (1 - sky) * p.get("lamp", .8), sky, 8); c.restore()
+    c.save(); px = cam(c, t, D, p.get("cam", "push"), .05); room(c, t, T, px, (1 - sky) * p.get("lamp", .8), sky, 8, p.get("place", "living_room")); c.restore()
     c.save(); cam(c, t, D, p.get("cam", "push"), .05); big = p.get("big_clock") and k
     if big: c.translate(0, 100)
     held(c, t, p, X, lambda q: chat_ui(q, t, p, X), s=.86 if big else 1.02); c.restore(); motes(c, t, "#bcd0ff", 16, .25); vignette(c, .5)

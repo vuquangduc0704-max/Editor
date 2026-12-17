@@ -1,5 +1,5 @@
 """Cảnh đời sống + ẩn dụ cho tập 2–5 (tiền bạc, riêng tư, ranh giới, lắng nghe). Không dùng chữ. Cùng quy ước: f(c, t, D, p, X)."""
-import math, random
+import copy, math, random
 import skia
 from ve import *
 import canh
@@ -12,6 +12,9 @@ EXTRA = dict(ban_nu=dict(F, hair="#7a3f2c", shine="#a9674a", top="#f2b84b", top2
              sep=dict(M, hair="#4b4f5c", shine="#7d8292", top="#2c3148", top2="#1d2134", inner="#f2d06b"), nu_khac=dict(F, hair="#4a2c24", shine="#7b5140", top="#f7c6cf", top2="#d99aa8"), nam_khac=dict(M, hair="#2a211d", top="#f4f4f8", top2="#c7cbda"))
 def who_(X, k): return X.look.get(k) or EXTRA[k]
 def say(X, k, t): return X.mouth(k, t) if k in X.look else (max(0, math.sin(t * 8 + len(k))) * .45 * (math.sin(t * 1.7 + len(k)) > -.2), 0)
+def mute(X):
+    """Cùng bối cảnh nhưng mọi người khép miệng: hình trong hồi tưởng không được nhép theo lời đang kể."""
+    Y = copy.copy(X); Y.mouth = lambda who, t: (0.0, 0.0); return Y
 def spot(c, x, y, w, col, a): c.drawOval(skia.Rect.MakeLTRB(x - w, y - w * .16, x + w, y + w * .16), fill(col, a, 18)); c.drawPath(path(("M", x - w * .22, -300), ("L", x + w * .22, -300), ("L", x + w, y), ("L", x - w, y), "Z"), P(Shader=skia.GradientShader.MakeLinear([(0, -300), (0, y)], [rgb(col, a * .9), rgb(col, a * .12)]), AntiAlias=True))
 
 
@@ -102,7 +105,7 @@ def thought(c, t, D, p, X):
     person(c, X.look[who], W / 2 - sd * -60, 1180, 1.02, t, mood(p.get("mood", "disappointed"), p.get("mood2"), ramp(t, p.get("turn", D * .5), .5)), -sd * .3, -.42 * u + op * .1, wob(t, 5), op, rd, (-sd * .25, -.75 * u), seed=0 if X.look[who]["long"] else 2, tear=p.get("tear", 0), light=(warm, .3 * u, 0)); w, h = 860, 800
     for i in range(3): c.drawCircle(W / 2 - sd * -60 + sd * -(40 + i * 40), 985 - i * 24, 10 + i * 6, fill("#e6ecff", .8 * ramp(t, .05 + i * .07, .2)))
     with at(c, W / 2, 500, lerp(.5, 1, u), 0, cl(u * 1.5)):
-        glow(c, 0, 0, 900, warm, .35); c.save(); c.clipRRect(rr(-w / 2, -h / 2, w, h, 90), skia.ClipOp.kIntersect, True); z = q.get("z", .86); c.scale(z, z); c.translate(-W / 2, -q.get("y", 1080)); canh.KINDS[q["kind"]](c, max(0, t - q.get("at", .1)) + q.get("t", 0), q.get("D", D), q["p"], X); c.restore(); c.drawRRect(rr(-w / 2, -h / 2, w, h, 90), line("#e6ecff", 10, .9))
+        glow(c, 0, 0, 900, warm, .35); c.save(); c.clipRRect(rr(-w / 2, -h / 2, w, h, 90), skia.ClipOp.kIntersect, True); z = q.get("z", .86); c.scale(z, z); c.translate(-W / 2, -q.get("y", 1080)); canh.KINDS[q["kind"]](c, max(0, t - q.get("at", .1)) + q.get("t", 0), q.get("D", D), q["p"], mute(X)); c.restore(); c.drawRRect(rr(-w / 2, -h / 2, w, h, 90), line("#e6ecff", 10, .9))
     c.restore(); vignette(c, .4)
 
 
@@ -282,16 +285,16 @@ def line_(c, t, D, p, X):
 
 def hands(c, t, D, p, X):
     """Cận hai bàn tay trên mặt bàn. a (tay từ trái, đặt lên), b (tay từ phải, đang nắm), at; item phone = đưa điện thoại trả lại"""
-    a, b = X.look[p.get("a", X.pair[0])], X.look[p.get("b", X.pair[1])]; u = io(ramp(t, p.get("at", .4), .8)); T = TONES[p.get("tone", "warm")]; c.save(); cam(c, t, D, "push", .14); full(c, vgrad(0, H, mix(T[0], "#000000", .15), T[1])); glow(c, W / 2, 860, 900, T[3], .4); c.drawRect(skia.Rect.MakeLTRB(-600, 700, W + 600, 3400), vgrad(700, 1900, "#8a5c48", "#4b2f33")); [c.drawLine(-600, 860 + i * 190, W + 600, 830 + i * 190, line("#000000", 5, .12)) for i in range(6)]; br = math.sin(t * 2) * 4
+    a, b = who_(X, p.get("a", X.pair[0])), who_(X, p.get("b", X.pair[1])); u = io(ramp(t, p.get("at", .4), .8)); T = TONES[p.get("tone", "warm")]; c.save(); cam(c, t, D, "push", .14); full(c, vgrad(0, H, mix(T[0], "#000000", .15), T[1])); glow(c, W / 2, 860, 900, T[3], .4); c.drawRect(skia.Rect.MakeLTRB(-600, 700, W + 600, 3400), vgrad(700, 1900, "#8a5c48", "#4b2f33")); [c.drawLine(-600, 860 + i * 190, W + 600, 830 + i * 190, line("#000000", 5, .12)) for i in range(6)]; br = math.sin(t * 2) * 4
     limb(c, b, ((1420, 1230), (1080, 1120), (800, 985 + br)), 210); palm(c, b, 812, 985 + br, 2.0, -100, "fist" if not p.get("item") else "flat", 1); hx, hy = lerp(-160, 372 if p.get("item") else 560, u), lerp(1180, 930, u) + br
     if p.get("item") == "phone": c.save(); c.translate(hx + 260, hy - 40); c.rotate(80); c.drawRRect(rr(-80, -150, 160, 300, 30), fill("#15161f")); c.drawRRect(rr(-70, -140, 140, 280, 22), fill("#2b3052")); c.restore()
     limb(c, a, ((-380, 1350), (-60, 1200), (hx - 20, hy)), 180); palm(c, a, hx - 30, hy, 1.9, 84, "flat", -1); [draw_heart(c, 560 + math.sin(t * 2 + i * 2) * 120, 760 - ((t * .4 + i / 4) % 1) * 420, 20, ROSE, .8 * u * math.sin(math.pi * ((t * .4 + i / 4) % 1))) for i in range(4)]; motes(c, t, T[3], 20, .35); vignette(c, .45); c.restore()
 
 
 def walk(c, t, D, p, X):
-    """Hai người nắm tay đi dạo lúc hoàng hôn."""
-    c.save(); cam(c, t, D, "pull", .08); c.translate(0, p.get("dy", 0)); sky = day_sky(.74); full(c, vgrad(0, 1560, sky[0], sky[1])); glow(c, 720, 1150, 700, "#ffcf8a", .7); c.drawCircle(720, 1180, 90, fill("#ffe9b8")); c.save(); c.translate(-(t * 34) % 400 - 200, 0); bench_city(c, "#7a4a66"); c.restore(); c.drawRect(skia.Rect.MakeLTRB(-600, 1560, W + 600, 3400), fill("#4b3350")); [c.drawRRect(rr((i * 300 - t * 150) % 1800 - 300, 1650, 150, 14, 7), fill("#ffd9a0", .25)) for i in range(6)]; S = p.get("s", 1.02); a, b = X.pair; y = 1600
-    for w, x, pose, r in ((b, 640, "hold", (-92, -64)), (a, 430, "hold", (112, -64))): op, rd = X.mouth(w, t); stand(c, X.look[w], x, y, S, t, 1, 0 if w == a else 2, pose, .36, .1, freq=5.2, reach=r, m=MOOD["calm"], yaw=.5 if w == a else -.35, op=op, rnd=rd, gaze=(.5 if w == a else -.5, 0), light=("#ffcf8a", .25, 1))
+    """Hai người nắm tay đi dạo lúc hoàng hôn. a, b (có thể là vai phụ), mood"""
+    c.save(); cam(c, t, D, "pull", .08); c.translate(0, p.get("dy", 0)); sky = day_sky(.74); full(c, vgrad(0, 1560, sky[0], sky[1])); glow(c, 720, 1150, 700, "#ffcf8a", .7); c.drawCircle(720, 1180, 90, fill("#ffe9b8")); c.save(); c.translate(-(t * 34) % 400 - 200, 0); bench_city(c, "#7a4a66"); c.restore(); c.drawRect(skia.Rect.MakeLTRB(-600, 1560, W + 600, 3400), fill("#4b3350")); [c.drawRRect(rr((i * 300 - t * 150) % 1800 - 300, 1650, 150, 14, 7), fill("#ffd9a0", .25)) for i in range(6)]; S = p.get("s", 1.02); a, b = p.get("a", X.pair[0]), p.get("b", X.pair[1]); y = 1600
+    for w, x, pose, r in ((b, 640, "hold", (-92, -64)), (a, 430, "hold", (112, -64))): op, rd = X.mouth(w, t) if w in X.look else (0, 0); stand(c, who_(X, w), x, y, S, t, 1, 0 if w == a else 2, pose, .36, .1, freq=5.2, reach=r, m=MOOD[p.get("mood", "calm")], yaw=.5 if w == a else -.35, op=op, rnd=rd, gaze=(.5 if w == a else -.5, 0), light=("#ffcf8a", .25, 1))
     motes(c, t, "#ffe2c0", 24, .45); vignette(c, .35); c.restore()
 
 
@@ -344,10 +347,10 @@ def sitdown(c, t, D, p, X):
 
 
 def choice(c, t, D, p, X):
-    """Hỏi: muốn anh nghe hay cùng tìm cách? Trên hai bàn tay ngửa, tim-lắng-nghe và bóng đèn lần lượt sáng. who, a, b (giây)"""
-    who = p["who"]; T = TONES["warm"]; c.save(); px = cam(c, t, D, "push", .06); room(c, t, T, px, .9, 0, 7); op, rd = X.mouth(who, t); x, y, s = W / 2, 720, 1.22; person(c, X.look[who], x, y, s, t, MOOD["calm"], -X.side[who] * .25, op * .1, wob(t, 5), op, rd, (-X.side[who] * .3, .1), seed=2, light=(T[3], .3, 1))
+    """Hỏi: muốn anh nghe hay cùng tìm cách? Trên hai bàn tay ngửa, tim-lắng-nghe và bóng đèn lần lượt sáng. who, a, b (giây), syms (hai biểu tượng), mood → mood2, tone"""
+    who = p["who"]; T = TONES[p.get("tone", "warm")]; c.save(); px = cam(c, t, D, "push", .06); room(c, t, T, px, .9, 0, 7); op, rd = X.mouth(who, t); x, y, s = W / 2, 720, 1.22; person(c, X.look[who], x, y, s, t, mood(p.get("mood", "calm"), p.get("mood2"), ramp(t, D * .5, .5)), -X.side[who] * .25, op * .1, wob(t, 5), op, rd, (-X.side[who] * .3, .1), seed=0 if X.look[who]["long"] else 2, light=(T[3], .3, 1))
     with at(c, x, y, s): gesture(c, X.look[who], "open", t, ramp(t, .1, .45))
-    for q, k, g in ((-1, "ear", p["a"]), (1, "bulb", p["b"])): u = back(ramp(t, g, .4)); X0, Y0 = x + q * 350, 930 + math.sin(t * 2.4 + q) * 10; u > .01 and (glow(c, X0, Y0, 280, ROSE if q < 0 else GOLD, .6 * u), sym(c, k, X0, Y0, 1.9 * u, t))
+    for q, k, g in zip((-1, 1), p.get("syms", ("ear", "bulb")), (p["a"], p["b"])): u = back(ramp(t, g, .4)); X0, Y0 = x + q * 350, 930 + math.sin(t * 2.4 + q) * 10; u > .01 and (glow(c, X0, Y0, 280, ROSE if q < 0 else GOLD, .6 * u), sym(c, k, X0, Y0, 1.9 * u, t))
     vignette(c, .4); c.restore()
 
 

@@ -132,14 +132,24 @@ class Motion(unittest.TestCase):
         import subs
         C = subs.chunks([[0, 0, q] for q in "Anh bận không trả lời em, nhưng vẫn đăng story à?".split()], 28, 2, True); self.assertTrue(C[0][-1][2].endswith(","))
 
+    def test_loi_trong_ngoac_kep(self):
+        """“…” sau "Nữ nhẹ nhàng lên tiếng:" là lời thoại; tin nhắn trên điện thoại thì không. "Thông điệp cuối video" vào thẻ kết."""
+        s = sp.parse("Nhân vật: Nam, Nữ\nCảnh 1\nNam: Chào em.\nNữ: Chào anh.\nNữ nhẹ nhàng lên tiếng:\n“Thôi, đừng đùa nữa.”\nĐiện thoại hiện tin nhắn của bạn trai:\n“Chúc em một ngày tốt.”\nThông điệp cuối video: Hãy lắng nghe.")
+        e = [x for q in s["scenes"] for x in q["elements"]]; k = {x["text"].strip("“”"): x["type"] for x in e}; self.assertEqual(k["Thôi, đừng đùa nữa."], "dialogue"); self.assertEqual(k["Chúc em một ngày tốt."], "action"); self.assertIn("lắng nghe", s["message"])
+
+    def test_khong_xe_tu_ghep(self):
+        import ngat_chu as nc
+        for q in ("Anh cần thời gian để suy nghĩ.", "thời gian và kế hoạch cưới nhé.", "Em sẽ không dùng chuyện chia tay để thử lòng anh nữa."):
+            L = nc.xuong_dong(q.split(), len, 30); self.assertEqual(" ".join(L), q); [self.assertEqual(nc.dinh(a.split()[-1], b.split()[0]), 0, L) for a, b in zip(L, L[1:])]
+
     def test_canh_doi_ve_duoc(self):
-        """Mọi cảnh trong mẫu tập 2–5 đều có hàm vẽ; vài cảnh chính vẽ thật ra hình, không trống."""
-        import numpy as np, skia, canh, canh_dien, canh_doi, ve
+        """Mọi cảnh trong mẫu tập 1–10 đều có hàm vẽ; vài cảnh chính vẽ thật ra hình, không trống."""
+        import numpy as np, skia, canh, canh_dien, canh_doi, canh_song, ve
         for f in (Path(__file__).parent.parent / "samples").glob("motion_tap*.json"):
             for q in json.loads(f.read_text(encoding="utf-8"))["shots"].values(): [self.assertIn(h.get("kind", "card"), canh.KINDS) for h in q]
         class X: look = {"F": ve.LOOK["female"], "M": ve.LOOK["male"]}; side = {"F": -1, "M": 1}; pair = ("F", "M"); place = "living_room"; mouth = staticmethod(lambda w, t: (0, 0))
         a = np.zeros((1920, 1080, 4), np.uint8); s = skia.Surface.MakeRasterDirect(skia.ImageInfo.MakeN32Premul(1080, 1920), a); c = s.getCanvas()
-        for k, p in (("table2", dict(place="street", hold=.1)), ("noodle", dict(who="M")), ("monster", dict(who="M")), ("line", dict(me="M", love="F")), ("sitdown", dict(who="F", comes="M")), ("graded", dict(who="F", other="M", a=.2, b=.5))):
+        for k, p in (("table2", dict(place="street", hold=.1)), ("noodle", dict(who="M")), ("monster", dict(who="M")), ("line", dict(me="M", love="F")), ("sitdown", dict(who="F", comes="M")), ("graded", dict(who="F", other="M", a=.2, b=.5)), ("leavedoor", dict(shut=[1, 2])), ("banquet", dict(prize=.2, crack=.8)), ("carin", dict(touch=.2)), ("tablephone", dict(mode="push")), ("lift", dict(who="F"))):
             c.save(); c.clear(0xFF000000); canh.KINDS[k](c, 1.5, 3, p, X()); c.restoreToCount(1); s.flushAndSubmit(); self.assertGreater(a[:, :, :3].std(), 10, k)
 
 

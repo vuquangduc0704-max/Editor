@@ -1,0 +1,884 @@
+{
+ "place": "restaurant",
+ "names": {
+  "C01": "Em",
+  "C02": "Anh"
+ },
+ "places": {
+  "S01": "restaurant",
+  "S02": "car",
+  "S03": "car",
+  "S04": "car",
+  "S05": "cafe"
+ },
+ "_nhip": "cười ồn (A001–A002) → một gương mặt tắt dần (A003) → xe đêm, lệch pha vui / buồn (D002–D006) → sự thật, cô ngừng cười (D007) → điều tin cậy bị đem ra cười (D008–D009) → cao trào không nhạc: chiếc mặt nạ (D011) → xe im (A006) → xin lỗi (D012–D014) → lần sau cô chặn lại, nhạc dâng (D015–A010)",
+ "voice": {
+  "D001": {
+   "tempo": 1.12,
+   "pauses": [
+    [
+     "chứ vừa",
+     0.12
+    ]
+   ]
+  },
+  "D002": {
+   "tempo": 1.06
+  },
+  "D003": {
+   "tempo": 1.02
+  },
+  "D004": {
+   "tempo": 1.15
+  },
+  "D005": {
+   "tempo": 0.97
+  },
+  "D006": {
+   "tempo": 1.15
+  },
+  "D007": {
+   "tempo": 1.0
+  },
+  "D008": {
+   "tempo": 1.0,
+   "pauses": [
+    [
+     "Anh cũng",
+     0.3
+    ]
+   ]
+  },
+  "D009": {
+   "tempo": 1.0,
+   "pauses": [
+    [
+     "em lại",
+     0.25
+    ]
+   ]
+  },
+  "D010": {
+   "tempo": 1.04
+  },
+  "D011": {
+   "tempo": 0.97,
+   "pauses": [
+    [
+     "Anh cười vì",
+     0.6
+    ]
+   ]
+  },
+  "D012": {
+   "tempo": 0.98,
+   "pauses": [
+    [
+     "Em đã",
+     0.3
+    ]
+   ]
+  },
+  "D013": {
+   "tempo": 1.05,
+   "pauses": [
+    [
+     "Nhưng ít",
+     0.35
+    ]
+   ]
+  },
+  "D014": {
+   "tempo": 1.02,
+   "pauses": [
+    [
+     "Lần sau",
+     0.3
+    ]
+   ]
+  },
+  "D015": {
+   "tempo": 1.04
+  }
+ },
+ "pace": {
+  "A001": {
+   "before": 0,
+   "after": 0,
+   "dur": 0.55
+  },
+  "D001": {
+   "before": 0,
+   "after": 0,
+   "lead": 0.05
+  },
+  "A002": {
+   "before": 0.05,
+   "after": 0,
+   "dur": 1.3
+  },
+  "A003": {
+   "before": 0,
+   "after": 0,
+   "dur": 2.1
+  },
+  "A004": {
+   "before": 0.15,
+   "after": 0,
+   "dur": 1.5
+  },
+  "D002": {
+   "before": 0.1,
+   "after": 0,
+   "lead": 0.1
+  },
+  "D003": {
+   "before": 0.7,
+   "after": 0,
+   "lead": 0.45
+  },
+  "D004": {
+   "before": 0.15,
+   "after": 0
+  },
+  "D005": {
+   "before": 0.4,
+   "after": 0,
+   "lead": 0.3
+  },
+  "D006": {
+   "before": 0.2,
+   "after": 0
+  },
+  "D007": {
+   "before": 0.9,
+   "after": 0,
+   "lead": 0.5
+  },
+  "A005": {
+   "before": 0.15,
+   "after": 0,
+   "dur": 1.1
+  },
+  "D008": {
+   "before": 0.15,
+   "after": 0
+  },
+  "D009": {
+   "before": 0.35,
+   "after": 0
+  },
+  "D010": {
+   "before": 0.4,
+   "after": 0,
+   "lead": 0.2
+  },
+  "D011": {
+   "before": 0.8,
+   "after": 1.4,
+   "lead": 0.5
+  },
+  "A006": {
+   "before": 0.1,
+   "after": 0,
+   "dur": 2.3
+  },
+  "D012": {
+   "before": 0.15,
+   "after": 0
+  },
+  "D013": {
+   "before": 0.5,
+   "after": 0,
+   "lead": 0.35
+  },
+  "D014": {
+   "before": 0.45,
+   "after": 0,
+   "lead": 0.3
+  },
+  "A007": {
+   "before": 0.5,
+   "after": 0,
+   "dur": 1.2
+  },
+  "A008": {
+   "before": 0,
+   "after": 0,
+   "dur": 1.5
+  },
+  "A009": {
+   "before": 0,
+   "after": 0,
+   "dur": 0.6
+  },
+  "D015": {
+   "before": 0,
+   "after": 0,
+   "lead": 0.1
+  },
+  "A010": {
+   "before": 0.15,
+   "after": 0,
+   "dur": 1.9
+  }
+ },
+ "score": [
+  {
+   "style": "soft_suspense",
+   "from": "START",
+   "to": "A003+0.8",
+   "under": 20,
+   "rest": 9,
+   "fout": 0.15
+  },
+  {
+   "style": "emotional_piano",
+   "from": "D007-0.4",
+   "to": "D010.end+0.2",
+   "under": 20,
+   "rest": 8,
+   "fin": 1.2,
+   "fout": 0.9
+  },
+  {
+   "style": "emotional_resolution",
+   "from": "D012",
+   "to": "END.end",
+   "under": 19,
+   "rest": 4,
+   "swell": "A008",
+   "fin": 1.8,
+   "fout": 2.2
+  }
+ ],
+ "shots": {
+  "A001": [
+   {
+    "kind": "banquet",
+    "p": {
+     "laugh": [
+      -1,
+      99
+     ],
+     "zoom": 0.04
+    },
+    "tr": "cut",
+    "sfx": [
+     [
+      "crowd",
+      0,
+      2
+     ]
+    ]
+   }
+  ],
+  "D001": [
+   {
+    "kind": "talk",
+    "p": {
+     "who": "C01",
+     "mood": "happy",
+     "size": 1.6,
+     "place": "restaurant",
+     "gest": "open",
+     "gest_at": 0,
+     "tilt": 2
+    },
+    "tr": "cut"
+   },
+   {
+    "kind": "banquet",
+    "p": {
+     "prize": "@vừa nghèo-0.1",
+     "crack": "@tương lai-0.1",
+     "laugh": [
+      "@tương lai",
+      99
+     ],
+     "mood_b": "happy",
+     "mood2_b": "silent",
+     "turn": "@chẳng có"
+    },
+    "tr": "cut",
+    "at": "@chứ vừa-0.05",
+    "sfx": [
+     [
+      "whoosh",
+      "@vừa nghèo-0.1"
+     ],
+     [
+      "crack",
+      "@tương lai"
+     ]
+    ]
+   }
+  ],
+  "A002": [
+   {
+    "kind": "banquet",
+    "p": {
+     "laugh": [
+      -1,
+      99
+     ],
+     "mood2_b": "happy",
+     "zoom": 0.05
+    },
+    "tr": "snap",
+    "fx": [
+     {
+      "k": "punch",
+      "at": 0,
+      "dur": 0.2,
+      "amp": 0.06
+     }
+    ],
+    "sfx": [
+     [
+      "crowd",
+      0,
+      2.6
+     ]
+    ]
+   }
+  ],
+  "A003": [
+   {
+    "kind": "talk",
+    "p": {
+     "who": "C02",
+     "mood": "happy",
+     "turn": 0.6,
+     "size": 1.95,
+     "y": 840,
+     "place": "restaurant",
+     "down": 1.3,
+     "zoom": 0.14,
+     "mood2": "sad"
+    },
+    "tr": "cut",
+    "fx": [
+     {
+      "k": "drain",
+      "at": 0.7,
+      "dur": 1.4,
+      "to": 0.5
+     },
+     {
+      "k": "close",
+      "at": 0.6,
+      "dur": 1.5,
+      "r": 900,
+      "y": 780
+     }
+    ],
+    "sfx": [
+     [
+      "drone",
+      0.6,
+      2
+     ]
+    ]
+   }
+  ],
+  "A004": [
+   {
+    "kind": "carout",
+    "p": {},
+    "tr": "fade"
+   }
+  ],
+  "D002": [
+   {
+    "kind": "carin",
+    "p": {
+     "mood_a": "happy",
+     "mood_b": "silent"
+    },
+    "tr": "cut"
+   }
+  ],
+  "D003": [
+   {
+    "kind": "talk",
+    "p": {
+     "who": "C02",
+     "mood": "silent",
+     "place": "car",
+     "tone": "night",
+     "lamp": 0,
+     "size": 1.75,
+     "mood2": "disappointed"
+    },
+    "tr": "cut"
+   }
+  ],
+  "D004": [
+   {
+    "kind": "talk",
+    "p": {
+     "who": "C01",
+     "mood": "happy",
+     "place": "car",
+     "tone": "night",
+     "lamp": 0,
+     "size": 1.65,
+     "gest": "open",
+     "gest_at": 0.1,
+     "shrug": 1,
+     "shrug_at": 0.1
+    },
+    "tr": "snap",
+    "sfx": [
+     [
+      "whoosh",
+      0
+     ]
+    ]
+   }
+  ],
+  "D005": [
+   {
+    "kind": "talk",
+    "p": {
+     "who": "C02",
+     "mood": "sad",
+     "place": "car",
+     "tone": "night",
+     "lamp": 0,
+     "size": 1.95,
+     "y": 840,
+     "mood2": "disappointed"
+    },
+    "tr": "cut"
+   }
+  ],
+  "D006": [
+   {
+    "kind": "carin",
+    "p": {
+     "mood_a": "frustrated",
+     "mood_b": "silent",
+     "mood2_b": "sad",
+     "away_b": "@nhạy cảm",
+     "turn": "@nhạy cảm"
+    },
+    "tr": "cut",
+    "sfx": [
+     [
+      "whoosh",
+      0
+     ]
+    ]
+   }
+  ],
+  "D007": [
+   {
+    "kind": "talk",
+    "p": {
+     "who": "C02",
+     "mood": "sad",
+     "place": "car",
+     "tone": "night",
+     "lamp": 0,
+     "size": 1.75
+    },
+    "tr": "fade"
+   },
+   {
+    "kind": "thought",
+    "p": {
+     "who": "C02",
+     "mood": "sad",
+     "panel": {
+      "kind": "scold",
+      "p": {
+       "who": "C02",
+       "at": -1
+      },
+      "at": -0.1,
+      "t": 1,
+      "y": 860,
+      "z": 0.62
+     }
+    },
+    "tr": "fade",
+    "at": "@bị từ chối-0.2",
+    "sfx": [
+     [
+      "thud",
+      0.1
+     ]
+    ]
+   }
+  ],
+  "A005": [
+   {
+    "kind": "talk",
+    "p": {
+     "who": "C01",
+     "mood": "happy",
+     "place": "car",
+     "tone": "night",
+     "lamp": 0,
+     "turn": 0.1,
+     "size": 1.85,
+     "y": 840,
+     "mood2": "confused"
+    },
+    "tr": "fade",
+    "sfx": [
+     [
+      "drop",
+      0.15
+     ]
+    ]
+   }
+  ],
+  "D008": [
+   {
+    "kind": "secret",
+    "p": {
+     "at": "@tin em-0.5"
+    },
+    "tr": "fade",
+    "sfx": [
+     [
+      "shimmer",
+      "@tin em"
+     ]
+    ]
+   },
+   {
+    "kind": "carin",
+    "p": {
+     "mood_a": "confused",
+     "mood2_a": "sad",
+     "mood_b": "sad"
+    },
+    "tr": "fade",
+    "at": "@Anh cũng-0.1"
+   }
+  ],
+  "D009": [
+   {
+    "kind": "talk",
+    "p": {
+     "who": "C02",
+     "mood": "disappointed",
+     "place": "car",
+     "tone": "night",
+     "lamp": 0,
+     "size": 1.9,
+     "y": 840
+    },
+    "tr": "cut"
+   },
+   {
+    "kind": "banquet",
+    "p": {
+     "tone": "cold",
+     "place": "restaurant",
+     "mute": 1,
+     "prize": "@đúng chuyện-0.1",
+     "crack": "@mọi người",
+     "laugh": [
+      "@mọi người-0.2",
+      99
+     ],
+     "mood_b": "sad",
+     "mood2_b": "sad"
+    },
+    "tr": "fade",
+    "at": "@em lại-0.15",
+    "sfx": [
+     [
+      "whoosh",
+      "@đúng chuyện-0.1"
+     ],
+     [
+      "crack",
+      "@mọi người"
+     ],
+     [
+      "crowd",
+      "@mọi người",
+      1.5
+     ]
+    ]
+   }
+  ],
+  "D010": [
+   {
+    "kind": "talk",
+    "p": {
+     "who": "C01",
+     "mood": "confused",
+     "place": "car",
+     "tone": "night",
+     "lamp": 0,
+     "size": 1.75,
+     "mood2": "regretful"
+    },
+    "tr": "fade"
+   }
+  ],
+  "D011": [
+   {
+    "kind": "talk",
+    "p": {
+     "who": "C02",
+     "mood": "sad",
+     "place": "car",
+     "tone": "dark",
+     "lamp": 0,
+     "size": 2.0,
+     "y": 850,
+     "zoom": 0.12
+    },
+    "tr": "slow"
+   },
+   {
+    "kind": "mask",
+    "p": {
+     "who": "C02",
+     "drop": "@không muốn"
+    },
+    "tr": "slow",
+    "at": "@Anh cười vì-0.45",
+    "sfx": [
+     [
+      "drone",
+      0.1,
+      5
+     ],
+     [
+      "boom",
+      "@không muốn+0.3"
+     ]
+    ]
+   }
+  ],
+  "A006": [
+   {
+    "kind": "carin",
+    "p": {
+     "mood_a": "regretful",
+     "mood2_a": "sad",
+     "mood_b": "sad",
+     "away_b": -2,
+     "turn": 0.3,
+     "down_a": 0.45,
+     "tear_a": 0.7,
+     "zoom": 0.12
+    },
+    "tr": "slow",
+    "fx": [
+     {
+      "k": "beat",
+      "at": 0,
+      "dur": 9,
+      "amp": 0.03,
+      "bpm": 62
+     }
+    ],
+    "sfx": [
+     [
+      "heart",
+      0.1,
+      2.2
+     ]
+    ]
+   }
+  ],
+  "D012": [
+   {
+    "kind": "talk",
+    "p": {
+     "who": "C01",
+     "mood": "regretful",
+     "place": "car",
+     "tone": "dark",
+     "lamp": 0,
+     "size": 1.9,
+     "y": 840,
+     "tear": 0.9,
+     "tear_at": 0.2,
+     "mood2": "sad"
+    },
+    "tr": "fade"
+   }
+  ],
+  "D013": [
+   {
+    "kind": "talk",
+    "p": {
+     "who": "C02",
+     "mood": "sad",
+     "place": "car",
+     "tone": "night",
+     "lamp": 0,
+     "size": 1.7,
+     "mood2": "calm"
+    },
+    "tr": "fade"
+   },
+   {
+    "kind": "secret",
+    "p": {
+     "own": 1,
+     "crack": "@lý do-0.1"
+    },
+    "tr": "fade",
+    "at": "@Nhưng ít-0.2",
+    "sfx": [
+     [
+      "crack",
+      "@lý do-0.1"
+     ]
+    ]
+   }
+  ],
+  "D014": [
+   {
+    "kind": "carin",
+    "p": {
+     "mood_a": "regretful",
+     "mood2_a": "calm",
+     "mood_b": "sad",
+     "mood2_b": "calm",
+     "still": 1,
+     "warm": 1,
+     "touch": 0.3,
+     "turn": "@dừng lại"
+    },
+    "tr": "fade"
+   }
+  ],
+  "A007": [
+   {
+    "kind": "daybreak",
+    "p": {},
+    "tr": "fade",
+    "sfx": [
+     [
+      "shimmer",
+      0.2
+     ]
+    ]
+   }
+  ],
+  "A008": [
+   {
+    "kind": "banquet",
+    "p": {
+     "tone": "warm",
+     "place": "cafe",
+     "tease": 0.35,
+     "mood_a": "happy",
+     "mood_b": "happy",
+     "mood2_b": "silent",
+     "turn": 0.6
+    },
+    "tr": "fade",
+    "sfx": [
+     [
+      "crowd",
+      0,
+      1.6
+     ],
+     [
+      "pop",
+      0.35
+     ]
+    ]
+   }
+  ],
+  "A009": [
+   {
+    "kind": "talk",
+    "p": {
+     "who": "C01",
+     "mood": "happy",
+     "turn": 0,
+     "size": 1.75,
+     "tone": "warm",
+     "place": "cafe",
+     "mood2": "calm"
+    },
+    "tr": "cut"
+   }
+  ],
+  "D015": [
+   {
+    "kind": "banquet",
+    "p": {
+     "tone": "warm",
+     "place": "cafe",
+     "tease": -3,
+     "stop": 0.1,
+     "hold": 9,
+     "mood_a": "calm",
+     "mood_b": "silent",
+     "mood2_b": "calm",
+     "turn": "@anh ấy",
+     "zoom": 0.06
+    },
+    "tr": "cut"
+   }
+  ],
+  "A010": [
+   {
+    "kind": "talk",
+    "p": {
+     "who": "C02",
+     "mood": "calm",
+     "turn": 0.3,
+     "size": 1.85,
+     "y": 820,
+     "tone": "warm",
+     "place": "cafe",
+     "mood2": "happy"
+    },
+    "tr": "fade",
+    "fx": [
+     {
+      "k": "petals",
+      "at": 0.3,
+      "dur": 9,
+      "n": 12
+     }
+    ]
+   }
+  ],
+  "END": [
+   {
+    "p": {
+     "hi": [
+      "cả hai cùng cảm thấy vui",
+      "lòng tự trọng"
+     ],
+     "scene": {
+      "kind": "banquet",
+      "t": 2,
+      "p": {
+       "tone": "warm",
+       "place": "cafe",
+       "mood_a": "happy",
+       "mood_b": "happy",
+       "zoom": 0.04
+      }
+     }
+    },
+    "fx": [
+     {
+      "k": "petals",
+      "at": -3,
+      "n": 14
+     }
+    ]
+   }
+  ]
+ }
+}

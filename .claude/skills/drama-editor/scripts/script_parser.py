@@ -18,7 +18,7 @@ BEATS = ["hook", "establish", "conflict", "escalation", "climax", "realization",
 BEAT_VI = [("hook", "hook|mở đầu|móc"), ("establish", "thiết lập|giới thiệu|establish|bối cảnh câu chuyện"), ("escalation", "leo thang|escalation|đẩy cao"),
            ("climax", "cao trào|climax|đỉnh điểm"), ("conflict", "mâu thuẫn|xung đột|conflict"), ("realization", "nhận ra|realization|thức tỉnh"),
            ("resolution", "giải quyết|resolution|hoá giải|hóa giải"), ("ending", "kết|ending|outro")]
-META = {"title": r"tiêu đề|tên tập|tên phim|title|tựa đề|(?:kịch bản|tập)\s*\d*", "theme": "chủ đề|theme|đề tài", "message": "thông điệp(?: cuối)?(?: clip| phim)?|bài học|message", "mood": "cảm xúc|tâm trạng",
+META = {"title": r"tiêu đề|tên tập|tên phim|title|tựa đề|(?:kịch bản|tập)\s*\d*", "theme": "chủ đề|theme|đề tài", "message": "thông điệp(?: cuối)?(?: clip| phim| video)?|bài học|message", "mood": "cảm xúc|tâm trạng",
         "cta": "cta|kêu gọi", "question": "câu hỏi|câu hỏi mở", "target": "thời lượng|duration", "cast": "nhân vật|diễn viên|characters?",
         "place": "bối cảnh|địa điểm|location", "time": "thời gian|time"}
 NARR = r"lời dẫn|người dẫn|dẫn truyện|narrator|narration|vo|voice[- ]?over|thuyết minh|lời bình"
@@ -174,6 +174,9 @@ def parse(text, source="inline"):
             if k: pend["open"] = k; role = "meta"
         if not role and not d["title"] and not d["scenes"] and ln == next(i for i, x in enumerate(lines, 1) if x.strip()) and len(plain) < 90 \
                 and (raw.strip().startswith("#") or not plain.endswith((".", "!", "?"))): d["title"] = plain; role = "title"
+        if not role and scene and scene["elements"] and re.fullmatch(r"[“\"].+[”\"]", plain):      # "Nữ nhẹ nhàng lên tiếng:" ↵ “…” → lời thoại của người đó; tin nhắn trên màn hình thì vẫn là hành động
+            a = scene["elements"][-1]; w = next((k for k in chars if re.match(rf"{re.escape(k)}\b", a["text"].lower())), None)
+            if w and a["type"] == "action" and re.search(r"(nói|tiếng|hỏi|đáp|trả lời|bảo|thì thầm)\s*:$", a["text"].lower()): add("dialogue", plain, ln, w); role = "dialogue"
         if not role: add("action", plain.strip("()[]*_"), ln); role = "action"
         mapped.append((ln, role))
 

@@ -1,0 +1,930 @@
+{
+ "place": "living_room",
+ "names": {
+  "C01": "Em",
+  "C02": "Anh"
+ },
+ "_nhip": "giỏ đồ rơi (A001) → hook gắt (D001) → đối đáp nhanh, lật tẩy hai lần (D004–D007) → cười bất lực, hẫng (A003) → dồn bốn câu hỏi (D010) → chùng, mệt (D011–D012) → anh nhìn quanh (A005) → cao trào không nhạc (D013) → tắt game (A006) → nhận việc (D016) → sáng hôm sau, nhạc dâng (A007–A010)",
+ "voice": {
+  "D001": {
+   "tempo": 1.1
+  },
+  "D002": {
+   "tempo": 1.1
+  },
+  "D003": {
+   "tempo": 1.16
+  },
+  "D004": {
+   "tempo": 1.1
+  },
+  "D005": {
+   "tempo": 1.0
+  },
+  "D006": {
+   "tempo": 1.1
+  },
+  "D007": {
+   "tempo": 1.0
+  },
+  "D008": {
+   "tempo": 1.18
+  },
+  "D009": {
+   "tempo": 1.02
+  },
+  "D010": {
+   "tempo": 1.15
+  },
+  "D011": {
+   "tempo": 1.02
+  },
+  "D012": {
+   "tempo": 1.02,
+   "pauses": [
+    [
+     "Còn em",
+     0.3
+    ]
+   ]
+  },
+  "D013": {
+   "tempo": 0.97,
+   "pauses": [
+    [
+     "Em mệt",
+     0.55
+    ],
+    [
+     "phải là người",
+     0.2
+    ]
+   ]
+  },
+  "D014": {
+   "tempo": 1.02
+  },
+  "D015": {
+   "tempo": 0.99
+  },
+  "D016": {
+   "tempo": 1.05
+  }
+ },
+ "pace": {
+  "A001": {
+   "before": 0,
+   "after": 0,
+   "dur": 0.75
+  },
+  "D001": {
+   "before": 0,
+   "after": 0,
+   "lead": 0.1
+  },
+  "A002": {
+   "before": 0.15,
+   "after": 0,
+   "dur": 1.2
+  },
+  "D002": {
+   "before": 0,
+   "after": 0
+  },
+  "D003": {
+   "before": 0.06,
+   "after": 0,
+   "lead": 0.05
+  },
+  "D004": {
+   "before": 0.3,
+   "after": 0
+  },
+  "D005": {
+   "before": 0.2,
+   "after": 0
+  },
+  "D006": {
+   "before": 0.15,
+   "after": 0
+  },
+  "D007": {
+   "before": 0.2,
+   "after": 0
+  },
+  "D008": {
+   "before": 0.1,
+   "after": 0,
+   "lead": 0.05
+  },
+  "A003": {
+   "before": 0.3,
+   "after": 0,
+   "dur": 1.5
+  },
+  "D009": {
+   "before": 0.1,
+   "after": 0
+  },
+  "D010": {
+   "before": 0.35,
+   "after": 0
+  },
+  "A004": {
+   "before": 0.35,
+   "after": 0,
+   "dur": 1.2
+  },
+  "D011": {
+   "before": 0.15,
+   "after": 0
+  },
+  "D012": {
+   "before": 0.2,
+   "after": 0
+  },
+  "A005": {
+   "before": 0.35,
+   "after": 0,
+   "dur": 2.0
+  },
+  "D013": {
+   "before": 0.4,
+   "after": 1.7,
+   "lead": 0.35
+  },
+  "A006": {
+   "before": 0.1,
+   "after": 0,
+   "dur": 1.9
+  },
+  "D014": {
+   "before": 0.15,
+   "after": 0
+  },
+  "D015": {
+   "before": 0.4,
+   "after": 0,
+   "lead": 0.3
+  },
+  "D016": {
+   "before": 0.45,
+   "after": 0,
+   "lead": 0.3
+  },
+  "A007": {
+   "before": 0.5,
+   "after": 0,
+   "dur": 1.4
+  },
+  "A008": {
+   "before": 0,
+   "after": 0,
+   "dur": 4.2
+  },
+  "A009": {
+   "before": 0,
+   "after": 0,
+   "dur": 3.0
+  },
+  "A010": {
+   "before": 0,
+   "after": 0,
+   "dur": 1.7
+  }
+ },
+ "score": [
+  {
+   "style": "psychological_tension",
+   "from": "START",
+   "to": "D010.end+0.1",
+   "under": 20,
+   "rest": 9,
+   "fout": 0.15
+  },
+  {
+   "style": "emotional_piano",
+   "from": "D011-0.3",
+   "to": "A005.end",
+   "under": 20,
+   "rest": 8,
+   "fin": 1.2,
+   "fout": 0.9
+  },
+  {
+   "style": "emotional_resolution",
+   "from": "D014",
+   "to": "END.end",
+   "under": 19,
+   "rest": 4,
+   "swell": "A007+0.2",
+   "fin": 1.8,
+   "fout": 2.2
+  }
+ ],
+ "shots": {
+  "A001": [
+   {
+    "kind": "gaming",
+    "p": {},
+    "tr": "cut",
+    "fx": [
+     {
+      "k": "shake",
+      "at": 0.32,
+      "dur": 0.25,
+      "amp": 14
+     }
+    ],
+    "sfx": [
+     [
+      "thud",
+      0.32
+     ]
+    ]
+   }
+  ],
+  "D001": [
+   {
+    "kind": "talk",
+    "p": {
+     "who": "C01",
+     "mood": "angry",
+     "size": 1.85,
+     "tone": "cold",
+     "gest": "point",
+     "gest_at": 0,
+     "mood2": "frustrated"
+    },
+    "tr": "snap",
+    "fx": [
+     {
+      "k": "punch",
+      "at": 0,
+      "dur": 0.2,
+      "amp": 0.1
+     },
+     {
+      "k": "anger",
+      "at": 0.2,
+      "dur": 2,
+      "x": 820,
+      "y": 440
+     }
+    ],
+    "sfx": [
+     [
+      "whoosh",
+      0
+     ]
+    ]
+   }
+  ],
+  "A002": [
+   {
+    "kind": "gamepad",
+    "p": {
+     "who": "C02",
+     "pause": 0.55
+    },
+    "tr": "snap",
+    "sfx": [
+     [
+      "key",
+      0.05
+     ],
+     [
+      "tick",
+      0.55
+     ]
+    ]
+   }
+  ],
+  "D002": [
+   {
+    "kind": "talk",
+    "p": {
+     "who": "C02",
+     "mood": "confused",
+     "size": 1.5,
+     "over": "C01",
+     "shrug": 1,
+     "shrug_at": 0.1,
+     "gest": "open",
+     "gest_at": 0.1
+    },
+    "tr": "cut"
+   }
+  ],
+  "D003": [
+   {
+    "kind": "talk",
+    "p": {
+     "who": "C01",
+     "mood": "angry",
+     "size": 1.9,
+     "tone": "cold",
+     "gest": "open",
+     "gest_at": 0
+    },
+    "tr": "snap",
+    "fx": [
+     {
+      "k": "punch",
+      "at": 0,
+      "dur": 0.2,
+      "amp": 0.12
+     },
+     {
+      "k": "shake",
+      "at": "@chẳng",
+      "dur": 0.4,
+      "amp": 24
+     }
+    ],
+    "sfx": [
+     [
+      "whoosh",
+      0
+     ],
+     [
+      "thud",
+      "@chẳng"
+     ]
+    ]
+   }
+  ],
+  "D004": [
+   {
+    "kind": "chore",
+    "p": {
+     "item": "dishes",
+     "who": "C02"
+    },
+    "tr": "fade",
+    "sfx": [
+     [
+      "cup",
+      0.2
+     ]
+    ]
+   }
+  ],
+  "D005": [
+   {
+    "kind": "chore",
+    "p": {
+     "item": "dishes",
+     "t0": 2,
+     "reveal": 2.05
+    },
+    "tr": "cut",
+    "fx": [
+     {
+      "k": "punch",
+      "at": 0,
+      "dur": 0.2,
+      "amp": -0.05
+     }
+    ],
+    "sfx": [
+     [
+      "whoosh",
+      0.05
+     ],
+     [
+      "ting",
+      0.35
+     ]
+    ]
+   }
+  ],
+  "D006": [
+   {
+    "kind": "chore",
+    "p": {
+     "item": "trash"
+    },
+    "tr": "slide",
+    "sfx": [
+     [
+      "steps",
+      0.1
+     ]
+    ]
+   }
+  ],
+  "D007": [
+   {
+    "kind": "chore",
+    "p": {
+     "item": "trash",
+     "t0": 2,
+     "reveal": 2.05
+    },
+    "tr": "cut",
+    "fx": [
+     {
+      "k": "punch",
+      "at": 0,
+      "dur": 0.2,
+      "amp": -0.05
+     }
+    ],
+    "sfx": [
+     [
+      "whoosh",
+      0.05
+     ],
+     [
+      "ting",
+      0.35
+     ]
+    ]
+   }
+  ],
+  "D008": [
+   {
+    "kind": "talk",
+    "p": {
+     "who": "C02",
+     "mood": "frustrated",
+     "size": 1.75,
+     "gest": "open",
+     "gest_at": 0,
+     "shrug": 1,
+     "shrug_at": 0
+    },
+    "tr": "snap",
+    "fx": [
+     {
+      "k": "punch",
+      "at": 0,
+      "dur": 0.2,
+      "amp": 0.1
+     },
+     {
+      "k": "anger",
+      "at": 0.2,
+      "dur": 2,
+      "x": 250,
+      "y": 440
+     }
+    ],
+    "sfx": [
+     [
+      "whoosh",
+      0
+     ]
+    ]
+   }
+  ],
+  "A003": [
+   {
+    "kind": "talk",
+    "p": {
+     "who": "C01",
+     "mood": "happy",
+     "turn": 0.45,
+     "size": 1.8,
+     "tone": "cold",
+     "down": 0.8,
+     "shrug": 0.8,
+     "shrug_at": 0,
+     "mood2": "disappointed"
+    },
+    "tr": "fade",
+    "sfx": [
+     [
+      "breath",
+      0.2
+     ]
+    ]
+   }
+  ],
+  "D009": [
+   {
+    "kind": "talk",
+    "p": {
+     "who": "C01",
+     "mood": "disappointed",
+     "size": 1.6,
+     "over": "C02",
+     "tone": "cold"
+    },
+    "tr": "cut"
+   }
+  ],
+  "D010": [
+   {
+    "kind": "mindload",
+    "p": {
+     "who": "C01",
+     "items": [
+      [
+       "water",
+       "@sắp hết-0.1"
+      ],
+      [
+       "bolt",
+       "@ngày đóng-0.1"
+      ],
+      [
+       "cart",
+       "@lên kế-0.1"
+      ],
+      [
+       "calendar",
+       "@lịch hẹn-0.1"
+      ]
+     ]
+    },
+    "tr": "snap",
+    "sfx": [
+     [
+      "riser",
+      0,
+      4
+     ],
+     [
+      "pop",
+      "@sắp hết"
+     ],
+     [
+      "pop",
+      "@ngày đóng"
+     ],
+     [
+      "pop",
+      "@lên kế"
+     ],
+     [
+      "pop",
+      "@lịch hẹn"
+     ]
+    ]
+   }
+  ],
+  "A004": [
+   {
+    "kind": "talk",
+    "p": {
+     "who": "C02",
+     "mood": "confused",
+     "turn": 0.3,
+     "size": 1.75,
+     "tone": "dark",
+     "lamp": 0.3,
+     "down": 0.5,
+     "mood2": "silent"
+    },
+    "tr": "fade"
+   }
+  ],
+  "D011": [
+   {
+    "kind": "shift",
+    "p": {},
+    "tr": "fade",
+    "sfx": [
+     [
+      "clock",
+      0.2
+     ]
+    ]
+   }
+  ],
+  "D012": [
+   {
+    "kind": "shift",
+    "p": {
+     "rest": "@về nhà",
+     "work": "@bắt đầu-0.2"
+    },
+    "tr": "cut",
+    "sfx": [
+     [
+      "whoosh",
+      "@về nhà"
+     ],
+     [
+      "whoosh",
+      "@bắt đầu-0.2"
+     ],
+     [
+      "thud",
+      "@công việc khác"
+     ]
+    ]
+   }
+  ],
+  "A005": [
+   {
+    "kind": "mess",
+    "p": {},
+    "tr": "fade"
+   }
+  ],
+  "D013": [
+   {
+    "kind": "talk",
+    "p": {
+     "who": "C01",
+     "mood": "sad",
+     "size": 1.95,
+     "y": 850,
+     "tone": "dark",
+     "lamp": 0.1,
+     "tear": 0.8,
+     "tear_at": 0.6,
+     "zoom": 0.12
+    },
+    "tr": "slow"
+   },
+   {
+    "kind": "mindload",
+    "p": {
+     "who": "C01",
+     "heavy": 1,
+     "mood": "sad",
+     "items": [
+      [
+       "water",
+       -1
+      ],
+      [
+       "bolt",
+       -1
+      ],
+      [
+       "cart",
+       -1
+      ],
+      [
+       "calendar",
+       -1
+      ],
+      [
+       "shirt",
+       -1
+      ],
+      [
+       "dish",
+       -1
+      ],
+      [
+       "trash",
+       -1
+      ]
+     ],
+     "stop": "@việc gì"
+    },
+    "tr": "slow",
+    "at": "@Em mệt-0.1",
+    "fx": [
+     {
+      "k": "drain",
+      "at": "@việc gì",
+      "dur": 1.4,
+      "to": 0.6
+     }
+    ],
+    "sfx": [
+     [
+      "drone",
+      0.1,
+      5
+     ],
+     [
+      "boom",
+      "@việc gì"
+     ]
+    ]
+   }
+  ],
+  "A006": [
+   {
+    "kind": "gamepad",
+    "p": {
+     "who": "C02",
+     "pause": -1,
+     "off": 0.6
+    },
+    "tr": "fade",
+    "fx": [
+     {
+      "k": "beat",
+      "at": 0,
+      "dur": 9,
+      "amp": 0.03,
+      "bpm": 62
+     }
+    ],
+    "sfx": [
+     [
+      "heart",
+      0,
+      1.9
+     ],
+     [
+      "tick",
+      0.6
+     ]
+    ]
+   }
+  ],
+  "D014": [
+   {
+    "kind": "talk",
+    "p": {
+     "who": "C02",
+     "mood": "regretful",
+     "size": 1.75,
+     "tone": "night",
+     "gest": "chest",
+     "gest_at": 0.2
+    },
+    "tr": "fade"
+   }
+  ],
+  "D015": [
+   {
+    "kind": "talk",
+    "p": {
+     "who": "C01",
+     "mood": "sad",
+     "size": 1.75,
+     "tone": "night",
+     "over": "C02",
+     "tear": 0.5,
+     "mood2": "calm"
+    },
+    "tr": "fade"
+   }
+  ],
+  "D016": [
+   {
+    "kind": "handover",
+    "p": {
+     "items": [
+      [
+       "cart",
+       "@mua đồ"
+      ],
+      [
+       "shirt",
+       "@giặt"
+      ],
+      [
+       "bolt",
+       "@đóng tiền"
+      ]
+     ]
+    },
+    "tr": "fade",
+    "sfx": [
+     [
+      "ting",
+      "@mua đồ"
+     ],
+     [
+      "ting",
+      "@giặt"
+     ],
+     [
+      "ting",
+      "@đóng tiền"
+     ]
+    ]
+   }
+  ],
+  "A007": [
+   {
+    "kind": "daybreak",
+    "p": {},
+    "tr": "fade",
+    "sfx": [
+     [
+      "shimmer",
+      0.2
+     ]
+    ]
+   }
+  ],
+  "A008": [
+   {
+    "kind": "homejob",
+    "p": {
+     "who": "C02"
+    },
+    "tr": "fade",
+    "sfx": [
+     [
+      "door",
+      0.05
+     ],
+     [
+      "paper",
+      0.6
+     ],
+     [
+      "paper",
+      1.2
+     ]
+    ]
+   },
+   {
+    "kind": "homejob",
+    "p": {
+     "who": "C02",
+     "item": "washer"
+    },
+    "tr": "slide",
+    "at": 2.2,
+    "sfx": [
+     [
+      "steps",
+      0
+     ]
+    ]
+   }
+  ],
+  "A009": [
+   {
+    "kind": "mess",
+    "p": {
+     "clean": 1,
+     "who": "C01",
+     "him": "C02",
+     "sky": 0.45,
+     "at": 0.1
+    },
+    "tr": "fade",
+    "sfx": [
+     [
+      "door",
+      0
+     ],
+     [
+      "steps",
+      0.2
+     ],
+     [
+      "shimmer",
+      1.2
+     ]
+    ]
+   }
+  ],
+  "A010": [
+   {
+    "kind": "talk",
+    "p": {
+     "who": "C01",
+     "mood": "calm",
+     "turn": 0.2,
+     "size": 1.85,
+     "tone": "warm",
+     "sky": 0.45,
+     "mood2": "happy"
+    },
+    "tr": "fade",
+    "fx": [
+     {
+      "k": "petals",
+      "at": 0.1,
+      "dur": 9,
+      "n": 14
+     }
+    ]
+   }
+  ],
+  "END": [
+   {
+    "p": {
+     "hi": [
+      "suy nghĩ, ghi nhớ và chủ động"
+     ],
+     "scene": {
+      "kind": "hug",
+      "t": 9,
+      "p": {
+       "at": -9,
+       "y": 1010,
+       "s": 1.02,
+       "cam": "pull",
+       "tone": "warm"
+      }
+     }
+    },
+    "fx": [
+     {
+      "k": "petals",
+      "at": -3,
+      "n": 16
+     }
+    ]
+   }
+  ]
+ }
+}
