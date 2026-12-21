@@ -37,7 +37,10 @@ DFN_MAC = ("deep-filter-0.5.6-aarch64-apple-darwin", "4601e7f4e4c03e59a4c5b50002
 TARGET = {125: 4.0, 250: 6.5, 500: 5.0, 1000: 0.0, 2000: -3.0, 4000: -5.5, 8000: -10.0}
 
 # Mức lọc: (mục tiêu nền ồn sau lọc dBFS, trần giảm dB, post-filter beta)
-MUC = {"nhe": (-52, 18, 0.0), "vua": (-58, 26, 0.02), "manh": (-64, 34, 0.03)}   # trần 34 dB: quá nữa giọng dễ méo/"robot"
+# v2 (21/12/2026, anh báo giọng ồn–vang–rè): trần hạ 18/26/34 → 12/18/24 dB, bỏ post-filter — lọc AI sâu + post-filter
+# làm giọng "nước/kim loại" (rè), nhất là trên nguồn Sony thu nóng đã bị ép bẹp. Phần ồn còn lại do expander + khử vang lo.
+MUC = {"nhe": (-50, 12, 0.0), "vua": (-56, 18, 0.0), "manh": (-62, 24, 0.0)}
+CHAIN_VER = "v2"          # đổi chuỗi xử lý → tăng để cache voice_source dựng lại
 
 
 # ---------------------------------------------------------------- tiện ích
@@ -65,11 +68,32 @@ def noise_floor(fdb):
     return float(10 * np.log10(np.mean(10 ** (q / 10))))
 
 
-def save(path, x, sr=SR):
+def save(path, x, sr=SR, sub="pcm_s24le"):
     x = np.asarray(x, np.float32)
     ch = 1 if x.ndim == 1 else x.shape[1]
-    run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(sr), "-ac", str(ch), "-i", "-", "-c:a", "pcm_s24le", str(path)],
+    run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(sr), "-ac", str(ch), "-i", "-", "-c:a", sub, str(path)],
         input=x.tobytes())
+
+
+def pick_channel(path):
+    """v2: chọn kênh thay vì cộng mù. 2 kênh giống nhau (Sony dual-mono) → trung bình, 0 dB. 2 kênh KHÁC nhau
+    (thường kênh 1 = mic cài áo, kênh 2 = mic máy quay ở xa) → cộng lại sinh vang + lược tần → lấy 1 kênh rõ nhất.
+    Trả (bộ lọc pan ffmpeg, ghi chú)."""
+    if _chans(path) < 2: return "anull", "nguồn 1 kênh"
+    r = run(["ffmpeg", "-v", "error", "-t", "90", "-i", str(path), "-vn", "-ac", "2", "-ar", str(SR), "-f", "f32le", "-"],
+            capture_output=True).stdout
+    a = np.frombuffer(r, np.float32).astype(np.float64).reshape(-1, 2)
+    if len(a) < SR: return "pan=mono|c0=0.5*c0+0.5*c1", "2 kênh (quá ngắn để so) → trung bình"
+    cor = float(np.corrcoef(a[:, 0], a[:, 1])[0, 1]) if a.std(0).min() > 1e-6 else 0.0
+    if cor > 0.98: return "pan=mono|c0=0.5*c0+0.5*c1", f"2 kênh giống nhau (tương quan {cor:.2f}) → trung bình"
+    snr, lvl = [], []
+    for c in range(2):
+        f = frames_db(a[:, c]); lvl.append(float(np.percentile(f, 90))); snr.append(lvl[-1] - noise_floor(f))
+    # chỉ xét kênh có giọng đủ to (kênh câm/mic tắt cũng có "SNR" cao giả), rồi chọn kênh sạch hơn
+    ok = [c for c in range(2) if lvl[c] > max(lvl) - 15 and lvl[c] > -60]
+    k = max(ok, key=lambda c: snr[c]) if ok else int(np.argmax(lvl))
+    return f"pan=mono|c0=c{k}", (f"2 kênh KHÁC nhau (tương quan {cor:.2f}, mức {lvl[0]:.0f}/{lvl[1]:.0f} dBFS, SNR {snr[0]:.0f}/{snr[1]:.0f} dB)"
+                                  f" → chỉ lấy kênh {k + 1}, không cộng (tránh vang/lược tần)")
 
 
 def db(x):
@@ -142,13 +166,24 @@ def analyze(path):
     noise = noise_floor(fdb)
     speech = float(np.percentile(fdb[m], 90)) if m.sum() > 5 else float(np.percentile(fdb, 95))
     bands, _, _ = band_levels(a, m)
-    clip = float((np.abs(a) > 0.995).mean() * 100)
-    d = np.abs(np.diff(a)); clicks = int((d > 0.5).sum())
+    # kịch đỉnh CỨNG: chuỗi ≥ 3 mẫu liền nhau dính đúng trần của file (ở BẤT KỲ mức nào, không chỉ 0 dBFS)
+    pk = np.abs(a).max() + 1e-12; top = np.abs(a) >= pk * 0.9995
+    clip = float((top[2:] & top[1:-1] & top[:-2]).mean() * 100)
+    # bị ÉP BẸP lúc thu (limiter máy quay/mic không dây quá gain): nhiều mẫu nằm sát trần + độ động khung giọng thấp
+    squash = float((np.abs(a) > pk * 10 ** (-0.5 / 20)).mean() * 100)
+    n = 4800; k = len(a) // n; fr = a[:k * n].reshape(k, n); rr = np.sqrt((fr ** 2).mean(1)) + 1e-12
+    loud = rr > np.percentile(rr, 60)
+    crest = float(np.median(db(np.abs(fr[loud]).max(1) / rr[loud]))) if loud.sum() > 3 else 15.0
+    # tiếng tách THẬT = gai đơn lẻ lệch hẳn khỏi nội suy 2 bên (bản cũ đếm |diff|>0.5 → bắt nhầm sóng giọng to → adeclick làm rè)
+    res_ = np.abs(a[1:-1] - (a[:-2] + a[2:]) / 2)
+    loc = np.convolve(np.abs(a), np.ones(480) / 480, "same")[1:-1]
+    clicks = int(((res_ > 0.25) & (res_ > 4 * loc)).sum())
     hum, hz = hum_level(a)
     li, tp = lufs(path)
     sib = bands[8000] - bands[4000]
     return dict(file=str(path), dur=round(len(a) / SR, 2), noise=round(noise, 1), speech=round(speech, 1),
                 snr=round(speech - noise, 1), lufs=round(li, 1), tp=round(tp, 1), clip_pct=round(clip, 3), clicks=clicks,
+                squash_pct=round(squash, 3), crest=round(crest, 1), squashed=bool(squash > 0.2 or crest < 9),
                 hum_db=hum, hum_hz=hz, bands=bands, speech_ratio=round(float(m.mean()), 2), sib=round(sib, 1))
 
 
@@ -156,6 +191,8 @@ def describe(r):
     L = [f"  nền ồn {r['noise']} dBFS · giọng {r['speech']} dBFS · SNR {r['snr']} dB · {r['lufs']} LUFS · đỉnh {r['tp']} dBTP"]
     if r["hum_db"] > 10: L.append(f"  ù điện {r['hum_hz']} Hz nhô {r['hum_db']} dB → chặn")
     if r["clip_pct"] > 0.01: L.append(f"  kịch đỉnh {r['clip_pct']} % mẫu → vá")
+    if r.get("squashed"): L.append(f"  BỊ ÉP BẸP lúc thu: {r['squash_pct']} % mẫu sát trần, độ động {r['crest']} dB (sạch 12–18) "
+                                   f"→ méo có sẵn trong file gốc; em giảm nhẹ EQ/nén. Lần quay sau: HẠ GAIN mic/máy 6–10 dB")
     if r["clicks"] > 3: L.append(f"  {r['clicks']} tiếng tách → khử")
     b = r["bands"]
     L.append("  phổ giọng (so 1 kHz): " + " ".join(f"{k if k < 1000 else str(k // 1000) + 'k'}:{v:+.1f}" for k, v in b.items()))
@@ -178,8 +215,10 @@ def pre_chain(r, hp=None):
     return f
 
 
-def eq_chain(bands, sib, strength=1.0):
-    """EQ thích nghi kéo phổ giọng về TARGET. Chỉ CẮT dải thấp/trung thấp (không bơm trầm), chỉ THÊM dải rõ — kẹp ±4 dB."""
+def eq_chain(bands, sib, strength=1.0, squashed=False):
+    """EQ thích nghi kéo phổ giọng về TARGET. Chỉ CẮT dải thấp/trung thấp (không bơm trầm), chỉ THÊM dải rõ.
+    v2: thêm rõ tối đa +2,5 dB (bản cũ +4 → đẩy hài méo lên, nghe rè); nguồn bị ép bẹp → nửa lực, không thêm khí."""
+    if squashed: strength *= 0.5
     f, notes = [], []
     clampc = lambda v, lo, hi: float(np.clip(v, lo, hi))
     # ù đục 250 Hz và "hộp" 500 Hz: thừa thì cắt
@@ -192,13 +231,13 @@ def eq_chain(bands, sib, strength=1.0):
     # độ rõ 2–4 kHz: thiếu thì thêm (nhẹ hơn mức thiếu — tai nhạy vùng này)
     pres = TARGET[2000] - bands[2000] + TARGET[4000] - bands[4000]
     if pres > 1.5:
-        g = clampc(pres / 2 * 0.8 * strength, 0, 4); f.append(f"equalizer=f=3200:t=q:w=0.9:g={g:.1f}"); notes.append(f"rõ 3,2kHz {g:+.1f}")
+        g = clampc(pres / 2 * 0.6 * strength, 0, 2.5); f.append(f"equalizer=f=3200:t=q:w=0.9:g={g:.1f}"); notes.append(f"rõ 3,2kHz {g:+.1f}")
     elif pres < -4:
         g = -clampc(-pres / 2 * 0.6 * strength, 0, 3); f.append(f"equalizer=f=3200:t=q:w=1.0:g={g:.1f}"); notes.append(f"chói 3,2kHz {g:+.1f}")
     # khí 10 kHz: chỉ thêm khi không xì
     air = TARGET[8000] - bands[8000]
-    if air > 2 and sib < -4:
-        g = clampc(air * 0.5 * strength, 0, 3); f.append(f"highshelf=f=9500:g={g:.1f}"); notes.append(f"khí 9,5kHz {g:+.1f}")
+    if air > 2 and sib < -4 and not squashed:
+        g = clampc(air * 0.4 * strength, 0, 2); f.append(f"highshelf=f=9500:g={g:.1f}"); notes.append(f"khí 9,5kHz {g:+.1f}")
     # de-ess: độ xì so với dải 4k; giọng xì nhiều → mạnh hơn
     di = float(np.clip(0.25 + (sib + 4.5) * 0.08, 0.15, 0.6))
     f.append(f"deesser=i={di:.2f}:m=0.5:f=0.5:s=o"); notes.append(f"khử xì {di:.2f}")
@@ -228,7 +267,7 @@ def pick_level(r, muc):
         muc = "manh" if r["snr"] < 30 else "vua" if r["snr"] < 42 else "nhe"
         if r["speech"] + r.get("pregain", 0) < -32: muc = "nhe"   # giọng vẫn nhỏ sau khi nâng: lọc mạnh ăn mất phụ âm
     goal, cap, pf = MUC[muc]
-    atten = float(np.clip(r["noise"] + r.get("pregain", 0) - goal, 0, cap))
+    atten = float(np.clip(r["noise"] + r.get("pregain", 0) - goal + 4, 0, cap))   # +4: lọc AI thực tế gỡ ít hơn trần
     return muc, round(atten), pf
 
 
@@ -261,6 +300,40 @@ def fill_holes(orig, den, n=480):
     return d, len(holes)
 
 
+# ---------------------------------------------------------------- 1b. khử vang (v2)
+def dereverb(x, taps=10, delay=3, iters=3, nfft=2048, hop=512, chunk=48):
+    """Khử vang phòng WPE 1 kênh (Nakatani/Yoshioka): mỗi dải tần, đoán phần vang muộn từ `taps` khung trước
+    (bỏ qua `delay` khung gần nhất = tiếng trực tiếp + phản xạ sớm), rồi trừ đi. Tuyến tính → không méo, không 'nước'.
+    Trả (tín hiệu, số dB năng lượng vang đã gỡ)."""
+    from scipy.signal import stft, istft
+    _, _, X = stft(x, SR, nperseg=nfft, noverlap=nfft - hop)          # (F, T)
+    X = X.astype(np.complex64); F, T = X.shape
+    if T < delay + taps + 10: return x, 0.0
+    Y = X.copy()
+    for f0 in range(0, F, chunk):                                       # theo khối dải tần cho đỡ RAM
+        Xc = X[f0:f0 + chunk]                                           # (f, T)
+        # ma trận trễ: Xt[f, t, k] = X[f, t - delay - k]
+        Xt = np.zeros((Xc.shape[0], T, taps), np.complex64)
+        for k in range(taps):
+            s = delay + k; Xt[:, s:, k] = Xc[:, :T - s]
+        Yc = Xc
+        for _ in range(iters):
+            lam = np.maximum(np.abs(Yc) ** 2, 1e-10)                    # công suất ước lượng của tiếng sạch
+            lam = np.maximum(lam, lam.mean(1, keepdims=True) * 1e-3)
+            W = (1.0 / lam).astype(np.float32)
+            R = np.einsum("ft,ftk,ftl->fkl", W, Xt.conj(), Xt)          # Σ w x̃* x̃ᵀ
+            P = np.einsum("ft,ftk,ft->fk", W, Xt.conj(), Xc)            # Σ w x̃* x
+            R += np.eye(taps, dtype=R.dtype) * (np.trace(R, axis1=1, axis2=2)[:, None, None].real / taps * 1e-3 + 1e-9)
+            G = np.linalg.solve(R, P[..., None])[..., 0]                # (f, taps)
+            Yc = Xc - np.einsum("ftk,fk->ft", Xt, G)
+        Y[f0:f0 + chunk] = Yc
+    _, y = istft(Y, SR, nperseg=nfft, noverlap=nfft - hop)
+    y = y[:len(x)]
+    if len(y) < len(x): y = np.r_[y, np.zeros(len(x) - len(y))]
+    removed = float(10 * np.log10((np.sum(x ** 2) + 1e-12) / (np.sum(y ** 2) + 1e-12)))
+    return y, round(removed, 2)
+
+
 # ---------------------------------------------------------------- 3 + 6. ồn dư + động
 def expander(x, noise_db, speech_db, floor=-14.0):
     """Hạ ồn dư trong khoảng nghỉ: expander mềm theo đường bao RMS (khối 5 ms; lên nhanh ~10 ms, xuống chậm ~150 ms),
@@ -280,11 +353,12 @@ def expander(x, noise_db, speech_db, floor=-14.0):
     return x * gain
 
 
-def dyn_chain(speech_db, target_lufs, tp):
-    """Nén 2 tầng: tầng 1 bắt đỉnh nhanh (4:1, ngưỡng sát đỉnh giọng), tầng 2 làm đều chậm (2:1). Không makeup — chuẩn độ to làm sau."""
-    t1 = 10 ** (max(speech_db - 4, -58) / 20); t2 = 10 ** (max(speech_db - 14, -59) / 20)   # acompressor: ngưỡng ≥ -60 dB
-    return [f"acompressor=threshold={t1:.4f}:ratio=4:attack=2:release=60:knee=4",
-            f"acompressor=threshold={t2:.4f}:ratio=2:attack=15:release=250:knee=8"]
+def dyn_chain(speech_db, target_lufs, tp, squashed=False):
+    """v2: CHỈ 1 tầng nén nhẹ 2:1 làm đều (bản cũ 4:1 + 2:1, rồi build nén thêm 2,5:1 → ép bẹp, kéo đuôi vang + ồn
+    khoảng nghỉ lên = 'vang, rè'). Nguồn đã bị ép bẹp lúc thu → không nén nữa. Đỉnh do limiter cuối lo."""
+    if squashed: return []
+    t2 = 10 ** (max(speech_db - 12, -59) / 20)                       # acompressor: ngưỡng ≥ -60 dB
+    return [f"acompressor=threshold={t2:.4f}:ratio=2:attack=20:release=250:knee=8"]
 
 
 # ---------------------------------------------------------------- toàn bộ
@@ -302,14 +376,19 @@ def _process(src, out=None, muc="auto", target_lufs=-16.0, tp=-1.5, report=False
     src = Path(src); out = Path(out) if out else src.with_name(src.stem + "_giong.wav")
     out.parent.mkdir(parents=True, exist_ok=True)
     r0 = analyze(src)
-    r0["pregain"] = round(min(30.0, -23.0 - r0["lufs"]), 1) if r0["lufs"] < -30 else 0.0
+    # v2: đưa mọi nguồn về -23 LUFS TRƯỚC khi xử lý — cả giọng nhỏ (nâng) lẫn nguồn thu nóng (Sony -7 LUFS → HẠ 16 dB).
+    # Bản cũ để nguyên nguồn nóng: trộn mono +3 dB chạm 0 dBFS rồi ghi 16-bit → kịch đỉnh trước khi vào lọc AI.
+    r0["pregain"] = round(float(np.clip(-23.0 - r0["lufs"], -24.0, 30.0)), 1) if abs(-23.0 - r0["lufs"]) > 2 else 0.0
     muc_c, atten, pf = pick_level(r0, muc)
     say = (lambda *a: None) if quiet else print
-    say(f"■ {src.name}  ({r0['dur']} s)\n{describe(r0)}\n  → mức lọc {muc_c}: giảm tối đa {atten} dB" + (f", post-filter {pf}" if pf else ""))
+    pan, ch_note = pick_channel(src)
+    say(f"■ {src.name}  ({r0['dur']} s)\n{describe(r0)}\n  {ch_note}\n  → mức lọc {muc_c}: giảm tối đa {atten} dB" + (f", post-filter {pf}" if pf else ""))
     with tempfile.TemporaryDirectory() as td:
-        td = Path(td); a = td / "a.wav"; b = td / "b.wav"
-        run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-vn", "-ac", "1", "-ar", str(SR),
-             "-af", ",".join(["dcshift=0", *pre_chain(r0)]), "-c:a", "pcm_s16le", str(a)])   # deep-filter không đọc WAV 24-bit (TooWide)
+        td = Path(td); a = td / "a.wav"; b = td / "b.wav"; a0 = td / "a0.wav"
+        run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-vn", "-af", ",".join([pan, "dcshift=0", *pre_chain(r0)]),
+             "-ac", "1", "-ar", str(SR), "-c:a", "pcm_f32le", str(a0)])
+        x, rv = dereverb(load(a0))                                     # khử vang phòng trước lọc AI
+        save(a, np.clip(x, -1, 1), sub="pcm_s16le")                    # deep-filter không đọc WAV 24-bit (TooWide)
         x = load(a)
         if atten >= 4:
             dfn(a, b, atten, pf); y, holes = fill_holes(x, load(b))
@@ -323,10 +402,12 @@ def _process(src, out=None, muc="auto", target_lufs=-16.0, tp=-1.5, report=False
         s1 = float(np.percentile(fy[m], 90)) if m.sum() > 5 else r0["speech"]
         y = expander(y, n1, s1)
         bands, _, _ = band_levels(y, m)
-        eqf, notes = eq_chain(bands, bands[8000] - bands[4000])
-        c = td / "c.wav"; save(c, y)
+        eqf, notes = eq_chain(bands, bands[8000] - bands[4000], squashed=r0["squashed"])
+        notes = [f"khử vang -{rv:.1f} dB", *notes] + (["không nén thêm (nguồn đã ép bẹp)"] if r0["squashed"] else [])
+        c = td / "c.wav"; save(c, y, sub="pcm_f32le")
         d = td / "d.wav"
-        run(["ffmpeg", "-v", "error", "-y", "-i", str(c), "-af", ",".join([*eqf, *dyn_chain(s1, target_lufs, tp)]), "-c:a", "pcm_s24le", str(d)])
+        run(["ffmpeg", "-v", "error", "-y", "-i", str(c), "-af", ",".join([*eqf, *dyn_chain(s1, target_lufs, tp, r0["squashed"])] or ["anull"]),
+             "-c:a", "pcm_f32le", str(d)])
         li, _ = lufs(d)
         g = target_lufs - li
         if novoice: g = min(g, 0.0)
@@ -400,13 +481,69 @@ def voice_source(src, cache_dir, mode="auto"):
     if not mode: return src
     src = Path(src); st = src.stat(); cache_dir = Path(cache_dir); cache_dir.mkdir(parents=True, exist_ok=True)
     muc = {"auto": "auto", "strong": "manh", "soft": "nhe"}.get(mode, mode)
-    key = hashlib.md5(f"{src}{st.st_size}{st.st_mtime}{muc}v1".encode()).hexdigest()[:8]
+    key = hashlib.md5(f"{src}{st.st_size}{st.st_mtime}{muc}{CHAIN_VER}".encode()).hexdigest()[:8]
     out = cache_dir / f"{src.stem}_{key}_giongmc.wav"
     if not out.exists():
         r = process(src, out, muc=muc, target_lufs=-20.0, quiet=True)
         print(f"giọng MC ({r['muc']}, -{r['atten']} dB, {', '.join(r['eq']) or 'EQ 0'}): {src.name} → {r['ket_qua']}"
               + (f" ({r['ly_do']})" if r["ly_do"] else ""))
     return out
+
+
+def _lufs_tp(path):
+    return lufs(path)
+
+
+def cut_voice(src, keep, D, out, target=-17):
+    """Thay e365.cut_voice (v2, 21/12/2026). Giống bản gốc (ghép khúc keep, fade 12/15 ms, chèn lặng, đúng D giây) nhưng
+    KHÔNG nén thêm 2,5:1 — giọng đã qua giong_mc. Bản gốc: volume trước rồi nén, ghi 16-bit → giọng bị nén lần 3 + có thể
+    vượt 0 dBFS. Ở đây chỉ chỉnh độ to + chặn đỉnh, ghi 24-bit."""
+    tr, lab = [], []
+    for i, (a, b) in enumerate(keep):
+        if a is None:
+            tr.append(f"anullsrc=r=48000:cl=stereo,atrim=0:{b:.3f}[a{i}]")
+        else:
+            tr.append(f"[0:a]atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS,aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,"
+                      f"afade=t=in:d=0.012,afade=t=out:st={b - a - 0.015:.3f}:d=0.015[a{i}]")
+        lab.append(f"[a{i}]")
+    tmp = str(out) + ".raw.wav"
+    run(["ffmpeg", "-y", "-v", "error", "-i", str(src), "-filter_complex",
+         f"{';'.join(tr)};{''.join(lab)}concat=n={len(lab)}:v=0:a=1[o]", "-map", "[o]", "-c:a", "pcm_f32le", tmp])
+    li, _ = _lufs_tp(tmp)
+    run(["ffmpeg", "-y", "-v", "error", "-i", tmp, "-af", f"volume={target - li:.2f}dB,"
+         f"alimiter=limit=0.84:attack=3:release=60:level=disabled,apad=pad_dur=2,atrim=0:{D:.4f}",
+         "-ar", "48000", "-ac", "2", "-c:a", "pcm_s24le", str(out)])
+    os.remove(tmp)
+
+
+def voice_piece(src, vol_db, out):
+    """File giọng ĐẦY ĐỦ cho track VOICE CapCut (thay dòng 'highpass,volume,acompressor 2.5:1,alimiter' trong voice_pieces
+    của build.py dự án): chỉ chỉnh độ to + chặn đỉnh, không nén chồng."""
+    run(["ffmpeg", "-y", "-v", "error", "-i", str(src), "-af",
+         f"volume={vol_db:.2f}dB,alimiter=limit=0.84:attack=3:release=60:level=disabled",
+         "-ar", "48000", "-ac", "2", "-c:a", "pcm_s24le", str(out)])
+
+
+def final_mix(voice, sfx, music, out, extra=None):
+    """Thay e365.final_mix (v2): bản gốc dùng loudnorm 1 lượt = chế độ ĐỘNG → tự kéo to/nhỏ liên tục, nâng ồn + đuôi vang
+    trong khoảng nghỉ ('bơm'). Ở đây: trộn y như cũ (duck nhạc theo giọng), đo, rồi chỉnh độ to TUYẾN TÍNH về -14 LUFS + chặn đỉnh."""
+    ins = ["-i", str(voice), "-i", str(sfx), "-i", str(music)] + (["-i", str(extra)] if extra else [])
+    v = "[0:a][3:a]amix=inputs=2:normalize=0[vn];[vn]" if extra else "[0:a]"
+    tmp = str(out) + ".raw.wav"
+    run(["ffmpeg", "-y", "-v", "error", *ins, "-filter_complex", f"{v}asplit=2[vo][vk];[2:a][vk]sidechaincompress=threshold=0.03:"
+         f"ratio=6:attack=15:release=300[md];[vo][1:a][md]amix=inputs=3:normalize=0:duration=first[m]",
+         "-map", "[m]", "-ar", "48000", "-c:a", "pcm_f32le", tmp])
+    li, _ = _lufs_tp(tmp)
+    run(["ffmpeg", "-y", "-v", "error", "-i", tmp, "-af", f"volume={-14 - li:.2f}dB,alimiter=limit=0.82:attack=2:release=50:level=disabled",
+         "-ar", "48000", "-c:a", "pcm_s16le", str(out)])
+    os.remove(tmp)
+
+
+def gan_vao(E):
+    """Gắn chuỗi am-thanh-mc v2 vào e365 trong build.py của DỰ ÁN (không sửa skill edit-auto365):
+        import giong_mc as GM; GM.gan_vao(E)"""
+    E.voice_source = voice_source; E.cut_voice = cut_voice; E.final_mix = final_mix
+    return E
 
 
 # ---------------------------------------------------------------- tự thử
@@ -426,7 +563,8 @@ def selftest():
         r = process(p, Path(td) / "st_out.wav")
         # giọng tổng hợp không giống giọng thật (mạng AI coi một phần là ồn) → chỉ kiểm chạy trọn chuỗi + độ to + đỉnh.
         # Kiểm chất lượng thật: --hang-loat trên file MC thật (xem references/quy-trinh-am-thanh.md, mục Đo đã kiểm).
-        ok = abs(r["sau"]["lufs"] + 16) < 1.0 and r["sau"]["tp"] <= -1.0
+        # (21/12/2026) mạng AI coi giọng tổng hợp là ồn → có thể báo KHÔNG THẤY GIỌNG (giữ nguyên độ to): vẫn tính là chạy đúng.
+        ok = r["sau"]["tp"] <= -1.0 and (r["novoice"] or abs(r["sau"]["lufs"] + 16) < 1.0) and r["sau"]["noise"] < r["truoc"]["noise"]
         print("SELFTEST", "ĐẠT" if ok else "LỖI", f"nền ồn {r['truoc']['noise']} → {r['sau']['noise']} dBFS, {r['sau']['lufs']} LUFS")
         return ok
 
