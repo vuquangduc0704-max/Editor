@@ -7,7 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "_xuong"))
 import blender_chay as B
 import nhan3d as N
 a = B.tham_so(__doc__); N.tham_so(a); a.add_argument("--lap-lai", action="store_true"); a.add_argument("--huong", default="", help="x|y|z|toa (toả tròn); trống = trục dài nhất"); a.add_argument("--khe", type=float, default=.34)
-a.add_argument("--tuan-tu", action="store_true"); a.add_argument("--can-vao", default=""); a.add_argument("--phuong", type=float); a.add_argument("--cao", type=float); a = a.parse_args(); s = dict(kieu="tach_roi", lap_lai=a.lap_lai, khe=a.khe, moc_tach=[.08, .46, .80], tuan_tu=a.tuan_tu, can_vao=a.can_vao)
+a.add_argument("--tuan-tu", action="store_true"); a.add_argument("--can-vao", default=""); a.add_argument("--bat-den", action="store_true", help="dùng với --can-vao: chip LED của den_bi bật sáng khi máy tới nơi"); a.add_argument("--phuong", type=float); a.add_argument("--cao", type=float); a = a.parse_args(); s = dict(kieu="tach_roi", lap_lai=a.lap_lai, khe=a.khe, moc_tach=[.08, .46, .80], tuan_tu=a.tuan_tu, can_vao=a.can_vao, bat_den=a.bat_den)
 for k in ("huong", "phuong", "cao"):
     if getattr(a, k): s[k] = getattr(a, k)
 if a.lap_lai and a.can_vao: raise SystemExit("--lap-lai và --can-vao không dùng chung: tách 2 clip")

@@ -10,7 +10,7 @@ description: "Tách rời từng linh kiện sản phẩm 3D (exploded view) có
 <python> scripts/tach_roi.py --mau-vat sp.glb --khung 1080x1920 --nhan ten.json --tach-nhan --ra tach.mp4   # + tach_nhan.mov
 ```
 `--nhan co|khong|ten.json` (`{"Object_3":"CHIP LED","Vis_1":""}`: đổi tên / ẩn) · `--lap-lai` ráp lại ở cuối · `--huong x|y|z|toa` · `--khe .34` · `--phuong`, `--cao` góc máy.
-- **Kiểu quảng cáo đèn (học từ BULBTEK 22/12/2026)**: `--tuan-tu` = món ngoài cùng ra trước, lần lượt, máy lượn từ chính diện sang bên; `--can-vao "Chip LED"` = tách xong nhãn rút đi, máy bay vào sát món đó (cho ≥ 6 s). `--lap-lai` tự rút nhãn trước khi ráp; không dùng chung với `--can-vao`. `--vo-kinh "tên"` = vỏ trong.
+- **Kiểu quảng cáo đèn (học từ BULBTEK 22/12/2026)**: `--tuan-tu` = món ngoài cùng ra trước, lần lượt, máy lượn từ chính diện sang bên; `--can-vao "Chip LED"` = tách xong nhãn rút đi, máy bay vào sát món đó (cho ≥ 6 s); thêm `--bat-den` = chip LED của den_bi chớp rồi bật sáng khi máy tới nơi. `--lap-lai` tự rút nhãn trước khi ráp; không dùng chung với `--can-vao`. `--vo-kinh "tên"` = vỏ trong.
 - File 3D phải có **mỗi linh kiện là một nhánh riêng**; một khối liền thì không tách được (lệnh báo ngay). Tên linh kiện lấy từ file → luôn đổi sang tiếng Việt bằng `--nhan`.
 - Khe chia theo kích thước thật từng món nên không chồng nhau; khung dọc tự dựng trục đứng. Tối đa ~10 nhãn, nhiều hơn thì ẩn ốc vít.
 - Tên linh kiện + thứ tự lắp phải đúng sản phẩm thật: hỏi anh hoặc đối chiếu tài liệu hãng, không đoán.

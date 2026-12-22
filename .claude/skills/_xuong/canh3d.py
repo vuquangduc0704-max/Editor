@@ -213,7 +213,7 @@ def studio(day=-1.25, san=True, quet=True, manh=1., phuong=0):
     if quet:                                                 # dải sáng lướt qua vật 1 lần/clip
         for t, x in ((0, -5.5), (1, 5.5)):
             q.location = (x, -4, 2.2); nhin(q, (0, 0, 0)); q.keyframe_insert("location", frame=fr(t)); q.keyframe_insert("rotation_euler", frame=fr(t))
-    if san:
+    if san and not S.get("mat_na"):
         bm = bmesh.new(); hs = [(q, 0) for q in (3, 6, 9, 12, 14, 16)] + [(18 + 6 * math.sin(math.radians(a)), 6 - 6 * math.cos(math.radians(a))) for a in range(0, 91, 9)] + [(24, z) for z in range(7, 30)]
         n = 192; vg = [[bm.verts.new((q * math.cos(2 * math.pi * i / n), q * math.sin(2 * math.pi * i / n), z + day)) for q, z in hs] for i in range(n)]; bm.faces.new([v[0] for v in vg])
         for i in range(n):                                   # nền vô cực hình lòng chảo: máy đặt hướng nào cũng có phông
@@ -344,6 +344,10 @@ def tach_roi():
     if S.get("can_vao"):                                     # đẩy máy vào sát 1 linh kiện sau khi tách xong
         g = tim_lk(vat, S["can_vao"])[0][1]; sc.frame_set(round(fr(t2 + .02))); a0, b0 = hop_bao([g]); sc.frame_set(F0); q = (a0 + b0) / 2; k3 = max(2.6, xa(b0.z - a0.z, max(b0.y - a0.y, b0.x - a0.x), 70, .42) + (b0 - a0).length / 2); t4 = S.get("moc_can", .66)
         kd[2:] = [(t4, T2 + cau(kc2 * .98, ph + 3, cao)), (.93, q + cau(k3, ph - 14, cao + 6)), (1, q + cau(k3 * .97, ph - 11, cao + 6))]; kt[2:] = [(t4, T2), (.93, q), (1, q)]; c.data.dof.aperture_fstop = 2.2
+        m = bpy.data.materials.get("led") if S.get("bat_den") else None      # vào tới nơi thì chip LED bật sáng, hắt lên chóa và khối nhôm
+        if m:
+            e = m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]; l = bpy.data.lights.new("sang_led", "POINT"); l.shadow_soft_size = .08; l.color = hexl("#FFF1D0"); lo_ = bpy.data.objects.new("sang_led", l); sc.collection.objects.link(lo_); lo_.location = Vector((q.x, a0.y - .06, q.z))
+            for t, v in ((0, 0), (.885, 0), (.90, 1), (.908, .15), (.92, 1), (1, 1)): e.default_value = 3 * v; e.keyframe_insert("default_value", frame=fr(t)); l.energy = .5 * v; l.keyframe_insert("energy", frame=fr(t))
     khoa(c, "location", kd); khoa(dich, "location", kt); khoa(net, "location", kt)
     ghi_moc(vat)
 
@@ -361,8 +365,12 @@ def he_sang(a, b, T, ph):
         for c in ac.fcurves:
             for p in c.keyframe_points:
                 if any(abs(p.co[0] - f) < .01 for f in (f0 - 1, f1 - 1)): p.interpolation = "CONSTANT"
+    l = den("he3", T - cau(3.2, ph, 0) + Vector((0, 0, 2.7)), T, (3.4, .3), 0, "#CFE0FF"); col = bpy.data.collections.get("vat_nhan_sang")        # viền trên cố định: giữ được dáng khi 2 dải kia đi qua
+    if col: l.light_linking.receiver_collection = col
+    for f, v in (((f0 - 1, 0),) if a else ()) + ((f0, 0), (f0 + .35 * (f1 - f0), 210), (f1 - 1, 210)) + (((f1, 0),) if b < .999 else ()): l.data.energy = v; l.data.keyframe_insert("energy", frame=f)
+    for p in l.data.animation_data.action.fcurves[0].keyframe_points: p.interpolation = "CONSTANT" if abs(p.co[0] - f1 + 1) < .01 else "LINEAR"
     phia = T - cau(1, ph, 0); ngang = Vector((math.cos(math.radians(ph)), math.sin(math.radians(ph)), 0)); lui = (phia - T).normalized()
-    for ten, cao, w0, m in (("he1", 1.9, 330, "#E6EEFF"), ("he2", -.2, 150, "#FFE9D6")):
+    for ten, cao, w0, m in (("he1", 1.9, 520, "#E6EEFF"), ("he2", -.2, 260, "#FFE9D6")):
         l = den(ten, T, T, (.22, 2.6), w0, m); so = 1 if ten == "he1" else -1; col = bpy.data.collections.get("vat_nhan_sang")
         if col: l.light_linking.receiver_collection = col
         for k in range(9):
