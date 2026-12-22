@@ -32,7 +32,8 @@ def dat_render():
     if hasattr(c, "denoising_quality"): c.denoising_quality = "BALANCED"
     if hasattr(c, "denoising_use_gpu"): c.denoising_use_gpu = may != "CPU"
     c.max_bounces, c.diffuse_bounces, c.glossy_bounces, c.transmission_bounces, c.transparent_max_bounces = 10, 2, 5, 8, 16
-    c.caustics_reflective = c.caustics_refractive = False; c.sample_clamp_indirect = 6; c.blur_glossy = 1; r.use_persistent_data = True
+    c.caustics_reflective = c.caustics_refractive = False; c.sample_clamp_indirect = 6; c.blur_glossy = 1
+    r.use_persistent_data = False                            # KHÔNG bật: đệm + light linking + nhoè chuyển động làm 1 khung tối đen lúc vật vừa dừng
     if S.get("nhoe", True): r.use_motion_blur = True; r.motion_blur_shutter = .35
     v = sc.view_settings; v.view_transform = "AgX"; v.look = "AgX - Medium High Contrast"; v.exposure = S.get("phoi", 0)
     print("MAY", may, flush=True)
