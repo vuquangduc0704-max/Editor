@@ -1,0 +1,10 @@
+{"khung":"1920x1080","fps":30,"dai":22,"lop":[
+{"loai":"nen"},
+{"loai":"so_dem","den":105,"don_vi":"W","nhan":"SỐ ĐẾM – VÍ DỤ","x":600,"co":260,"t0":0.2,"t1":3.8},{"loai":"vong","den":72,"nhan":"VÒNG % – VÍ DỤ","r":190,"x":1380,"y":500,"t0":0.5,"t1":3.8},
+{"loai":"chuyen","t0":3.6,"t1":4.6},
+{"loai":"so_sanh","trai":{"ten":"Trước (ví dụ)","so":40},"phai":{"ten":"Sau (ví dụ)","so":92},"nhan":"SO SÁNH HAI MỨC","t0":4.3,"t1":8},
+{"loai":"cot","ds":[["Mẫu A",30],["Mẫu B",55],["Mẫu C",80]],"nhan":"BIỂU ĐỒ CỘT – VÍ DỤ","y":570,"t0":8.1,"t1":11.5},
+{"loai":"duong","ds":[["T1",12],["T2",20],["T3",17],["T4",31],["T5",44]],"nhan":"BIỂU ĐỒ ĐƯỜNG – VÍ DỤ","y":570,"t0":11.6,"t1":15},
+{"loai":"danh_sach","tua":"QUY TRÌNH 4 BƯỚC","ds":["Kiểm tra xe","Vệ sinh bề mặt","Lắp đặt","Nghiệm thu"],"moc":[15.4,16.1,16.8,17.5],"x":560,"y":580,"t0":15.1,"t1":18.8},
+{"loai":"the_so","ds":[["105W","CÔNG SUẤT"],["5500K","NHIỆT MÀU"],["12V","ĐIỆN ÁP"]],"nguon":"số ví dụ","y":330,"t0":18.9,"t1":22},
+{"loai":"logo","anh":"LOGO","rong":620,"y":720,"t0":19.3,"t1":22}]}

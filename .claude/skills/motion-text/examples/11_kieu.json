@@ -1,0 +1,5 @@
+{"khung":"1920x1080","fps":30,"dai":29.7,"chu":[
+{"kieu":"truot","dong":["TRỒI LÊN","*SAU MẶT NẠ*"],"co":170,"t0":0,"t1":2.7},{"kieu":"nay","dong":["*NẢY* TỪNG CHỮ"],"co":170,"t0":2.7,"t1":5.4},{"kieu":"go","dong":["Gõ từng phím một"],"co":150,"t0":5.4,"t1":8.1},
+{"kieu":"giai_ma","dong":["GIẢI MÃ *KÝ TỰ*"],"co":170,"t0":8.1,"t1":10.8},{"kieu":"may_xeng","dong":["*5500K*"],"co":300,"t0":10.8,"t1":13.5},{"kieu":"no_net","dong":["TỪ NHOÈ *THÀNH NÉT*"],"co":160,"t0":13.5,"t1":16.2},
+{"kieu":"lat","dong":["LẬT 3D","*TỪNG KÝ TỰ*"],"co":170,"t0":16.2,"t1":18.9},{"kieu":"viet_net","dong":["VẼ *NÉT CHỮ*"],"co":200,"t0":18.9,"t1":21.6},{"kieu":"song","dong":["Gợn sóng *nhẹ nhàng*"],"co":150,"t0":21.6,"t1":24.3},
+{"kieu":"quet_sang","dong":["VỆT SÁNG *QUÉT QUA*"],"co":160,"t0":24.3,"t1":27.0},{"kieu":"bien_hinh","tu":["TỐI"],"dong":["*SÁNG*"],"co":300,"t0":27.0,"t1":29.7}]}

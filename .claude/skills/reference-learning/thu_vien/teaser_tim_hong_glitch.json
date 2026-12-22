@@ -1,0 +1,805 @@
+{
+ "ten": "teaser_tim_hong_glitch",
+ "nguon": "v1.mp4",
+ "khung": "1280x720",
+ "fps": 30.0,
+ "dai": 42.55,
+ "so_canh": 34,
+ "canh_tb": 1.25,
+ "canh_giua": 0.98,
+ "canh_ngan": 0.2,
+ "canh_dai": 4.57,
+ "cat_moi_phut": 46.5,
+ "canh_theo_phan_tu": [
+  8,
+  9,
+  12,
+  5
+ ],
+ "may_quay": {
+  "lùi ra": 0.62,
+  "phóng vào": 0.14,
+  "gần như đứng yên": 0.18,
+  "lia/lướt ngang": 0.01,
+  "nâng/hạ máy": 0.05,
+  "không rõ": 0.0
+ },
+ "ty_le_speed_ramp": 0.24,
+ "mau": {
+  "sang": 15.5,
+  "toi": 0.0,
+  "choi": 69.0,
+  "dam": 13.0,
+  "am": -3.0
+ },
+ "bang_mau": [
+  [
+   "#0A060A",
+   0.58
+  ],
+  [
+   "#24273B",
+   0.19
+  ],
+  [
+   "#5E6476",
+   0.1
+  ],
+  [
+   "#BEC0B3",
+   0.06
+  ],
+  [
+   "#6A121E",
+   0.06
+  ]
+ ],
+ "lufs": -14.0,
+ "bpm": 119.5,
+ "cat_dung_phach": 0.45,
+ "cat_dung_phach_ngau_nhien": 0.56,
+ "cao_trao": 21.0,
+ "nang_luong": [
+  0.66,
+  0.79,
+  0.81,
+  0.65,
+  0.49,
+  0.37,
+  0.26,
+  0.13,
+  0.33,
+  0.48,
+  0.48,
+  0.43,
+  0.37,
+  0.33,
+  0.38,
+  0.5,
+  0.55,
+  0.51,
+  0.52,
+  0.6,
+  0.71,
+  0.83,
+  0.84,
+  0.76,
+  0.65,
+  0.6,
+  0.54,
+  0.49,
+  0.48,
+  0.46,
+  0.44,
+  0.45,
+  0.51,
+  0.59,
+  0.69,
+  0.78,
+  0.76,
+  0.63,
+  0.51,
+  0.5,
+  0.55,
+  0.66,
+  0.78,
+  0.91,
+  0.96,
+  0.96,
+  0.97,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  0.88,
+  0.77,
+  0.77,
+  0.73,
+  0.7,
+  0.75,
+  0.78,
+  0.78,
+  0.77,
+  0.77,
+  0.89,
+  0.95,
+  0.98,
+  1.0,
+  0.95,
+  0.88,
+  0.87,
+  0.87,
+  0.87,
+  0.81,
+  0.66,
+  0.45,
+  0.22,
+  0.12,
+  0.06,
+  0.03,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "canh": [
+  {
+   "t": 0.0,
+   "dai": 3.57,
+   "may": {
+    "kieu": "lùi ra",
+    "phong": -3.4,
+    "ngang": -1.2,
+    "doc": -0.3,
+    "rung": 23.8,
+    "ramp": 1.0
+   },
+   "mau": {
+    "sang": 5.1,
+    "toi": 0.0,
+    "choi": 25.9,
+    "dam": 12.8,
+    "am": -7.4
+   }
+  },
+  {
+   "t": 3.57,
+   "dai": 1.23,
+   "may": {
+    "kieu": "gần như đứng yên",
+    "phong": -1.1,
+    "ngang": -0.6,
+    "doc": -0.1,
+    "rung": 1.1,
+    "ramp": 7.5
+   },
+   "mau": {
+    "sang": 4.0,
+    "toi": 0.0,
+    "choi": 22.5,
+    "dam": 4.5,
+    "am": -0.1
+   }
+  },
+  {
+   "t": 4.8,
+   "dai": 2.53,
+   "may": {
+    "kieu": "lùi ra",
+    "phong": -6.7,
+    "ngang": -0.9,
+    "doc": -0.1,
+    "rung": 3.5,
+    "ramp": 1.0
+   },
+   "mau": {
+    "sang": 11.3,
+    "toi": 0.0,
+    "choi": 40.4,
+    "dam": 14.7,
+    "am": -8.9
+   }
+  },
+  {
+   "t": 7.33,
+   "dai": 0.53,
+   "may": {
+    "kieu": "phóng vào",
+    "phong": 7.9,
+    "ngang": -0.4,
+    "doc": 0.5,
+    "rung": 0.1,
+    "ramp": 1.0
+   },
+   "mau": {
+    "sang": 5.5,
+    "toi": 0.0,
+    "choi": 27.1,
+    "dam": 7.7,
+    "am": 0.5
+   }
+  },
+  {
+   "t": 7.87,
+   "dai": 0.4,
+   "may": {
+    "kieu": "gần như đứng yên",
+    "phong": -0.2,
+    "ngang": 0.1,
+    "doc": -0.0,
+    "rung": 4.0,
+    "ramp": 1.0
+   },
+   "mau": {
+    "sang": 5.6,
+    "toi": 0.4,
+    "choi": 34.1,
+    "dam": 2.2,
+    "am": -1.9
+   }
+  },
+  {
+   "t": 8.27,
+   "dai": 0.23,
+   "may": {
+    "kieu": "lia/lướt ngang",
+    "phong": 3.5,
+    "ngang": -38.7,
+    "doc": -0.1,
+    "rung": 0.0,
+    "ramp": 1.0
+   },
+   "mau": {
+    "sang": 6.3,
+    "toi": 0.4,
+    "choi": 34.5,
+    "dam": 2.1,
+    "am": -1.4
+   }
+  },
+  {
+   "t": 8.5,
+   "dai": 1.63,
+   "may": {
+    "kieu": "lùi ra",
+    "phong": -7.3,
+    "ngang": -3.6,
+    "doc": 0.8,
+    "rung": 1.4,
+    "ramp": 1.0
+   },
+   "mau": {
+    "sang": 9.4,
+    "toi": 0.0,
+    "choi": 45.5,
+    "dam": 12.7,
+    "am": -1.0
+   }
+  },
+  {
+   "t": 10.13,
+   "dai": 0.8,
+   "may": {
+    "kieu": "nâng/hạ máy",
+    "phong": -1.6,
+    "ngang": -2.0,
+    "doc": -123.4,
+    "rung": 353.8,
+    "ramp": 6.7
+   },
+   "mau": {
+    "sang": 30.5,
+    "toi": 2.4,
+    "choi": 92.9,
+    "dam": 31.4,
+    "am": 17.4
+   }
+  },
+  {
+   "t": 10.93,
+   "dai": 2.2,
+   "may": {
+    "kieu": "lùi ra",
+    "phong": -4.2,
+    "ngang": -0.5,
+    "doc": -1.5,
+    "rung": 9.5,
+    "ramp": 1.0
+   },
+   "mau": {
+    "sang": 8.5,
+    "toi": 0.0,
+    "choi": 28.6,
+    "dam": 14.4,
+    "am": -0.2
+   }
+  },
+  {
+   "t": 13.13,
+   "dai": 1.67,
+   "may": {
+    "kieu": "lùi ra",
+    "phong": -6.3,
+    "ngang": -2.3,
+    "doc": -2.6,
+    "rung": 8.4,
+    "ramp": 1.0
+   },
+   "mau": {
+    "sang": 7.4,
+    "toi": 0.0,
+    "choi": 35.7,
+    "dam": 8.2,
+    "am": -7.3
+   }
+  },
+  {
+   "t": 14.8,
+   "dai": 2.3,
+   "may": {
+    "kieu": "lùi ra",
+    "phong": -5.6,
+    "ngang": -2.1,
+    "doc": 0.9,
+    "rung": 17.0,
+    "ramp": 5.6
+   },
+   "mau": {
+    "sang": 7.6,
+    "toi": 0.0,
+    "choi": 42.7,
+    "dam": 10.1,
+    "am": -8.9
+   }
+  },
+  {
+   "t": 17.1,
+   "dai": 0.87,
+   "may": {
+    "kieu": "phóng vào",
+    "phong": 11.7,
+    "ngang": 5.2,
+    "doc": 0.2,
+    "rung": 9.0,
+    "ramp": 2.4
+   },
+   "mau": {
+    "sang": 14.6,
+    "toi": 0.0,
+    "choi": 62.7,
+    "dam": 11.1,
+    "am": -9.6
+   }
+  },
+  {
+   "t": 17.97,
+   "dai": 1.1,
+   "may": {
+    "kieu": "lùi ra",
+    "phong": -8.6,
+    "ngang": 0.1,
+    "doc": -0.3,
+    "rung": 3.7,
+    "ramp": 1.0
+   },
+   "mau": {
+    "sang": 13.9,
+    "toi": 0.0,
+    "choi": 47.1,
+    "dam": 1.9,
+    "am": -1.4
+   }
+  },
+  {
+   "t": 19.07,
+   "dai": 0.33,
+   "may": {
+    "kieu": "lùi ra",
+    "phong": -11.3,
+    "ngang": -0.3,
+    "doc": -1.3,
+    "rung": 53.0,
+    "ramp": 1.0
+   },
+   "mau": {
+    "sang": 15.6,
+    "toi": 3.1,
+    "choi": 47.8,
+    "dam": 9.6,
+    "am": 3.8
+   }
+  },
+  {
+   "t": 19.4,
+   "dai": 0.37,
+   "may": {
+    "kieu": "lia/lướt ngang",
+    "phong": -9.2,
+    "ngang": 33.9,
+    "doc": 3.3,
+    "rung": 288.1,
+    "ramp": 1.0
+   },
+   "mau": {
+    "sang": 56.5,
+    "toi": 13.7,
+    "choi": 99.6,
+    "dam": 2.6,
+    "am": 1.5
+   }
+  },
+  {
+   "t": 19.77,
+   "dai": 1.33,
+   "may": {
+    "kieu": "nâng/hạ máy",
+    "phong": -1.5,
+    "ngang": -0.4,
+    "doc": -3.1,
+    "rung": 478.6,
+    "ramp": 4.9
+   },
+   "mau": {
+    "sang": 21.6,
+    "toi": 3.5,
+    "choi": 84.4,
+    "dam": 12.7,
+    "am": 1.1
+   }
+  },
+  {
+   "t": 21.1,
+   "dai": 0.37,
+   "may": {
+    "kieu": "phóng vào",
+    "phong": 6.6,
+    "ngang": 3.5,
+    "doc": 0.2,
+    "rung": 30.2,
+    "ramp": 1.0
+   },
+   "mau": {
+    "sang": 22.0,
+    "toi": 5.5,
+    "choi": 65.1,
+    "dam": 15.1,
+    "am": -4.3
+   }
+  },
+  {
+   "t": 21.47,
+   "dai": 0.2,
+   "may": {
+    "kieu": "không rõ",
+    "phong": 0,
+    "ngang": 0,
+    "doc": 0,
+    "rung": 0,
+    "ramp": 1
+   },
+   "mau": {
+    "sang": 13.6,
+    "toi": 1.2,
+    "choi": 46.3,
+    "dam": 27.5,
+    "am": 14.1
+   }
+  },
+  {
+   "t": 21.67,
+   "dai": 0.33,
+   "may": {
+    "kieu": "phóng vào",
+    "phong": 6.9,
+    "ngang": -0.7,
+    "doc": -1.8,
+    "rung": 3.1,
+    "ramp": 1.0
+   },
+   "mau": {
+    "sang": 23.9,
+    "toi": 7.5,
+    "choi": 62.7,
+    "dam": 21.4,
+    "am": -14.4
+   }
+  },
+  {
+   "t": 22.0,
+   "dai": 0.23,
+   "may": {
+    "kieu": "phóng vào",
+    "phong": 58.5,
+    "ngang": 6.9,
+    "doc": 2.7,
+    "rung": 0.0,
+    "ramp": 1.0
+   },
+   "mau": {
+    "sang": 10.3,
+    "toi": 2.7,
+    "choi": 42.1,
+    "dam": 5.6,
+    "am": 3.3
+   }
+  },
+  {
+   "t": 22.23,
+   "dai": 0.37,
+   "may": {
+    "kieu": "phóng vào",
+    "phong": 49.2,
+    "ngang": 20.1,
+    "doc": 145.9,
+    "rung": 175.0,
+    "ramp": 1.0
+   },
+   "mau": {
+    "sang": 23.3,
+    "toi": 4.7,
+    "choi": 58.8,
+    "dam": 14.8,
+    "am": 4.8
+   }
+  },
+  {
+   "t": 22.6,
+   "dai": 1.07,
+   "may": {
+    "kieu": "lùi ra",
+    "phong": -48.2,
+    "ngang": -2.2,
+    "doc": -4.2,
+    "rung": 244.9,
+    "ramp": 9.1
+   },
+   "mau": {
+    "sang": 34.4,
+    "toi": 0.8,
+    "choi": 99.6,
+    "dam": 10.2,
+    "am": 4.1
+   }
+  },
+  {
+   "t": 23.67,
+   "dai": 0.57,
+   "may": {
+    "kieu": "phóng vào",
+    "phong": 35.8,
+    "ngang": -0.9,
+    "doc": -7.5,
+    "rung": 108.0,
+    "ramp": 5.1
+   },
+   "mau": {
+    "sang": 7.4,
+    "toi": 0.4,
+    "choi": 28.2,
+    "dam": 5.0,
+    "am": -1.1
+   }
+  },
+  {
+   "t": 24.23,
+   "dai": 0.97,
+   "may": {
+    "kieu": "phóng vào",
+    "phong": 6.5,
+    "ngang": -0.6,
+    "doc": 10.2,
+    "rung": 3.3,
+    "ramp": 1.9
+   },
+   "mau": {
+    "sang": 8.3,
+    "toi": 0.4,
+    "choi": 36.9,
+    "dam": 7.2,
+    "am": 3.5
+   }
+  },
+  {
+   "t": 25.2,
+   "dai": 1.5,
+   "may": {
+    "kieu": "phóng vào",
+    "phong": 69.8,
+    "ngang": 1.7,
+    "doc": -1.3,
+    "rung": 30.0,
+    "ramp": 1.9
+   },
+   "mau": {
+    "sang": 8.3,
+    "toi": 2.0,
+    "choi": 32.9,
+    "dam": 7.4,
+    "am": 1.9
+   }
+  },
+  {
+   "t": 26.7,
+   "dai": 3.0,
+   "may": {
+    "kieu": "gần như đứng yên",
+    "phong": -2.4,
+    "ngang": 0.7,
+    "doc": 0.8,
+    "rung": 11.2,
+    "ramp": 1.0
+   },
+   "mau": {
+    "sang": 30.6,
+    "toi": 5.5,
+    "choi": 69.4,
+    "dam": 18.8,
+    "am": -18.4
+   }
+  },
+  {
+   "t": 29.7,
+   "dai": 1.0,
+   "may": {
+    "kieu": "lùi ra",
+    "phong": -5.8,
+    "ngang": -0.2,
+    "doc": 1.6,
+    "rung": 1.4,
+    "ramp": 4.5
+   },
+   "mau": {
+    "sang": 62.4,
+    "toi": 11.0,
+    "choi": 94.9,
+    "dam": 20.5,
+    "am": 19.6
+   }
+  },
+  {
+   "t": 30.7,
+   "dai": 1.0,
+   "may": {
+    "kieu": "lùi ra",
+    "phong": -6.2,
+    "ngang": -0.1,
+    "doc": 1.4,
+    "rung": 1.1,
+    "ramp": 3.6
+   },
+   "mau": {
+    "sang": 63.2,
+    "toi": 4.7,
+    "choi": 94.1,
+    "dam": 23.1,
+    "am": 21.8
+   }
+  },
+  {
+   "t": 31.7,
+   "dai": 0.8,
+   "may": {
+    "kieu": "lùi ra",
+    "phong": -6.4,
+    "ngang": -0.4,
+    "doc": 1.5,
+    "rung": 31.3,
+    "ramp": 4.8
+   },
+   "mau": {
+    "sang": 50.6,
+    "toi": 0.4,
+    "choi": 84.7,
+    "dam": 16.6,
+    "am": 15.3
+   }
+  },
+  {
+   "t": 32.5,
+   "dai": 2.57,
+   "may": {
+    "kieu": "lùi ra",
+    "phong": -10.0,
+    "ngang": -1.1,
+    "doc": -1.2,
+    "rung": 1.3,
+    "ramp": 1.0
+   },
+   "mau": {
+    "sang": 14.9,
+    "toi": 0.0,
+    "choi": 47.5,
+    "dam": 13.2,
+    "am": -10.4
+   }
+  },
+  {
+   "t": 35.07,
+   "dai": 4.57,
+   "may": {
+    "kieu": "lùi ra",
+    "phong": -3.0,
+    "ngang": -0.4,
+    "doc": -0.2,
+    "rung": 0.7,
+    "ramp": 1.0
+   },
+   "mau": {
+    "sang": 7.6,
+    "toi": 0.0,
+    "choi": 31.8,
+    "dam": 10.7,
+    "am": 0.2
+   }
+  },
+  {
+   "t": 39.63,
+   "dai": 0.37,
+   "may": {
+    "kieu": "gần như đứng yên",
+    "phong": 0.4,
+    "ngang": 0.1,
+    "doc": -0.0,
+    "rung": 0.1,
+    "ramp": 1.0
+   },
+   "mau": {
+    "sang": 4.4,
+    "toi": 0.0,
+    "choi": 12.9,
+    "dam": 4.4,
+    "am": -0.8
+   }
+  },
+  {
+   "t": 40.0,
+   "dai": 0.33,
+   "may": {
+    "kieu": "gần như đứng yên",
+    "phong": 0.8,
+    "ngang": -0.0,
+    "doc": -0.0,
+    "rung": 0.0,
+    "ramp": 1.0
+   },
+   "mau": {
+    "sang": 3.3,
+    "toi": 0.0,
+    "choi": 4.9,
+    "dam": 1.7,
+    "am": -0.3
+   }
+  },
+  {
+   "t": 40.33,
+   "dai": 2.17,
+   "may": {
+    "kieu": "gần như đứng yên",
+    "phong": 1.9,
+    "ngang": 0.0,
+    "doc": -0.0,
+    "rung": 103.9,
+    "ramp": 1.0
+   },
+   "mau": {
+    "sang": 2.4,
+    "toi": 0.0,
+    "choi": 0.4,
+    "dam": 0.1,
+    "am": 0.0
+   }
+  }
+ ],
+ "nhan_xet": {
+  "mạch": "hộp sản phẩm sáng dần → cấu hình → người thợ bóng lưng → chi tiết (kính, quạt, đo thước kẹp) → cao trào ẩn dụ (mắt người, kim vòng tua, xe chạy đêm) → chống nước → tường sáng ngoài đường → hộp → COMING SOON",
+  "màu": "nền đen, đèn viền tím + hồng, xen vài khung đen trắng/đảo màu lúc cao trào",
+  "chữ": "nghiêng đậm in hoa, góc dưới trái, ký tự hiện dần có nhoè; mỗi cảnh 1 thông số",
+  "hiệu ứng": "đảo màu, lệch kênh RGB, chớp trắng dồn ở 19–23 s",
+  "lưu ý": "các chớp khung lúc cao trào bị đếm là mối cắt nên số cảnh hơi dư"
+ }
+}
