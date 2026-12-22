@@ -30,8 +30,9 @@ def am_thanh(p, tu=0., dai=None):
         for ph in np.arange(0, T, .012):
             v = np.interp(G + ph, t, o).mean()
             if v > tot[0]: tot = (v, ph, b)
-    _, ph, bpm = tot; phach = [round(float(v) + n / SR, 3) for v in np.arange(ph, t[-1], 60 / bpm)]; cs = np.r_[0, np.cumsum(x.astype(np.float64)**2)]; j = np.arange(0, len(x), SR // 2); lo, hi = np.clip(j - SR // 2, 0, len(x)), np.clip(j + SR // 2, 0, len(x)); e = np.sqrt((cs[hi] - cs[lo]) / (hi - lo)); db = 20 * np.log10(e + 1e-6); a, b = np.percentile(db, [10, 95]); muc = np.clip((db - a) / max(3, b - a), 0, 1); nhay = np.convolve(db, [1, 1, 0, -1, -1], "same") / 2
-    return dict(bpm=round(float(bpm), 1), phach=phach, nang_luong=[round(float(v), 2) for v in muc], cao_trao=round(float(np.argmax(nhay[2:-2]) + 2) / 2, 1) if len(nhay) > 6 else None, ro_nhip=round(float(tot[0]), 2))
+    _, ph, bpm = tot; T = 60 / bpm; G = np.arange(0, t[-1], T); khac = [np.interp(G + q, t, o).mean() for q in np.arange(0, T, .012) if .2 * T < abs(q - ph) < .8 * T]; mo_ho = bool(max(khac) > .8 * tot[0])      # nhạc đảo phách: 2 vị trí phách mạnh gần bằng nhau
+    phach = [round(float(v) + n / SR, 3) for v in np.arange(ph, t[-1], 60 / bpm)]; cs = np.r_[0, np.cumsum(x.astype(np.float64)**2)]; j = np.arange(0, len(x), SR // 2); lo, hi = np.clip(j - SR // 2, 0, len(x)), np.clip(j + SR // 2, 0, len(x)); e = np.sqrt((cs[hi] - cs[lo]) / (hi - lo)); db = 20 * np.log10(e + 1e-6); a, b = np.percentile(db, [10, 95]); muc = np.clip((db - a) / max(3, b - a), 0, 1); nhay = np.convolve(db, [1, 1, 0, -1, -1], "same") / 2
+    return dict(bpm=round(float(bpm), 1), phach=phach, nang_luong=[round(float(v), 2) for v in muc], cao_trao=round(float(np.argmax(nhay[2:-2]) + 2) / 2, 1) if len(nhay) > 6 else None, ro_nhip=round(float(tot[0]), 2), mo_ho=mo_ho)
 def lufs(p):
     s = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(p), "-vn", "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True, encoding="utf-8", errors="replace").stderr; m = re.findall(r"I:\s+(-?[\d.]+) LUFS", s); return float(m[-1]) if m else None
 # ---------- hình ----------
@@ -79,7 +80,7 @@ def phan_tich(p):
     D = np.array([x["dai"] for x in canh]); lay = F[np.linspace(0, len(F) - 1, 60).astype(int)]; r = dict(nguon=Path(p).name, khung=f"{i['w']}x{i['h']}", fps=round(i["fps"], 2), dai=round(i["dai"], 2), so_canh=len(canh), canh_tb=round(float(D.mean()), 2), canh_giua=round(float(np.median(D)), 2), canh_ngan=round(float(D.min()), 2), canh_dai=round(float(D.max()), 2), cat_moi_phut=round(60 * (len(D) - 1) / i["dai"], 1))
     q = [sum(i["dai"] * k / 4 <= x["t"] < i["dai"] * (k + 1) / 4 for x in canh) for k in range(4)]; r["canh_theo_phan_tu"] = q; ks = [x["may"]["kieu"] for x in canh]; r["may_quay"] = {k: round(float(sum(d for d, z in zip(D, ks) if z == k) / D.sum()), 2) for k in sorted(set(ks), key=lambda k: -ks.count(k))}; r["ty_le_speed_ramp"] = round(float(np.mean([x["may"]["ramp"] > 4 for x in canh])), 2); r["mau"] = mau_sac(lay); r["bang_mau"] = bang_mau(lay)
     if i["tieng"]:
-        a = am_thanh(p); r["lufs"] = lufs(p); r["bpm"] = a["bpm"]
+        a = am_thanh(p); r["lufs"] = lufs(p); r["bpm"] = a["bpm"]; r["phach_mo_ho"] = a.get("mo_ho", False)
         if a["bpm"] and len(c) > 3:
             P = np.array(a["phach"]); ct = np.array(c[1:-1]) / fps; T = 60 / a["bpm"]; nua = np.sort(np.r_[P, P + T / 2]); w = .07; r["cat_dung_phach"] = round(float(np.mean([np.abs(nua - x).min() < w for x in ct])), 2); r["cat_dung_phach_ngau_nhien"] = round(min(1, 2 * w / (T / 2)), 2)
         r["cao_trao"], r["nang_luong"] = a.get("cao_trao"), a.get("nang_luong")
@@ -125,7 +126,9 @@ def main():
         ten = a.ten or re.sub(r"\W+", "_", Path(a.video).stem)[:40]; r, *_ = phan_tich(a.video); r = {"ten": ten, **r}; cu = KHO / f"{ten}.json"
         r["nhan_xet"] = json.loads(cu.read_text(encoding="utf-8")).get("nhan_xet", {}) if cu.exists() else {}; KHO.mkdir(exist_ok=True); cu.write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8"); ra = Path(a.ra); ra.mkdir(parents=True, exist_ok=True); (ra / f"{ten}.md").write_text(tom_tat(r), encoding="utf-8"); print(tom_tat(r)); print("CÔNG THỨC:", cu); print("BẢNG KHUNG:", bang_khung(a.video, r, ra / f"{ten}_khung.jpg"))
     elif a.viec == "so-sanh":
-        for t, x, y, k in so_sanh(phan_tich(a.video)[0], mo(a.mau)): print(f"{t:26s} nháp {x:>7}  mẫu {y:>7}  → {k}")
+        n = phan_tich(a.video)[0]
+        if n.get("phach_mo_ho"): print("LƯU Ý: nhạc đảo phách, máy không chắc vị trí phách → bỏ qua dòng 'Cắt đúng phách', nghe tiếng trống đầu ô nhịp để chốt")
+        for t, x, y, k in so_sanh(n, mo(a.mau)): print(f"{t:26s} nháp {x:>7}  mẫu {y:>7}  → {k}")
     else:
         r = ap_dung(mo(a.mau), a.nhac, a.dai, a.tu_giay); p = Path(a.ra); p = p / "khung_dung.json" if p.suffix != ".json" else p; p.write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8"); print(f"{len(r['canh'])} cảnh theo nhạc {r['bpm']} BPM →", p)
 if __name__ == "__main__": main()

@@ -42,11 +42,11 @@ Máy mới: `python .claude/skills/drama-editor/scripts/drama.py setup`. Chế �
 | Lệnh | Việc |
 |---|---|
 | `/3d-product` | sản phẩm xoay 360° lặp liền, quảng cáo sản phẩm (file 3D hoặc ảnh) |
-| `/3d-exploded` | tách rời linh kiện, nhãn tiếng Việt |
-| `/3d-cinematic` | 8 cú máy điện ảnh, mối cắt bám phách nhạc |
+| `/3d-exploded` | tách rời linh kiện (cùng lúc hoặc tuần tự, bay vào chip), nhãn tiếng Việt |
+| `/3d-cinematic` | 9 cú máy điện ảnh, mối cắt bám phách nhạc |
 | `/3d-explain` | mô phỏng nguyên lý: tia sáng cốt/pha, tản nhiệt |
 | `/motion-graphics` | số đếm, biểu đồ, so sánh, danh sách bước, thẻ thông số, logo, chuyển cảnh |
-| `/motion-text` | 11 kiểu animation chữ, đúng dấu tiếng Việt |
+| `/motion-text` | 12 kiểu animation chữ, đúng dấu tiếng Việt |
 | `/vfx-auto` | tia điện, khói, hạt, tia lửa, vòng xung, chùm đèn |
 | `/reference-learning` | phân tích video mẫu → công thức dựng, so nháp với mẫu, áp vào nhạc mới |
 

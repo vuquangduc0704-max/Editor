@@ -10,7 +10,7 @@ description: "Đồ hoạ chuyển động chuyên nghiệp ra lớp trong suố
 <python> scripts/do_hoa.py dh.json --ra dh.mov                    # trong suốt cho CapCut
 <python> scripts/do_hoa.py dh.json --nen clip.mp4 --ra xem.mp4    # ghép thử lên clip
 ```
-Mẫu đủ loại: `examples/thong_so.json` (sửa `"LOGO"` thành đường dẫn logo). Tham số từng loại ở đầu `scripts/do_hoa.py`.
+Mẫu quảng cáo đèn: `examples/quang_cao_den.json`. Mẫu đủ loại: `examples/thong_so.json` (sửa `"LOGO"` thành đường dẫn logo). Tham số từng loại ở đầu `scripts/do_hoa.py`.
 | Lời nói | Loại |
 |---|---|
 | một con số "đinh" | `so_dem` / `vong` |
@@ -18,6 +18,9 @@ Mẫu đủ loại: `examples/thong_so.json` (sửa `"LOGO"` thành đường d�
 | tăng giảm theo thời gian | `duong` |
 | các bước | `danh_sach` với `moc` = giây MC đọc từng bước |
 | bộ thông số | `the_so` |
+| mã sản phẩm + thông số trên cảnh 3D | `thanh_ma` (phóng vào có nhoè ngang) |
+| 3–5 điểm mạnh ngắn | `huy_hieu` (ô vuông, dọc mép phải) |
+| tổng kết tính năng cuối clip | `bento` (lưới ô, có ô ảnh) |
 | đổi chương / kết | `chuyen` (mối cắt ở giữa t0–t1), `logo` |
 
 - Một màn một ý, đứng yên ≥ 1,2 s sau khi vào xong. Cột/thanh luôn bắt đầu từ 0, không phóng đại chênh lệch. Có `nguon` khi nêu số.

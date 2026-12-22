@@ -50,6 +50,7 @@ def tham_so(mo_ta):
     a.add_argument("--mau", type=int, default=32, help="số mẫu Cycles: 16 nháp · 32 thường · 96 giao kính/kim loại")
     a.add_argument("--xem", default="", help="chỉ render vài giây lẻ để soát, vd. 0,2.5,4.9"); a.add_argument("--ra", required=True)
     a.add_argument("--nhan-mau", default="#E11C28", help="màu nhấn vòng viền mô hình mẫu / nhãn")
+    a.add_argument("--vo-kinh", default="", help="tên linh kiện (cách nhau dấu phẩy) biến thành vỏ kính trong để thấy ruột")
     a.add_argument("--xoay-dau", type=float, default=0, help="xoay mô hình (độ) để mặt trước quay về máy")
     return a
 
@@ -59,7 +60,7 @@ def chay(a, spec, ghep=None):
     if a.nen == "trong" and ra.suffix.lower() != ".mov" and not a.xem: raise SystemExit("--nen trong cần --ra …​.mov (mp4 không giữ được nền trong suốt)")
     chi = sorted({min(n, max(1, round(float(x) * a.fps) + 1)) for x in a.xem.split(",")}) if a.xem else None
     tam = ra.parent / ("_" + ra.stem + ("_xem" if chi else "_khung"))
-    spec = {"vat": a.mau_vat, "nen": a.nen, "nhan_mau": a.nhan_mau, "xoay_dau": a.xoay_dau, **spec}
+    spec = {"vat": a.mau_vat, "nen": a.nen, "nhan_mau": a.nhan_mau, "xoay_dau": a.xoay_dau, "vo_kinh": a.vo_kinh, **spec}
     png = render(spec, tam, (1, n), (W, H), a.fps, a.mau, a.nen == "trong", chi)
     if ghep: png = ghep(png, tam)
     if chi:

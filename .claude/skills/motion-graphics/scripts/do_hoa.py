@@ -3,6 +3,8 @@ dh.json: {"khung":"1920x1080","fps":30,"dai":5,"lop":[{"loai":"so_dem","den":70,
 Loại (x, y = tâm; mọi loại có t0, t1, mau): 
   so_dem tu(0), den, le(số lẻ), don_vi, nhan, co(220) · vong den(%), nhan, r(170) · cot ds[[nhãn, số]…], don_vi, nhan(tựa), rong, cao · so_sanh trai/phai {ten, so}, don_vi, nhan, rong
   duong ds[[nhãn, số]…], don_vi, nhan, rong, cao · danh_sach tua, ds[…], moc[giây…] (dòng đang nói sáng, dòng cũ ở lại) · the_so ds[[số, nhãn]…] (hàng thẻ thông số)
+  thanh_ma ma, tua, phu(dòng nhỏ), ds[[số, nhãn]…] (dải mã sản phẩm + thông số phóng vào có nhoè ngang; x = mép trái, y = tâm) · huy_hieu ds[[chữ to, chữ nhỏ]…], doc(true = xếp dọc), nhan_o[thứ tự ô đỏ]
+  bento o[{x,y,w,h (ô lưới), chu, phu, anh, nhan}…], cot, hang, rong, cao (lưới ô bo góc tổng hợp tính năng, kết clip)
   logo anh(png), rong · chuyen mau2 (dải màu quét kín khung rồi mở, đặt đúng mối cắt: kín nhất ở giữa t0–t1) · nen (nền động đỏ–đen, kín khung)
 Số phải là số ĐÃ XÁC NHẬN; thêm "nguon":"In trên hộp" để hiện chip nguồn."""
 import sys
@@ -69,6 +71,43 @@ def the_so(k, e, u, a, t):
     for i, (s, ten) in enumerate(ds):
         v = ra5((u - i * .12) / .6); X = x + i * (w + g); Y = e["y"] - h / 2 + (1 - v) * 70; hcn(k, X, Y, w, h, "#121317", 18, .86 * a * v); hcn(k, X, Y + 24, 6, (h - 48) * ra5((u - .25 - i * .12) / .5), DO, 3, a); co = co_vua(s, 84, w - 60); chu(k, s, X + 34, Y + 108, co, a=a * v); chu(k, ten, X + 34, Y + 164, co_vua(ten, 30, w - 60, MO), XAM, MO, a=a * v)
     nguon(k, e, e["x"], e["y"] + h / 2 + 26, a * kep((u - .8) / .4))
+def phong_ngang(k, g, u, a, huong=-1, D=.42):
+    """Đưa lớp g phóng vào theo chiều ngang, nhoè chuyển động theo đúng tốc độ, dừng êm."""
+    v = ra5(u / D); dx = huong * (1 - v) * k.shape[1] * .45; L = int(5 * (1 - v)**.8 * k.shape[1] * .45 / D / 30 * .8)
+    if L > 2: g = cv2.blur(g, (L, 1))
+    chong(k, g, dx, 0, a * kep(u / .08))
+def thanh_ma(k, e, u, a, t):
+    H, W = k.shape[:2]; h = e.get("cao", 104); x, y = e["x"], e["y"] - h / 2; g = khung(W, H); co = int(h * .56); w = rong_chu(e["ma"], co) + h * .7; hcn(g, x, y, w, h, e.get("mau", DO), 6); chu(g, e["ma"], x + w / 2, y + h / 2 + cao_hoa(co) / 2, co, neo="m"); phong_ngang(k, g, u, a); x2 = x + w + 26
+    if e.get("tua"):
+        g = khung(W, H); c2 = int(h * .42); phu = e.get("phu"); yt = y + (h / 2 + cao_hoa(c2) / 2 if not phu else h * .47); chu(g, e["tua"], x2, yt, c2)
+        if phu: chu(g, phu, x2, y + h * .95, int(h * .28), XAM, MO)
+        phong_ngang(k, g, u - .14, a * (u > .14), 1); x2 += max(rong_chu(e["tua"], c2), rong_chu(phu or "", int(h * .28), MO)) + 40
+    for i, (s, ten) in enumerate(e.get("ds", [])):
+        q = u - .28 - i * .1; c3 = int(h * .46); w3 = max(rong_chu(s, c3), rong_chu(ten, int(h * .25), MO))
+        if q > 0: g = khung(W, H); hcn(g, x2, y + h * .06, 4, h * .88, DO, 2); chu(g, s, x2 + 22, y + h * .5, c3); chu(g, ten, x2 + 22, y + h * .9, int(h * .25), XAM, MO); phong_ngang(k, g, q, a, 1)
+        x2 += w3 + 58
+    nguon(k, e, x + 150, y + h + 22, a * kep((u - .9) / .4))
+def huy_hieu(k, e, u, a, t):
+    ds = e["ds"]; b = e.get("co", 132); g = 20; n = len(ds); doc = e.get("doc"); tong = n * b + (n - 1) * g
+    for i, (s, ten) in enumerate(ds):
+        q = u - i * .11
+        if q <= 0: continue
+        v = lo_xo(q / .55); z = max(.05, .6 + .4 * v); w = b * z; cx, cy = (e["x"], e["y"] - tong / 2 + b / 2 + i * (b + g)) if doc else (e["x"] - tong / 2 + b / 2 + i * (b + g), e["y"]); d = i in e.get("nhan_o", []); p = kep(q / .12) * a
+        hcn(k, cx - w / 2, cy - w / 2, w, w, DO if d else TRANG, 10, p)
+        if not d: hcn(k, cx - w / 2 + 4, cy - w / 2 + 4, w - 8, w - 8, "#121317", 7, p)
+        c1 = co_vua(s, int(b * .36 * z), w * .84); c2 = co_vua(ten, int(b * .17 * z), w * .84, MO) if ten else 12; kh = b * .12 * z if ten else 0; hh = cao_hoa(c1) + (kh + cao_hoa(c2, MO) if ten else 0); y0 = cy - hh / 2 + cao_hoa(c1); chu(k, s, cx, y0, c1, neo="m", a=p)
+        if ten: chu(k, ten, cx, y0 + kh + cao_hoa(c2, MO), c2, TRANG, MO, "m", p)
+def bento(k, e, u, a, t):
+    W, H = k.shape[1], k.shape[0]; w, h = e.get("rong", W * .88), e.get("cao", H * .8); C, R = e.get("cot", 4), e.get("hang", 3); g = 18; ow, oh = (w - (C - 1) * g) / C, (h - (R - 1) * g) / R; x0, y0 = e["x"] - w / 2, e["y"] - h / 2; z = 1.06 - .06 * ra3(u / 2.2)
+    for i, o in enumerate(e["o"]):
+        q = u - .07 * (o["x"] + o["y"]); v = ra5(q / .6)
+        if v <= 0: continue
+        bw, bh = ow * o.get("w", 1) + g * (o.get("w", 1) - 1), oh * o.get("h", 1) + g * (o.get("h", 1) - 1); X, Y = x0 + o["x"] * (ow + g), y0 + o["y"] * (oh + g); X, Y = e["x"] + (X - e["x"]) * z, e["y"] + (Y - e["y"]) * z + (1 - v) * 50; bw, bh = bw * z, bh * z; p = a * v; hcn(k, X, Y, bw, bh, DO if o.get("nhan") else "#17181C", 22, p)
+        if o.get("anh"):
+            im = anh(o["anh"]); f = min if o.get("vua") else max; s = f(bw / im.shape[1], bh / im.shape[0]) * (.86 if o.get("vua") else 1); q2 = cv2.resize(im, None, fx=s, fy=s, interpolation=cv2.INTER_AREA if s < 1 else cv2.INTER_CUBIC); bi, hi = int(bw), int(bh); c = khung(bi, hi); chong(c, q2, (bi - q2.shape[1]) / 2, (hi - q2.shape[0]) / 2); c *= hinh_tron_goc(bi, hi, 22)[..., None]; chong(k, c, X, Y, p)
+        if o.get("chu"):
+            c1 = co_vua(o["chu"], int(o.get("co", 64) * z), bw * .84); c2 = co_vua(o["phu"], int(30 * z), bw * .84, MO) if o.get("phu") else 0; kh = 20 if c2 else 0; hh = cao_hoa(c1) + (kh + cao_hoa(c2, MO) * 1.3 if c2 else 0); y = Y + (bh - hh) / 2 + cao_hoa(c1) if not o.get("anh") else Y + bh - 28 - (hh - cao_hoa(c1)); chu(k, o["chu"], X + bw / 2, y, c1, neo="m", a=p)
+            if c2: chu(k, o["phu"], X + bw / 2, y + kh + cao_hoa(c2, MO) * 1.3, c2, TRANG if o.get("nhan") else XAM, MO, "m", p)
 def logo(k, e, u, a, t):
     im = anh(e["anh"], e.get("rong", 700)); h, w = im.shape[:2]; v = ra5((u - .15) / .8); s = .9 + .1 * ra5(u / 1.2) + .012 * u; q = im.copy(); xx = np.arange(w, dtype=np.float32); q *= np.clip((w * 1.25 * v - xx) / (w * .25), 0, 1)[None, :, None]
     g = (u - 1.0) / .8
@@ -82,7 +121,7 @@ def chuyen(k, e, u, a, t):                                   # 3 dải xiên qu�
 def nen(k, e, u, a, t):
     H, W = k.shape[:2]; y, x = np.mgrid[0:H:4, 0:W:4].astype(np.float32); d1 = np.hypot(x - W * (.75 + .1 * math.sin(t * .5)), y - H * (.25 + .1 * math.cos(t * .4))) / W; d2 = np.hypot(x - W * .15, y - H * .95) / W; c = mau(e.get("mau2", "#0C0D10")) + np.exp(-(d1 / .38)**2)[..., None] * mau(e.get("mau", DO)) * .42 + np.exp(-(d2 / .4)**2)[..., None] * .07
     v = np.clip(1 - np.abs(((x + y * .5 + t * 40) % 260) - 130) / 3, 0, 1)[..., None] * .025; o = cv2.resize(c + v, (W, H)); o += np.random.default_rng(1).normal(0, .004, (H, W, 1)); chong(k, np.dstack([o, np.ones((H, W))]).astype(np.float32), 0, 0, a)
-LOAI = {f.__name__: f for f in (so_dem, vong, cot, so_sanh, duong, danh_sach, the_so, logo, chuyen, nen)}
+LOAI = {f.__name__: f for f in (so_dem, vong, cot, so_sanh, duong, danh_sach, the_so, thanh_ma, huy_hieu, bento, logo, chuyen, nen)}
 def ve(spec, t):
     W, H = spec["W"], spec["H"]; k = khung(W, H)
     for e in spec["lop"]:

@@ -267,7 +267,25 @@ def ghi_moc(vat):
         ds.append(d)
     json.dump(ds, open(os.path.join(R["ra"], "moc.json"), "w", encoding="utf-8"), ensure_ascii=False)
 
-def lay_vat(cat=False):
+def tim_lk(vat, ten):
+    q = [(t, o) for t, o in vat if ten.strip().lower() in t.lower()]
+    if not q: raise SystemExit(f"Không có linh kiện '{ten}'. Có: {', '.join(t for t, _ in vat)}")
+    return q
+def vo_kinh(vat):
+    """Biến linh kiện thành vỏ kính trong, sáng viền → thấy ruột bên trong."""
+    if not S.get("vo_kinh"): return vat
+    m = bpy.data.materials.new("vo_kinh"); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; N.clear(); lw = N.new("ShaderNodeLayerWeight"); lw.inputs[0].default_value = .22; tr = N.new("ShaderNodeBsdfTransparent"); tr.inputs[0].default_value = (.93, .96, 1, 1)
+    e = N.new("ShaderNodeEmission"); e.inputs[0].default_value = (*hexl("#BCD2FF"), 1); e.inputs[1].default_value = .55; g = N.new("ShaderNodeBsdfGlossy"); g.inputs[1].default_value = .12; ad = N.new("ShaderNodeAddShader"); mx = N.new("ShaderNodeMixShader"); out = N.new("ShaderNodeOutputMaterial")
+    L.new(e.outputs[0], ad.inputs[0]); L.new(g.outputs[0], ad.inputs[1]); L.new(lw.outputs["Fresnel"], mx.inputs[0]); L.new(tr.outputs[0], mx.inputs[1]); L.new(ad.outputs[0], mx.inputs[2]); L.new(mx.outputs[0], out.inputs[0])
+    for ten in S["vo_kinh"].split(","):
+        for _, g0 in tim_lk(vat, ten):
+            for o in [g0, *g0.children_recursive]:
+                if o.type == "MESH":
+                    o.visible_shadow = False
+                    for i in range(len(o.data.materials)): o.data.materials[i] = m
+    return vat
+def lay_vat(cat=False): return vo_kinh(lay_goc(cat))
+def lay_goc(cat=False):
     v = S.get("vat", "den_bi")
     if v == "den_bi": return den_bi(cat)
     if os.path.splitext(v)[1].lower() in (".png", ".jpg", ".jpeg", ".webp"): return anh(v)
@@ -302,7 +320,11 @@ def tach_roi():
         tong = con - khe
         for t, o in ds: v = Vector(); v[k] = bien[id(o)] - tong / 2 + T[k] * 0; bien[id(o)] = v
     n = len(vat); t1, t2, t3 = S.get("moc_tach", [.10, .48, .82]); lap = S.get("lap_lai", False)
+    tt = S.get("tuan_tu", False); hang = {id(o): i for i, (_, o) in enumerate(sorted(vat, key=lambda x: -bien[id(x[1])].length))}      # tuần tự: món ngoài cùng ra trước
     for i, (t, o) in enumerate(vat):
+        if tt:
+            p0 = o.location.copy(); p1 = p0 + bien[id(o)]; q = .40 * (t2 - t1); s0 = t1 + (t2 - t1 - q) * hang[id(o)] / max(1, n - 1); s1 = t3 + .10 * (n - 1 - hang[id(o)]) / max(1, n - 1)
+            khoa(o, "location", [(0, p0), (s0, p0), (s0 + q, p1)] + ([(s1, p1), (min(1, s1 + .09), p0)] if lap else []), "QUART", "EASE_OUT"); continue
         so = .10 * abs(i - (n - 1) / 2) / n; p0 = o.location.copy(); p1 = p0 + bien[id(o)]     # so le: hai đầu bung trước
         ds = [(0, p0), (max(0, t1 - so), p0), (t2 - so, p1)] + ([(t3 + so, p1), (min(1, t3 + .16 + so), p0)] if lap else [])
         khoa(o, "location", ds, "CUBIC")
@@ -318,12 +340,35 @@ def tach_roi():
         ph, cao = 25, 10; be = lambda d: (d.x, d.z)
     studio(day=min(lo.z, l2.z) - .35, quet=True, manh=1.6, phuong=ph); r1, c1 = be(d); r2, c2 = be(d2); kc1 = xa(c1, r1, 70, .5) + 1.2; kc2 = xa(c2, r2, 70, S.get("day", .78)) + 1.2
     c, dich, net = may(T + cau(kc1, ph, cao), T, 70, 16)
-    khoa(c, "location", [(0, T + cau(kc1, ph - 14, cao)), (t2, T2 + cau(kc2, ph, cao)), (1, T2 + cau(kc2 * .97, ph + 5, cao))])
-    khoa(dich, "location", [(0, T), (t2, T2), (1, T2)]); khoa(net, "location", [(0, T), (t2, T2), (1, T2)])
+    lia = S.get("lia", 52 if tt and not DOC else 14); kd = [(0, T + cau(kc1, ph - lia, cao)), (t2, T2 + cau(kc2, ph, cao)), (1, T2 + cau(kc2 * .97, ph + 5, cao))]; kt = [(0, T), (t2, T2), (1, T2)]
+    if S.get("can_vao"):                                     # đẩy máy vào sát 1 linh kiện sau khi tách xong
+        g = tim_lk(vat, S["can_vao"])[0][1]; sc.frame_set(round(fr(t2 + .02))); a0, b0 = hop_bao([g]); sc.frame_set(F0); q = (a0 + b0) / 2; k3 = max(2.6, xa(b0.z - a0.z, max(b0.y - a0.y, b0.x - a0.x), 70, .42) + (b0 - a0).length / 2); t4 = S.get("moc_can", .66)
+        kd[2:] = [(t4, T2 + cau(kc2 * .98, ph + 3, cao)), (.93, q + cau(k3, ph - 14, cao + 6)), (1, q + cau(k3 * .97, ph - 11, cao + 6))]; kt[2:] = [(t4, T2), (.93, q), (1, q)]; c.data.dof.aperture_fstop = 2.2
+    khoa(c, "location", kd); khoa(dich, "location", kt); khoa(net, "location", kt)
     ghi_moc(vat)
 
 # ---------- 3. máy quay điện ảnh ----------
-CU = ("day_vao", "lui_ra", "luot_ngang", "vong_cung", "can_cau", "can_canh", "doi_net", "dolly_zoom")
+CU = ("day_vao", "lui_ra", "luot_ngang", "vong_cung", "can_cau", "can_canh", "doi_net", "dolly_zoom", "he_sang")
+def he_sang(a, b, T, ph):
+    """Tắt hết studio, 1 dải sáng mảnh chạy sau lưng vẽ dần đường viền, cuối cú hé 1/3 sáng thân (kiểu teaser nền đen)."""
+    f0, f1 = round(fr(a)) if a else F0, round(fr(b)); w = sc.world.node_tree.nodes; san = bpy.data.objects.get("san"); ds = [(o.data, "energy", o.data.energy) for o in bpy.data.objects if o.type == "LIGHT"]
+    for n in w:
+        if n.type == "MATH": ds += [(n.inputs[1], "default_value", .9), (n.inputs[2], "default_value", .10)]
+    if san and TOI: q = san.data.materials[0].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]; ds.append((q, "default_value", 1.))
+    for o, tt, v in ds:
+        for f, k in (((f0 - 1, 1),) if a else ()) + ((f0, 0), (f0 + .55 * (f1 - f0), 0), (f1 - 1, .34)) + (((f1, 1),) if b < .999 else ()): setattr(o, tt, v * k); o.keyframe_insert(tt, frame=f)
+        ac = o.id_data.animation_data.action
+        for c in ac.fcurves:
+            for p in c.keyframe_points:
+                if any(abs(p.co[0] - f) < .01 for f in (f0 - 1, f1 - 1)): p.interpolation = "CONSTANT"
+    phia = T - cau(1, ph, 0); ngang = Vector((math.cos(math.radians(ph)), math.sin(math.radians(ph)), 0)); lui = (phia - T).normalized()
+    for ten, cao, w0, m in (("he1", 1.9, 330, "#E6EEFF"), ("he2", -.2, 150, "#FFE9D6")):
+        l = den(ten, T, T, (.22, 2.6), w0, m); so = 1 if ten == "he1" else -1; col = bpy.data.collections.get("vat_nhan_sang")
+        if col: l.light_linking.receiver_collection = col
+        for k in range(9):
+            u = k / 8; f = f0 + (f1 - f0) * u; l.location = T + lui * 2.3 + ngang * (so * (-3.4 + 6.8 * u)) + Vector((0, 0, cao)); nhin(l, T); l.keyframe_insert("location", frame=f); l.keyframe_insert("rotation_euler", frame=f)
+        for f, v in (((f0 - 1, 0),) if a else ()) + ((f0, 0), (f0 + .25 * (f1 - f0), w0), (f1 - 1, w0)) + (((f1, 0),) if b < .999 else ()): l.data.energy = v; l.data.keyframe_insert("energy", frame=f)
+        for p in l.data.animation_data.action.fcurves[0].keyframe_points: p.interpolation = "CONSTANT" if abs(p.co[0] - f1 + 1) < .01 else "LINEAR"
 def dien_anh():
     vat = lay_vat(); lo, hi = hop_bao([o for _, o in vat]); d = hi - lo; T = (lo + hi) / 2; studio(day=lo.z - .004, quet=True)
     truoc = Vector((T.x, lo.y, T.z)); ds = S.get("cu_may") or ["can_canh", "luot_ngang", "vong_cung", "day_vao"]
@@ -341,10 +386,11 @@ def dien_anh():
         elif cu == "can_canh":
             c.data.lens = 100; K(c, truoc + cau(B * 2.1, ph, 24) + Vector((-.3 * l, 0, 0)), truoc + cau(B * 1.8, ph * .6, 14) + Vector((.3 * l, 0, 0))); q = truoc + Vector((math.copysign(d.x * .2, ph), .45, d.z * .26)); dich.location = q; net.location = q
         elif cu == "doi_net":
-            c.data.lens = 90; c.data.dof.aperture_fstop = x.get("khau", 1.4); v = T + cau(D0 * .95, 58, 12); K(c, v, v * .97); sau = Vector((T.x, hi.y - .2, T.z)); khoa(net, "location", [(a, sau), (a + (b - a) * .35, sau), (a + (b - a) * .7, truoc), (b, truoc)])
+            c.data.lens = 90; c.data.dof.aperture_fstop = x.get("khau", .16); v = T + cau(D0 * .8, 48, 10); K(c, v, v * .97); sau = Vector((T.x, hi.y - .2, T.z)); khoa(net, "location", [(a, sau), (a + (b - a) * .35, sau), (a + (b - a) * .7, truoc), (b, truoc)])
         elif cu == "dolly_zoom":
-            K(c, T + cau(D0 * 1.5, ph * .3, 6), T + cau(D0 * .62, ph * .3, 6)); 
-            for tt, k in ((a, 1.5), (b, .62)): c.data.lens = 70 * k; c.data.keyframe_insert("lens", frame=fr(tt))
+            xa_nhat = min(1.5, 15.5 / D0); K(c, T + cau(D0 * xa_nhat, ph, 6), T + cau(D0 * .55, ph, 6))     # lùi quá 16 là xuyên ra ngoài phông → hình đen
+            for tt, k in ((a, xa_nhat), (b, .55)): c.data.lens = 70 * k; c.data.keyframe_insert("lens", frame=fr(tt))
+        elif cu == "he_sang": K(c, T + cau(D0 * .84, ph, 8), T + cau(D0 * .72, ph * .8, 6)); he_sang(a, b, T, ph)
         m = sc.timeline_markers.new(f"cu{i}", frame=F0 if i == 0 else round(fr(a))); m.camera = c
     sc.camera = sc.timeline_markers[0].camera
 

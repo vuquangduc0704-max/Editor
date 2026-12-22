@@ -18,9 +18,21 @@ description: "Phân tích video mẫu và lưu thành công thức dựng dùng 
 4. Có nháp → `so-sanh`, sửa chỗ lệch lớn rồi mới gửi anh.
 5. Mẫu mới học xong → commit + push (chỉ số liệu; KHÔNG đưa video/khung hình của người khác vào repo).
 
+## Chọn công thức có sẵn (12/2026)
+| Việc | Công thức |
+|---|---|
+| quảng cáo bi LED/đèn, có tháo rời | `den3d_be_da_xanh_thao_vong_quanh` (hợp nhất), `den3d_thao_tung_mon_nen_khoi` |
+| một cú máy liền, bay vào ruột | `den3d_mot_cu_may_bay_vao_chip` |
+| teaser sang, tối, hé dần | `teaser_he_sang_den_ruot_may`, `teaser_nen_den_nhieu_mau_san_pham` |
+| teaser chữ xen hình | `teaser_chu_chieu_sang_nen_den`, `teaser_den_chu_xen_canh` |
+| teaser kiểu Auto365 | `teaser_dem_nguoc_do`, `teaser_do_cam_ke_chuyen`, `teaser_tim_hong_glitch`, `teaser_xanh_neon_cong_nghe` |
+
+**Mạch quảng cáo đèn 3D rút từ 3 mẫu**: sản phẩm + mã (3 s) → mỗi góc một điểm mạnh (2 s/góc) → tháo tuần tự, máy lượn (5–7 s) → vào sát chip → ráp lại + huy hiệu → ánh sáng QUAY THẬT → logo.
+
 ## Đọc số cho đúng
 - `cat_dung_phach` phải so với `cat_dung_phach_ngau_nhien`: gần bằng nhau = mẫu không thật sự cắt theo phách.
-- Chớp sáng/glitch dồn dập có thể bị đếm thành mối cắt; chuyển cảnh mờ chồng có thể bị bỏ sót → đối chiếu bảng khung.
+- Chớp sáng/glitch dồn dập có thể bị đếm thành mối cắt; chuyển cảnh mờ chồng có thể bị bỏ sót, một cú máy liền ra rất ít mối cắt (đúng) → đối chiếu bảng khung.
+- Nhạc trap/funk đảo phách: tốc độ đúng nhưng vị trí phách có thể lệch nửa nhịp; lệnh báo `phach_mo_ho` thì nghe trống đầu ô nhịp mà chốt tay.
 - BPM có thể ra gấp đôi/một nửa. Đã kiểm: 5 nhịp tổng hợp 92–160 đúng cả, SUPERCAR đo 141; 15/15 mối cắt đúng trên clip ghép thử.
 - Học nhịp và ngôn ngữ hình, không chép nguyên cảnh, nhạc, logo của mẫu. Nhạc vẫn mỗi clip một bài mới có giấy phép.
 

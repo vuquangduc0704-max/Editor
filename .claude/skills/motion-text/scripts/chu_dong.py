@@ -2,12 +2,13 @@
 chu.json: {"khung":"1920x1080","fps":30,"dai":4,"chu":[{"kieu":"truot","dong":["SÁNG HƠN","*RÕ HƠN*"],"co":150,"x":960,"y":540,"neo":"m","t0":0.2,"t1":3.8}]}
 *…* = từ khoá màu nhấn. Nhiều dòng tự xếp theo hộp chữ THẬT có dấu, khe 0,26 cao chữ. Tự co cho vừa khung (lề 6 %).
 Kiểu: truot (trồi sau mặt nạ) · nay (nảy từng chữ) · go (gõ phím) · giai_ma (loạn số rồi hiện) · may_xeng (cuộn liền mạch như máy xèng)
-  no_net (nhoè → nét, giãn chữ) · lat (lật 3D từng chữ) · viet_net (vẽ viền rồi đổ màu) · song (gợn sóng) · quet_sang (vệt sáng chạy qua) · bien_hinh ("tu" → "dong")"""
+  no_net (nhoè → nét, giãn chữ) · lat (lật 3D từng chữ) · viet_net (vẽ viền rồi đổ màu) · song (gợn sóng) · quet_sang (vệt sáng chạy qua) · bien_hinh ("tu" → "dong")
+  chieu_sang (chữ xám nằm sẵn, luồng sáng rọi từ trái sang phải làm chữ bừng trắng có quầng — kiểu teaser nền đen; "tat":true = sáng xong tối lại)"""
 import math, random, re, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "_xuong"))
 from lop2d import *
-KIEU = ("truot", "nay", "go", "giai_ma", "may_xeng", "no_net", "lat", "viet_net", "song", "quet_sang", "bien_hinh")
+KIEU = ("truot", "nay", "go", "giai_ma", "may_xeng", "no_net", "lat", "viet_net", "song", "quet_sang", "bien_hinh", "chieu_sang")
 @lru_cache(64)
 def xep(dong, co, ten, rong, khe=.26):
     """→ danh sách ký tự (dòng, thứ tự, ký tự, x, chân chữ, nhấn?), rộng, cao, cỡ. x tính từ mép trái khối."""
@@ -50,6 +51,14 @@ def ve_khoi(W, H, e, t):
             m = np.clip((m - (.5 - .14 * math.sin(math.pi * v))) * (1.5 + z * .9) + .5, 0, 1); r = 14          # chảy dính như giọt mực rồi nặn thành chữ mới
             mc = [cv2.GaussianBlur(g[..., :3], (0, 0), r) / np.maximum(cv2.GaussianBlur(g[..., 3], (0, 0), r)[..., None], 1e-3) for g in ms]; C = np.clip(mc[0] * (1 - v) + mc[1] * v, 0, 1); o = np.dstack([C * m[..., None], m])
         return o * (1 - ra)
+    if ki == "chieu_sang":
+        g = khung(W, H)
+        for d in ds: chu(g, d[2], X0 + lech(d) + d[3], Y0 + d[4], co, c2 if d[5] else c1, ten)
+        D = e.get("quet", 1.3); mem = max(co * 1.3, bw * .16); dau = X0 - mem + (bw + 2 * mem) * em(u / D); xx = np.arange(W, dtype=np.float32); sg = 1 / (1 + np.exp(np.clip((xx - dau) / (mem * .22), -40, 40)))
+        if e.get("tat"): duoi = X0 - mem + (bw + 2 * mem) * em((u - D * .75) / D); sg = sg / (1 + np.exp(np.clip((duoi - xx) / (mem * .22), -40, 40)))
+        nong = np.exp(-((xx - dau + mem * .5) / mem)**2) * (1 if u < D else max(0, 1 - (u - D) / .4)); o = g * (.30 + .70 * sg)[None, :, None]      # quầng chỉ bám đầu luồng sáng
+        z = nhoe(g[..., :3] * nong[None, :, None], (co * .05, co * .16, co * .4), (.5, .45, .3)) - g[..., :3] * nong[None, :, None]; o = cong(o, np.clip(z, 0, 1), .9)
+        s = 1.05 - .05 * ra3(u / max(1.5, D * 1.6)); o = cv2.warpAffine(o, np.float32([[s, 0, (1 - s) * (X0 + bw / 2)], [0, s, (1 - s) * (Y0 + bh / 2)]]), (W, H)); return o * (kep(u / .35) * (1 - ra))
     for s, d in enumerate(ds):
         i, j, c, x, y, nh, _ = d; m, ox, oy = mask_chu(c, co, ten); col = c2 if nh else c1; h, w = m.shape; px, py = X0 + lech(d) + x - ox, Y0 + y - oy; cx, cy = px + w / 2, py + h / 2 - troi * .5; a = 1.; tt = u - s * le - i * .08
         if ki in ("truot", "quet_sang"):                     # trồi lên sau đường chân dòng: cắt đúng mép dòng, dấu nặng vẫn đủ

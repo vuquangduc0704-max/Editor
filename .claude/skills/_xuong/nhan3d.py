@@ -7,18 +7,18 @@ MO = "BeVietnamPro-Bold.ttf"
 def tham_so(a):
     a.add_argument("--nhan", default="co", help="co | khong | file .json {\"tên linh kiện\": \"chữ mới\" hoặc \"\" để ẩn}")
     a.add_argument("--tach-nhan", action="store_true", help="hình sạch + nhãn riêng <ra>_nhan.mov (đưa vào CapCut tách lớp)")
-def ghep(a, t_hien, tieu_de=None, chi_nhan=None, sole=True, xen=None):
-    """→ hàm ghep(png, thư mục) cho blender_chay.chay. t_hien = giây nhãn bắt đầu; tieu_de = [(t0, t1, chữ)…]."""
+def ghep(a, t_hien, tieu_de=None, chi_nhan=None, sole=True, xen=None, t_an=None):
+    """→ hàm ghep(png, thư mục) cho blender_chay.chay. t_hien = giây nhãn bắt đầu; tieu_de = [(t0, t1, chữ)…]; t_an = giây nhãn rút đi (ráp lại / đẩy cận)."""
     doi = json.loads(Path(a.nhan).read_text(encoding="utf-8-sig")) if a.nhan not in ("co", "khong") else {}
     def lam(png, tam):
         if a.nhan == "khong" and not tieu_de: return png
         moc = {d["k"]: d for d in json.load(open(tam / "moc.json", encoding="utf-8"))}; W, H = map(int, a.khung.split("x")); doc = H > W; c_chu = "#17181B" if a.nen == "sang" else TRANG; u = min(W, H) / 1080
         ten = [] if a.nhan == "khong" else [t for t in next(iter(moc.values())) if t != "k" and doi.get(t, t) and (chi_nhan is None or t in chi_nhan)]
-        cuoi = moc[max(moc)]; dung = doc and sole; ten.sort(key=lambda t: cuoi[t][1 if dung else 0]); rieng = a.tach_nhan and not a.xem; tt = lambda k: (k - 1) / a.fps
+        cuoi = moc[max([f for f in moc if not t_an or (f - 1) / a.fps <= t_an] or [min(moc)])]; dung = doc and sole; ten.sort(key=lambda t: cuoi[t][1 if dung else 0]); rieng = a.tach_nhan and not a.xem; tt = lambda k: (k - 1) / a.fps
         co = int(32 * u); tran = (190 if tieu_de else 70) * u      # chừa chỗ cho tiêu đề
         def nhan(k, m, t):
             for i, n in enumerate(ten):
-                v = ra5((t - t_hien - i * .09) / .55)
+                v = ra5((t - t_hien - i * .09) / .55) * (1 - vao3((t - t_an) / .3) if t_an else 1)
                 if v <= 0: continue
                 s = doi.get(n, n).upper(); x, y, tren, duoi, trai, phai = m[n]; q = i % 2
                 if dung:                                     # khung dọc: nhãn so le trái/phải

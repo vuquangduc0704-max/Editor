@@ -1,0 +1,186 @@
+{
+ "nguon": "BULBTEK AF05T",
+ "khung": "1280x720",
+ "fps": 25.0,
+ "dai": 20.12,
+ "so_canh": 4,
+ "canh_tb": 5.0,
+ "canh_giua": 2.52,
+ "canh_ngan": 0.68,
+ "canh_dai": 14.28,
+ "cat_moi_phut": 8.9,
+ "canh_theo_phan_tu": [
+  1,
+  0,
+  1,
+  2
+ ],
+ "may_quay": {
+  "lùi ra": 0.29,
+  "gần như đứng yên": 0.71
+ },
+ "ty_le_speed_ramp": 0.5,
+ "mau": {
+  "sang": 16.0,
+  "toi": 0.0,
+  "choi": 68.2,
+  "dam": 1.9,
+  "am": -0.1
+ },
+ "bang_mau": [
+  [
+   "#050505",
+   0.59
+  ],
+  [
+   "#252728",
+   0.16
+  ],
+  [
+   "#4F5454",
+   0.11
+  ],
+  [
+   "#7F8887",
+   0.09
+  ],
+  [
+   "#BFBFC2",
+   0.04
+  ]
+ ],
+ "lufs": -14.1,
+ "bpm": 107.4,
+ "cat_dung_phach": 0.0,
+ "cat_dung_phach_ngau_nhien": 0.5,
+ "cao_trao": 1.0,
+ "nang_luong": [
+  0.0,
+  0.0,
+  0.03,
+  0.82,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  0.88,
+  0.79,
+  0.63,
+  0.21,
+  0.0,
+  0.0,
+  0.4,
+  0.68,
+  0.53,
+  0.16,
+  0.0,
+  0.02,
+  0.36,
+  0.59,
+  0.45,
+  0.39,
+  0.59,
+  0.46,
+  0.51,
+  0.86,
+  0.84,
+  0.5,
+  0.31,
+  0.35,
+  0.59,
+  0.78,
+  0.69,
+  0.38,
+  0.22,
+  0.21,
+  0.52,
+  0.5,
+  0.17
+ ],
+ "canh": [
+  {
+   "t": 0.0,
+   "dai": 14.28,
+   "may": {
+    "kieu": "gần như đứng yên",
+    "phong": 0.6,
+    "ngang": 0.9,
+    "doc": 0.1,
+    "rung": 6.7,
+    "ramp": 7.9
+   },
+   "mau": {
+    "sang": 17.0,
+    "toi": 0.4,
+    "choi": 71.0,
+    "dam": 1.1,
+    "am": -0.6
+   }
+  },
+  {
+   "t": 14.28,
+   "dai": 3.64,
+   "may": {
+    "kieu": "lùi ra",
+    "phong": -15.9,
+    "ngang": 0.4,
+    "doc": 0.3,
+    "rung": 18.7,
+    "ramp": 8.5
+   },
+   "mau": {
+    "sang": 18.5,
+    "toi": 0.4,
+    "choi": 74.1,
+    "dam": 1.0,
+    "am": -0.4
+   }
+  },
+  {
+   "t": 17.92,
+   "dai": 1.4,
+   "may": {
+    "kieu": "lùi ra",
+    "phong": -53.0,
+    "ngang": 1.3,
+    "doc": -0.4,
+    "rung": 6.8,
+    "ramp": 1.8
+   },
+   "mau": {
+    "sang": 11.6,
+    "toi": 0.0,
+    "choi": 59.6,
+    "dam": 2.4,
+    "am": -1.0
+   }
+  },
+  {
+   "t": 19.32,
+   "dai": 0.68,
+   "may": {
+    "kieu": "lùi ra",
+    "phong": -7.4,
+    "ngang": 0.1,
+    "doc": 0.0,
+    "rung": 0.1,
+    "ramp": 1.0
+   },
+   "mau": {
+    "sang": 1.4,
+    "toi": 0.0,
+    "choi": 0.4,
+    "dam": 0.8,
+    "am": -0.2
+   }
+  }
+ ],
+ "ten": "den3d_mot_cu_may_bay_vao_chip",
+ "nhan_xet": {
+  "mạch": "MỘT cú máy liền 17 s: xoay 360° + mã (0–4) → mặt sau + thông số (5–7) → vụt nhoè đổi hướng (7) → tháo rời (8–11) → BAY VÀO giữa các linh kiện tới chip LED (12–14) → lùi ra, ráp lại (15–16) → logo",
+  "màu": "nền đen gân chéo mờ, sản phẩm nhôm bạc sáng rực; chỉ 1 màu nhấn",
+  "chữ": "dải mã dưới, 3 ô viền thông số, huy hiệu xếp dọc bên phải; không còn chữ khi máy bay vào ruột",
+  "hiệu ứng": "nhoè xoay tròn che chỗ nối; độ nét nông khi vào sát chip",
+  "lưu ý": "4 mối cắt đo được đều nằm ở phần cuối. Dùng tach_roi --tuan-tu --can-vao \"Chip LED\""
+ }
+}

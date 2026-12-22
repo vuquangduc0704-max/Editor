@@ -1,5 +1,5 @@
 """Máy quay điện ảnh quanh sản phẩm 3D. python may_quay.py --cu can_canh,luot_ngang,vong_cung,day_vao --dai 8 --ra phim.mp4
-Cú máy: day_vao · lui_ra · luot_ngang · vong_cung · can_cau · can_canh · doi_net · dolly_zoom. Thêm ":<phần>" để chia thời lượng (day_vao:2 = dài gấp đôi).
+Cú máy: day_vao · lui_ra · luot_ngang · vong_cung · can_cau · can_canh · doi_net · dolly_zoom · he_sang (tối đen, vệt sáng vẽ dần đường viền). Thêm ":<phần>" để chia thời lượng (day_vao:2 = dài gấp đôi).
 --nhac bai.mp3: tự dời mối cắt vào đúng phách. --tach-cu: mỗi cú 1 file (đưa vào CapCut từng cảnh)."""
 import sys
 from pathlib import Path
@@ -11,7 +11,7 @@ ds = [(x.split(":")[0], float(x.split(":")[1]) if ":" in x else 1.) for x in a.c
 for _, d in ds: moc.append(moc[-1] + d / tong * a.dai)
 if a.nhac:
     sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "reference-learning" / "scripts")); import hoc_mau as M
-    nh = M.am_thanh(a.nhac, a.tu_giay, a.dai); print(f"Nhạc {nh['bpm']} BPM"); ph = [p for p in nh["phach"] if .4 < p < a.dai - .4]
+    nh = M.am_thanh(a.nhac, a.tu_giay, a.dai); print(f"Nhạc {nh['bpm']} BPM"); nh.get("mo_ho") and print("LƯU Ý: nhạc đảo phách, máy không chắc vị trí phách → nghe lại mối cắt, lệch thì chỉnh --tu-giay hoặc tự chia thời lượng"); ph = [p for p in nh["phach"] if .4 < p < a.dai - .4]
     for i in range(1, len(moc) - 1):
         if ph: moc[i] = min(ph, key=lambda p: abs(p - moc[i])); ph = [p for p in ph if p > moc[i] + .4]
 print("Mối cắt (s):", [round(m, 2) for m in moc]); cu = [dict(cu=c, dai=moc[i+1] - moc[i]) for i, (c, _) in enumerate(ds)]

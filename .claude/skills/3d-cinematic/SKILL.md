@@ -18,6 +18,9 @@ description: "Máy quay điện ảnh quanh sản phẩm 3D: đẩy vào, lùi r
 | `can_cau` | hoành tráng | mở hoặc kết |
 | `doi_net` | dẫn mắt sau → trước | chuyển ý |
 | `dolly_zoom` | giật mình | 1 lần/clip, đúng cao trào |
+| `he_sang` | bí ẩn → lộ diện | mở teaser: tối đen, dải sáng mảnh vẽ dần đường viền; cho ≥ 2,5 s, đặt trước drop |
+
+- `--vo-kinh "Vỏ dẫn sáng"`: vỏ trong suốt sáng viền để khoe ruột (kiểu teaser điện thoại), 1–2 s là đủ.
 
 - Mỗi cú 1,5–3 s, một ý; hai cú liền nhau đổi cỡ cảnh hoặc đổi hướng. `:2` = dài gấp đôi. `--nhac` dời mối cắt vào phách gần nhất.
 - Cần nhịp theo clip mẫu → lấy danh sách cảnh từ `reference-learning ap-dung`.

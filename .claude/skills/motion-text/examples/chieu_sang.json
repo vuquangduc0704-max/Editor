@@ -1,0 +1,28 @@
+{
+ "khung": "1920x1080",
+ "fps": 30,
+ "dai": 6,
+ "chu": [
+  {
+   "kieu": "chieu_sang",
+   "dong": [
+    "Ánh sáng được làm lại từ đầu"
+   ],
+   "font": "BeVietnamPro-Bold.ttf",
+   "co": 92,
+   "t0": 0.2,
+   "t1": 3
+  },
+  {
+   "kieu": "chieu_sang",
+   "dong": [
+    "RÕ ĐƯỜNG.",
+    "*RÕ LỀ.*"
+   ],
+   "co": 150,
+   "t0": 3,
+   "t1": 6,
+   "tat": true
+  }
+ ]
+}

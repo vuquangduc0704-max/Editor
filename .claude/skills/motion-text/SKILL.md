@@ -17,10 +17,11 @@ Mẫu 11 kiểu: `examples/11_kieu.json`. `*từ khoá*` = màu nhấn; `dong` l
 | công nghệ | `giai_ma`, `viet_net` |
 | năng động | `nay`, `lat` |
 | cảm xúc, nhẹ | `no_net`, `song` |
+| câu ngắn 3–6 từ giữa màn đen, xen kẽ với hình (teaser) | `chieu_sang` (font Bold, chữ thường; mẫu `examples/chieu_sang.json`) |
 | câu hỏi, kể chuyện | `go` |
 | trước → sau | `bien_hinh` (`tu` → `dong`; hai từ ngắn, chữ to) |
 
-- 1–2 kiểu/clip, không trộn cả 11. Hiện ≥ 2,2 s (lệnh tự nhắc). Khe hàng 0,26 cao chữ tính theo hộp có dấu; bóng mềm đổ sau cùng, không lẹm.
+- 1–2 kiểu/clip, không trộn cả 12. Hiện ≥ 2,2 s (lệnh tự nhắc). Khe hàng 0,26 cao chữ tính theo hộp có dấu; bóng mềm đổ sau cùng, không lẹm.
 - Chữ pop up quanh MC và phụ đề vẫn dùng bộ typo đã duyệt; dòng giới thiệu → `typo-lower-third`.
 
 ## Luật chung
