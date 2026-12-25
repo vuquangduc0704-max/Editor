@@ -1,0 +1,12 @@
+{
+ "auto365_toi": {"dung_cho": "clip MC sản phẩm/đèn Auto365: tối, sâu, đỏ nổi, cây xanh lùi lại", "tuong_phan": 1.2, "truc": 0.44, "tach_tong": {"toi": [-0.003, -0.012], "sang": [0.002, 0.007]}, "giu_da": 0.8, "bao_hoa": 0.96, "mau": [{"hue": 27, "rong": 24, "bao_hoa": 1.12}, {"hue": 130, "rong": 45, "bao_hoa": 0.72, "sang": -0.02}]},
+ "cinematic_am": {"dung_cho": "highlight, xe ngoài trời: bóng ngả xanh lơ, sáng ngả vàng cam", "tuong_phan": 1.14, "truc": 0.42, "tach_tong": {"toi": [-0.016, -0.02], "giua": [0.0, 0.003], "sang": [0.007, 0.02]}, "giu_da": 0.8, "bao_hoa": 0.94, "mau": [{"hue": 130, "rong": 45, "xoay": -10, "bao_hoa": 0.7}]},
+ "sang_trong": {"dung_cho": "xe sang, PPF, nội thất da: ít màu, đen sâu, trắng ngà", "tuong_phan": 1.16, "truc": 0.43, "tach_tong": {"toi": [0.0, -0.006], "sang": [0.002, 0.01]}, "giu_da": 0.85, "bao_hoa": 0.78, "mau": [{"hue": 130, "rong": 50, "bao_hoa": 0.6}]},
+ "the_thao": {"dung_cho": "speed ramp, xe thể thao, nhạc trap/phonk: gắt, màu xe rực", "tuong_phan": 1.3, "truc": 0.42, "tach_tong": {"toi": [-0.006, -0.014]}, "giu_da": 0.7, "bao_hoa": 1.04, "rung": 0.15, "mau": [{"hue": 130, "rong": 45, "bao_hoa": 0.65}]},
+ "thi_cong_sach": {"dung_cho": "xưởng, thi công dán phim: sáng, sạch, trung thực", "tuong_phan": 1.07, "truc": 0.35, "giua": [0.012, 0.012, 0.012], "giu_da": 0.8, "bao_hoa": 1.02, "mau": [{"hue": 130, "rong": 45, "bao_hoa": 0.85}]},
+ "studio_den": {"dung_cho": "teaser sản phẩm nền đen: đen tuyền, kim loại lạnh", "cong": [[0, 0], [0.08, 0.03], [0.45, 0.46], [1, 1]], "tuong_phan": 1.12, "truc": 0.4, "tach_tong": {"toi": [-0.003, -0.01], "giua": [-0.003, -0.006]}, "giu_da": 0.8, "bao_hoa": 0.88},
+ "dem_den_pha": {"dung_cho": "đường đêm có đèn: giữ nguyên màu đèn, chỉ sâu bóng tối", "tuong_phan": 1.12, "truc": 0.22, "tach_tong": {"toi": [-0.002, -0.008]}, "giu_da": 0.8, "bao_hoa": 0.96},
+ "glv_tuoi": {"dung_cho": "kênh GLV: sáng, tươi, xanh dương rõ, da khoẻ", "tuong_phan": 1.08, "truc": 0.36, "giua": [0.012, 0.012, 0.012], "giu_da": 0.8, "bao_hoa": 1.02, "rung": 0.18, "mau": [{"hue": 255, "rong": 45, "bao_hoa": 1.12}]},
+ "phim_lanh": {"dung_cho": "đoạn vấn đề/hiểu lầm, trời mưa, drama: lạnh, nhạt màu", "tuong_phan": 1.1, "truc": 0.44, "tach_tong": {"toi": [-0.008, -0.016], "giua": [-0.006, -0.01], "sang": [-0.004, -0.006]}, "giu_da": 0.6, "bao_hoa": 0.74},
+ "hoang_hon": {"dung_cho": "nắng chiều, gia đình, kết vui: ấm vàng", "tuong_phan": 1.08, "truc": 0.4, "tach_tong": {"toi": [0.004, -0.004], "giua": [0.005, 0.012], "sang": [0.008, 0.026]}, "giu_da": 0.75, "bao_hoa": 1.0}
+}

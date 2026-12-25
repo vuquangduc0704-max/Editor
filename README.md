@@ -51,3 +51,19 @@ Máy mới: `python .claude/skills/drama-editor/scripts/drama.py setup`. Chế �
 | `/reference-learning` | phân tích video mẫu → công thức dựng, so nháp với mẫu, áp vào nhạc mới |
 
 Lớp 2D xuất MOV ProRes 4444 trong suốt cho CapCut. Bộ máy chung ở `.claude/skills/_xuong`; phần 3D cần Blender 4.5 LTS (bộ cài tự tải).
+
+## Bộ màu (25/12/2026)
+
+| Lệnh | Việc |
+|---|---|
+| `/color-correction` | cân bằng trắng, phơi sáng, gỡ ám màu, cứu vùng trắng 100–109 % |
+| `/color-grading` | 10 look điện ảnh, giữ màu da và đỏ thương hiệu |
+| `/color-match` | đồng bộ màu nhiều cảnh, nhiều máy quay |
+| `/color-reference` | học màu từ video/ảnh mẫu thành look dùng lại |
+| `/skin-tone` | màu da MC tự nhiên, bám theo mặt |
+| `/color-mask` | chỉnh riêng vùng, vùng tự bám chuyển động, xuất lớp trong suốt |
+| `/lut-creator` | tạo, gộp, suy, soát LUT `.cube` |
+| `/log-convert` | 12 đường cong Log + HLG → Rec.709, tự nhận profile |
+| `/color-qc` | soát màu bản dựng theo mốc giờ |
+
+Bộ máy chung ở `.claude/skills/_mau` (numpy, opencv-python, Pillow, ffmpeg có zscale + lut3d).
