@@ -37,7 +37,7 @@ def ra_video(png, ra, fps=30, crf=14):
     dau = int(Path(png[0]).stem[2:])
     if ra.suffix.lower() == ".mov": c = ["-c:v", "prores_ks", "-profile:v", "4444", "-pix_fmt", "yuva444p10le", "-vendor", "apl0"]
     else: c = ["-c:v", "libx264", "-crf", str(crf), "-preset", "medium", "-pix_fmt", "yuv420p", "-movflags", "+faststart"]
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(fps), "-start_number", str(dau), "-i", str(m), *c, str(ra)], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(fps), "-start_number", str(dau), "-i", str(m), *c, "-vf", "scale=out_color_matrix=bt709:out_range=tv,setparams=color_primaries=bt709:color_trc=bt709", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", str(ra)], check=True)
     return ra
 
 def tham_so(mo_ta):

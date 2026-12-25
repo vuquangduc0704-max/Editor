@@ -22,4 +22,4 @@ if a.tach_cu and not a.xem:
     for i in range(len(cu)):
         r = ra.with_name(f"{ra.stem}_{i+1:02d}_{cu[i]['cu']}{ra.suffix}"); q = png[max(f[i], 1) - 1:f[i+1] - 1]; lst = ra.parent / "_ds.txt"
         c = ["-c:v", "prores_ks", "-profile:v", "4444", "-pix_fmt", "yuva444p10le"] if ra.suffix == ".mov" else ["-c:v", "libx264", "-crf", "14", "-pix_fmt", "yuv420p"]
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(a.fps), "-start_number", str(int(q[0].stem[2:])), "-i", str(q[0].parent / "k_%04d.png"), "-frames:v", str(len(q)), *c, str(r)], check=True); print("CÚ:", r)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(a.fps), "-start_number", str(int(q[0].stem[2:])), "-i", str(q[0].parent / "k_%04d.png"), "-frames:v", str(len(q)), *c, "-vf", "scale=out_color_matrix=bt709:out_range=tv,setparams=color_primaries=bt709:color_trc=bt709", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", str(r)], check=True); print("CÚ:", r)

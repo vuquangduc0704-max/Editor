@@ -87,11 +87,11 @@ def soat_chu(spec):                                          # luật của anh:
 def xuat(file, spec, ra, nen=None):
     W, H, fps = spec["W"], spec["H"], spec["fps"]; n = round(spec["dai"] * fps); ra = Path(ra); ra.parent.mkdir(parents=True, exist_ok=True); soat_chu(spec)
     vao = ["-f", "rawvideo", "-pix_fmt", "rgba64le", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-"]
-    if ra.suffix.lower() == ".mov": lenh = [*vao, "-c:v", "prores_ks", "-profile:v", "4444", "-pix_fmt", "yuva444p10le", "-vendor", "apl0"]
+    if ra.suffix.lower() == ".mov": lenh = [*vao, "-c:v", "prores_ks", "-profile:v", "4444", "-vf", "scale=out_color_matrix=bt709:out_range=tv,setparams=color_primaries=bt709:color_trc=bt709", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-pix_fmt", "yuva444p10le", "-vendor", "apl0"]
     else:
         nen = nen or "#0D0E11"; ng = ["-f", "lavfi", "-i", f"color=0x{nen[1:]}:s={W}x{H}:r={fps}"] if nen.startswith("#") else ["-stream_loop", "-1", "-i", nen]
-        lenh = [*ng, *vao, "-filter_complex", f"[0:v]fps={fps},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1[n];[n][1:v]overlay=format=auto,format=yuv420p[v]",
-                "-map", "[v]", "-c:v", "libx264", "-crf", "15", "-preset", "medium", "-movflags", "+faststart", "-frames:v", str(n)]
+        lenh = [*ng, *vao, "-filter_complex", f"[0:v]fps={fps},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1[n];[n][1:v]overlay=format=auto,format=gbrp,scale=out_color_matrix=bt709:out_range=tv,setparams=color_primaries=bt709:color_trc=bt709,format=yuv420p[v]",
+                "-map", "[v]", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:v", "libx264", "-crf", "15", "-preset", "medium", "-movflags", "+faststart", "-frames:v", str(n)]
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", *lenh, str(ra)], stdin=subprocess.PIPE)
     with get_context("spawn").Pool(so_luong(), _nap, (str(file), spec)) as pool:
         for b in pool.imap(_mot, range(n), 2): p.stdin.write(b)

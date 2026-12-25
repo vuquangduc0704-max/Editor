@@ -58,7 +58,7 @@ def main():
             ds = [np.frombuffer(b, np.uint8).reshape(H, W, 3) for b in pool.imap(mot, viec())]; w, h = 800, round(800 * H / W); im = Image.new("RGB", (w * 3, h * -(-len(ds) // 3)))
             for j, f in enumerate(ds): im.paste(Image.fromarray(f).resize((w, h)), (j % 3 * w, j // 3 * h))
             ra = Path(a.ra).with_suffix(".jpg"); im.save(ra, quality=92); print("ẢNH SOÁT:", ra); return
-        e = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(d["avg_frame_rate"]), "-i", "-", "-c:v", "libx264", "-crf", "12", "-preset", "medium", "-pix_fmt", "yuv420p", a.ra], stdin=subprocess.PIPE); dem = 0
+        e = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(d["avg_frame_rate"]), "-i", "-", "-c:v", "libx264", "-crf", "12", "-preset", "medium", "-vf", "scale=out_color_matrix=bt709:out_range=tv,setparams=color_primaries=bt709:color_trc=bt709", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-pix_fmt", "yuv420p", a.ra], stdin=subprocess.PIPE); dem = 0
         for b in pool.imap(mot, viec()): e.stdin.write(b); dem += 1
         e.stdin.close()
         if e.wait() or dem != n: raise SystemExit(f"Hậu kỳ lỗi: {dem}/{n} khung")
