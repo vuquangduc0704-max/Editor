@@ -28,7 +28,7 @@ Mẫu: `examples/teaser_den.json` (hình) + `examples/teaser_den_tieng.json` (ti
 - Dùng cho teaser, highlight, sản phẩm studio. **Không** dùng `chum_den` hay `vet_sang` để làm sáng ảnh test đèn thật, ảnh trước/sau: đó là bằng chứng, phải giữ nguyên. Clip MC thông thường không thêm VFX nếu anh không yêu cầu.
 
 ## Luật chung
-- `<python>` máy anh = `D:\Clip Ai\.venv\Scripts\python.exe`; chạy trong thư mục skill này. Lưu dự án + bản xuất ở `D:\` theo thư mục anh nêu, không để trong repo.
+- `<python>` = `OpenMontage\.venv\Scripts\python.exe` trong repo Editor (bộ cài tạo sẵn); không có thì máy anh dùng `E:\ClipAi_venv\Scripts\python.exe`; chạy trong thư mục skill này. Lưu dự án + bản xuất ở `D:\` theo thư mục anh nêu, không để trong repo.
 - Luôn `--xem` vài mốc giây, MỞ ẢNH ra xem, sửa rồi mới xuất cả clip. Gửi nháp → anh duyệt → mới đưa vào CapCut; mỗi lớp/cảnh/cụm chữ một file riêng.
 - Số liệu phải đã xác nhận. Chữ "3M" = logo 3M thật. Chữ đỏ `#E11C28` chỉ để nhấn.
 - Clip có MC + minh hoạ phim cách nhiệt vẫn theo luật cũ: không mũi tên, không tracking 3D, nền là hình thật đúng xe. Skill này không thay luật đó.

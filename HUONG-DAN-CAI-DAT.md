@@ -16,7 +16,7 @@
 5. Lần đầu: đăng nhập tài khoản Claude trên trình duyệt, chọn **Yes, I trust this folder**.
 
 Chỉ cần cắt ghép cơ bản (không dùng OpenMontage đầy đủ) thì cài nhanh hơn:
-`CAI-DAT-EDITOR.bat -CoBan`
+`CAI-DAT-EDITOR.bat -CoBan` (chỉ đủ cho `/rough-cut`, các skill khác cần bản cài đầy đủ)
 
 ## File cài tự làm
 | Bước | Việc |
@@ -25,9 +25,10 @@ Chỉ cần cắt ghép cơ bản (không dùng OpenMontage đầy đủ) thì c
 | 4 | Cài FFmpeg + FFprobe (bản full, có libx264) |
 | 5 | Dùng Python 3.10+ có sẵn hoặc cài Python 3.12 |
 | 6 | Cập nhật mã nguồn từ GitHub, tạo thư mục `input\` và `output\` |
-| 7–9 | Cài Node.js LTS, thư viện Python của OpenMontage (`OpenMontage\.venv`), Piper TTS, Remotion composer |
+| 7–9 | Cài Node.js LTS, thư viện Python của OpenMontage và mọi skill (`OpenMontage\.venv`), bộ lọc tạp âm giọng, Piper TTS, Blender 4.5, Remotion composer |
+| 9b | Hỏi có tải ~36 GB model cho phim drama kiểu người AI không (Enter = không; kiểu hoạt hình dùng được ngay) |
 | 10 | Tạo `OpenMontage\.env` từ mẫu để anh tự điền API key |
-| cuối | Chạy thử skill rough-cut và nạp công cụ OpenMontage |
+| cuối | Chạy thử skill rough-cut, kiểm đủ thư viện các skill và nạp công cụ OpenMontage |
 
 Chạy lại file này bao nhiêu lần cũng được: phần nào có rồi thì bỏ qua hoặc cập nhật, `.env` đã có thì giữ nguyên.
 
@@ -51,6 +52,8 @@ nằm ở `bi-mat\ca-nhan.enc`. Không có mật khẩu thì không ai đọc đ
 
 ## Không có trên GitHub — tự mang sang
 - **Video, ảnh tư liệu, bản xuất** (`input\`, `output\`).
+- **CapCut và kết nối CapCut với Claude (CapCut MCP)**: cài riêng; chưa có thì vẫn dựng ra file MP4/MOV bình thường.
+- **Card NVIDIA**: không bắt buộc, nhưng không có thì phần 3D chạy chậm hơn nhiều.
 
 ## Gặp lỗi
 - Dòng chữ đỏ `LOI`: chụp màn hình gửi người hỗ trợ, hoặc mở Claude Code trong thư mục Editor và nhờ sửa.

@@ -22,7 +22,7 @@ description: "Tách rời từng linh kiện sản phẩm 3D (exploded view) có
 - Đo thật RTX 4060: 1080p 32 mẫu ~3 s/khung (clip 6 s 30 fps khoảng 9 phút), 720p 24 mẫu ~1,2 s/khung: chạy nền và báo anh trước. Render nháp ở 1280x720 `--mau 16`.
 
 ## Luật chung
-- `<python>` máy anh = `D:\Clip Ai\.venv\Scripts\python.exe`; chạy trong thư mục skill này. Lưu dự án + bản xuất ở `D:\` theo thư mục anh nêu, không để trong repo.
+- `<python>` = `OpenMontage\.venv\Scripts\python.exe` trong repo Editor (bộ cài tạo sẵn); không có thì máy anh dùng `E:\ClipAi_venv\Scripts\python.exe`; chạy trong thư mục skill này. Lưu dự án + bản xuất ở `D:\` theo thư mục anh nêu, không để trong repo.
 - Luôn `--xem` vài mốc giây, MỞ ẢNH ra xem, sửa rồi mới xuất cả clip. Gửi nháp → anh duyệt → mới đưa vào CapCut; mỗi lớp/cảnh/cụm chữ một file riêng.
 - Số liệu phải đã xác nhận. Chữ "3M" = logo 3M thật. Chữ đỏ `#E11C28` chỉ để nhấn.
 - Clip có MC + minh hoạ phim cách nhiệt vẫn theo luật cũ: không mũi tên, không tracking 3D, nền là hình thật đúng xe. Skill này không thay luật đó.

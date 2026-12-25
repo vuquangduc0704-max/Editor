@@ -10,7 +10,7 @@ argument-hint: "[script-path or script-text]"
 Đầu vào: `$ARGUMENTS` là kịch bản dán thẳng, hoặc đường dẫn TXT / MD / DOCX (nhiều file = nhiều tập). Trống thì xin kịch bản, không xin footage.
 Không cần diễn viên, voice, nhạc, storyboard. Mọi thứ chạy trên máy, 0 đồng; chỉ lời thoại được gửi lên Microsoft để đọc và nhạc tải từ Mixkit.
 
-Bộ máy: `python .claude/skills/drama-editor/scripts/drama.py …` (tự chuyển sang môi trường `E:\AI-Drama\.venv`). Chạy từ gốc repo Editor.
+Bộ máy: `python .claude/skills/drama-editor/scripts/drama.py …` (tự chuyển sang môi trường `E:\AI-Drama\.venv` hoặc `%LOCALAPPDATA%\drama-editor\.venv` nếu có). Chạy từ gốc repo Editor. Máy chưa có môi trường riêng đó: gọi bằng `OpenMontage\.venv\Scripts\python.exe`, đủ cho `--mode motion`; chỉ `--mode film` mới cần `drama.py setup`.
 
 ## Sau khi người dùng duyệt: đưa vào CapCut
 Người dùng tạo project CapCut trống và tắt CapCut → `python scripts/drama.py capcut <id> "<tên project>"`. Lệnh tự tách lớp, tự soát với bản duyệt, từ chối ghi vào project đã có nội dung. Báo người dùng ngay khi mở được. Sau đó không sửa project nếu không được yêu cầu.

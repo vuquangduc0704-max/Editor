@@ -1,0 +1,10 @@
+# Thu vien Python dung chung cho cac skill dung video (CAI-DAT-EDITOR.bat cai vao OpenMontage\.venv)
+numpy
+scipy
+pillow
+opencv-python
+shapely
+skia-python
+edge-tts
+faster-whisper
+av<17

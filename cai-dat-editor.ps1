@@ -184,12 +184,15 @@ if ($CoBan) {
         Note "Cai giong doc offline Piper (khong bat buoc)..."
         & $Venv -m pip install piper-tts -q 2>$null | Out-Host
         if ($LASTEXITCODE -eq 0) { OK "Co Piper TTS" } else { Note "Bo qua Piper (se dung TTS qua dich vu)" }
-        $VgReq = Join-Path $Repo ".claude\skills\video-giai-thich\requirements.txt"
-        if (Test-Path $VgReq) {
-            Note "Cai thu vien skill video-giai-thich (ban do, giong AI, moc tu)..."
-            & $Venv -m pip install -r $VgReq -q | Out-Host
-            if ($LASTEXITCODE -eq 0) { OK "Da cai thu vien video-giai-thich" } else { Loi "pip install video-giai-thich bi loi (xem tren)" }
+        $SkReq = Join-Path $Repo ".claude\skills\requirements.txt"
+        if (Test-Path $SkReq) {
+            Note "Cai thu vien chung cua cac skill (mau, 3D, chu dong, am thanh, ban do, phim drama)..."
+            & $Venv -m pip install -r $SkReq -q | Out-Host
+            if ($LASTEXITCODE -eq 0) { OK "Da cai thu vien cac skill" } else { Loi "pip install thu vien skill bi loi (xem tren)" }
         }
+        Note "Cai bo loc tap am giong MC (DeepFilterNet, ~27 MB)..."
+        & $Venv (Join-Path $Repo ".claude\skills\am-thanh-mc\scripts\giong_mc.py") --install | Out-Host
+        if ($LASTEXITCODE -eq 0) { OK "Co bo loc tap am giong" } else { Note "Chua tai duoc, skill am-thanh-mc se tu tai lai khi dung" }
     } else { Loi "Khong tao duoc OpenMontage\.venv" }
 
     Buoc 8b "Blender 4.5 LTS portable (video-giai-thich kieu B - hoat hinh 3D)"
@@ -228,6 +231,14 @@ if ($CoBan) {
         if ($npmOk) { OK "Da cai Remotion composer" } else { Loi "npm install bi loi (xem tren)" }
     } else { Loi "Thieu npm hoac remotion-composer\package.json" }
 
+    Buoc 9b "Phim drama kieu nguoi AI giong that (khong bat buoc)"
+    Note "Phim drama kieu HOAT HINH dung duoc ngay, khong can phan nay."
+    $tl = Read-Host "  Tai them ~36 GB model cho kieu nguoi AI giong that? Can card NVIDIA 8 GB+ (Y/N, Enter = khong)"
+    if ($tl -match '^[Yy]') {
+        & $Py (Join-Path $Repo ".claude\skills\drama-editor\scripts\drama.py") setup | Out-Host
+        if ($LASTEXITCODE -eq 0) { OK "Da cai model phim AI" } else { Loi "Cai model phim AI bi loi. Chay lai sau: drama.py setup" }
+    } else { Note "Bo qua. Muon cai sau: python .claude\skills\drama-editor\scripts\drama.py setup" }
+
     Buoc 10 "File khoa API (.env)"
     $EnvFile = Join-Path $OM ".env"
     if (-not (Test-Path $EnvFile)) {
@@ -243,6 +254,8 @@ if ($Py) {
     if ($LASTEXITCODE -eq 0) { OK "Skill rough-cut chay duoc" } else { Loi "rough_cut.py chua chay duoc" }
 }
 if (-not $CoBan -and (Test-Path (Join-Path $OM ".venv\Scripts\python.exe"))) {
+    & (Join-Path $OM ".venv\Scripts\python.exe") -c "import numpy, scipy, cv2, PIL, shapely, skia, edge_tts, faster_whisper"
+    if ($LASTEXITCODE -eq 0) { OK "Du thu vien cho cac skill" } else { Loi "Con thieu thu vien skill (xem tren), chay lai file nay" }
     Push-Location $OM
     & (Join-Path $OM ".venv\Scripts\python.exe") -c "from tools.tool_registry import registry; registry.discover(); print('OpenMontage: nap', len(registry.provider_menu()), 'nhom cong cu')"
     if ($LASTEXITCODE -eq 0) { OK "OpenMontage nap duoc" } else { Loi "OpenMontage chua nap duoc (xem tren)" }
@@ -258,5 +271,5 @@ if ($script:SoLoi -eq 0) {
 Write-Host "Mo PowerShell MOI roi dan:" -ForegroundColor Cyan
 Write-Host "   cd `"$Repo`"; claude" -ForegroundColor White
 Write-Host "Lan dau: dang nhap tai khoan Claude, chon 'Yes, I trust this folder'."
-Write-Host "Dung: go /rough-cut hoac /openmontage-video kem yeu cau, vi du:"
+Write-Host "Dung: go / de xem het skill (/rough-cut, /color-grading, /3d-product, /drama-editor...), vi du:"
 Write-Host "   /rough-cut dung clip trong input thanh ban doc 9:16"

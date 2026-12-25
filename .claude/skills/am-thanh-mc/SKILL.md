@@ -10,7 +10,7 @@ Skill của con AI anh tạo (repo `vuquangduc0704-max/Editor`), làm 09/12/2026
 Lý thuyết, thứ tự chuỗi, bảng lỗi hay gặp, mẹo thu âm: `references/quy-trinh-am-thanh.md`.
 
 Script: `scripts/giong_mc.py` (Python 3.10+, numpy, scipy, Pillow, ffmpeg ≥ 6; DeepFilterNet 0.5.6 tự tải nếu thiếu, kiểm SHA-256).
-Máy anh: `<python>` = `D:\Clip Ai\.venv\Scripts\python.exe`, deep-filter có sẵn ở `D:\Clip Ai\bin\deep-filter.exe`.
+`<python>` = `OpenMontage\.venv\Scripts\python.exe` trong repo Editor (bộ cài tạo sẵn); không có thì máy anh dùng `E:\ClipAi_venv\Scripts\python.exe`. deep-filter: thiếu thì tự tải lần đầu (`--install`).
 
 ## Chuỗi xử lý (tự động, mỗi file tự đo và chọn thông số riêng)
 | # | Tầng | Làm gì | Vì sao |
@@ -56,7 +56,7 @@ Lưu ý CapCut: anh hay bật **Chuẩn hoá độ to (−23)** + kéo âm lư�
 ## Gắn vào bản dựng edit-auto365 (sửa build.py của DỰ ÁN, không sửa skill)
 Thêm ngay dưới dòng `import e365 as E` trong `<dự án>/work/build.py`:
 ```python
-sys.path.insert(0, r"C:\Users\banhm\Documents\ChatGPT\IT\Editor-publish\.claude\skills\am-thanh-mc\scripts")
+sys.path.insert(0, r"<repo Editor>\.claude\skills\am-thanh-mc\scripts")   # điền đường dẫn thật; máy anh: C:\Users\banhm\Documents\ChatGPT\IT\Editor-publish
 import giong_mc as GM; GM.gan_vao(E)   # v2: thay voice_source + cut_voice + final_mix (không nén chồng)
 ```
 Và trong `voice_pieces` của build.py, thay lệnh ffmpeg `highpass,volume,acompressor…,alimiter` bằng `GM.voice_piece(src, vol, f)`.

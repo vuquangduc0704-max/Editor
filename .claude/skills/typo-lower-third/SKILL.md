@@ -29,6 +29,7 @@ Chi tiết gốc: `references/HUONG_DAN_STYLE_TYPO.md`, ảnh mẫu: `preview/Ne
 
 ## Xuất lớp chữ
 ```bash
+# python: OpenMontage\.venv\Scripts\python.exe trong repo; máy anh: E:\ClipAi_venv\Scripts\python.exe
 python scripts/lower_third.py --kieu 4 --nd nd.json --dai 6 --khung 1920x1080 --nen toi --out lt.mov
 python scripts/lower_third.py --kieu 4 --nd nd.json --khung 1080x1920 --xem 4      # ảnh soát trước
 ```

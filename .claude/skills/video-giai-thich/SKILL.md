@@ -211,6 +211,7 @@ Chi tiết, thông số, nguồn và **checklist soát trước khi giao** nằm
 ## Cài đặt
 
 ```
+# máy cài bằng CAI-DAT-EDITOR.bat: đã có sẵn, dùng OpenMontage\.venv\Scripts\python.exe
 python -m pip install -r .claude/skills/video-giai-thich/requirements.txt
 ```
 FFmpeg trong PATH. Kiểu B cần Blender 4.5 LTS (portable, không cần cài). Máy có GPU NVIDIA thì EEVEE nhanh (~0,5 s/khung 1080×1920).
