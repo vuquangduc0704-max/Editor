@@ -42,6 +42,7 @@ Chạy trong thư mục skill. Dùng Python của OpenMontage/.venv trong repo n
 ## Nhiều cảnh, mỗi cảnh một công thức (26/12/2026)
 
 ```bash
+<python> scripts/tung_canh.py can  canh.json --ra <thư mục dự án>    # tự gỡ ám + cân da → canh_can.json, dùng file này cho 2 lệnh dưới
 <python> scripts/tung_canh.py xem  canh.json --ra <thư mục dự án>    # bang_goc_moi.jpg, mở ra xem và sửa trước
 <python> scripts/tung_canh.py xuat canh.json --ra <thư mục dự án>    # moi.mp4 (không tiếng), so_sanh.mp4, công thức + LUT từng cảnh
 ```
@@ -50,7 +51,10 @@ Chạy trong thư mục skill. Dùng Python của OpenMontage/.venv trong repo n
  {"file":"C001.MP4","tu":3.3,"den":5.3,"look":"trong_tuoi","dam":1,"them":{"ev":0.45},"mau":{"128":{"xoay":3,"bao_hoa":1.6}}}]}
 ```
 - `them` ghi đè khoá công thức, `mau` sửa đúng dải màu theo hue, `mem` 0 đến .24 là lớp sáng mềm (0 cho cảnh bằng chứng). LUT .cube không mang được lớp sáng mềm.
+- **Luôn chạy `can` sau khi đặt look** (anh chê bản đầu ám xanh, da chưa cân, 26/12/2026): look nhuộm lạnh cộng dồn lên ám sẵn có của xưởng. `can` đo vùng xám, trắng, tối riêng rồi kéo về trung tính, chỉ chừa chút lạnh ở bóng tối; đưa da về 122 đến 125° và khoảng sáng chung, không đổi nước da. Vẫn phải soi cận mặt gốc | mới.
+- `"can"` từng cảnh: mặc định .85; kính ướt, trời phản chiếu .45 đến .6 (kéo hết thì xe trắng ngả hồng). Cảnh bằng chứng đặt `"khoa": true` để bỏ qua bước cân, và không đặt look.
+- Chất cinematic nằm ở tương phản, vùng sáng mềm và tách màu, không nằm ở phủ xanh.
 - **Phơi sáng từng cảnh trước, màu sau**: mặt người khoảng .5 đến .6 thì look mới lên đúng. Mặt tối .32 mà chỉ phủ look sẽ ra xám.
 - **Nổi màu bằng tách từng dải** (lá, da, xanh dương, ám tím, trắng ngà), không kéo tối cả hình. Đặt `sat_max` để không đổi màu dụng cụ: gạt phim vàng chanh từng bị thành xanh neon vì dùng chung dải với lá.
 - Cận kính ướt, phim xanh: bỏ `tach_tong` và giảm dải hue 205 kẻo cả hình ám xanh lơ. Cảnh thành phẩm giữ đúng độ tối phim.
-- Look `trong_tuoi` học từ phần ban ngày của một phim ngắn, thử trên 15 cảnh, **đang chờ anh duyệt**: chưa dùng làm mặc định.
+- Look `trong_tuoi` học từ phần ban ngày của một phim ngắn, thử trên 15 cảnh. Anh khen đúng chất cinematic, đã giảm xanh và cân da theo góp ý, **bản giảm xanh chờ anh duyệt**: chưa dùng làm mặc định.
