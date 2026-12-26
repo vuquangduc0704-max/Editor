@@ -62,7 +62,7 @@ Lớp 2D xuất MOV ProRes 4444 trong suốt cho CapCut. Bộ máy chung ở `.c
 | Lệnh | Việc |
 |---|---|
 | `/color-correction` | cân bằng trắng, phơi sáng, gỡ ám màu, khử tím trên xe đen/kính, cứu vùng trắng 100–109 % |
-| `/color-grading` | chọn màu riêng từng cảnh, mặc định giữ tự nhiên; 10 look chỉ dùng khi hợp |
+| `/color-grading` | chọn màu riêng từng cảnh, mặc định giữ tự nhiên; 11 look chỉ dùng khi hợp; `tung_canh.py` chỉnh cả danh sách cảnh |
 | `/color-match` | đồng bộ màu nhiều cảnh, nhiều máy quay |
 | `/color-reference` | học màu từ video/ảnh mẫu thành look dùng lại |
 | `/skin-tone` | màu da MC tự nhiên, bám theo mặt |

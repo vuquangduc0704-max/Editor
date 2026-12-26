@@ -13,7 +13,9 @@ description: "Học màu từ video hoặc hình ảnh tham chiếu, lưu thành
 ```
 1. `hoc` → MỞ `_mau.jpg` xem khung nào được lấy; mẫu nhiều bối cảnh thì tách bằng `--tu/--den`, mỗi bối cảnh một tên (`x_ngay`, `x_dem`). Ghi `--nhan-xet`.
 2. `ap-dung` ở .5–.65 rồi tăng dần. Máy báo khác bối cảnh sáng/tối thì đừng ép: học mẫu cùng bối cảnh.
+   Trộn cảnh ngày với cảnh đêm của cùng một phim sẽ ra tông trung bình xám đục, không giống cảnh nào (đã gặp 26/12/2026: `phim_ngan_ngay`, `phim_ngan_dem`).
 3. Học được tông sáng, màu vùng tối/giữa/sáng, độ đậm. KHÔNG học được ánh sáng lúc quay, chỉnh theo vùng, hay cảnh đặt đèn.
+   Nhiều cảnh nguồn khác ánh sáng thì dùng số đo của mẫu làm đích, chỉnh từng cảnh bằng `/color-grading` (`tung_canh.py`).
 4. Mẫu mới → commit + push file số liệu trong `thu_vien/`; KHÔNG đưa khung hình của người khác vào repo.
 
 ## Luật chung

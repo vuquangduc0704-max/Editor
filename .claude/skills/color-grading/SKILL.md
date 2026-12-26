@@ -38,3 +38,19 @@ Chạy trong thư mục skill. Dùng Python của OpenMontage/.venv trong repo n
 - chinh mặc định tu_nhien, không phủ màu. --look <tên> chỉ khi đã chọn. --dam từ 0 đến 1 điều chỉnh phần sáng tạo, mặc định .35 khi thêm look hoặc thông số riêng. --dam 0 giữ nguyên bước --truoc. --luc chỉ đặt mốc xem, **--xuat xử lý toàn file**. Với nhiều cảnh trong một file, chỉ áp JSON đúng khoảng trên timeline hoặc xuất từ đoạn đã tách. Không dùng một LUT cho toàn bộ nguồn hỗn hợp.
 - Ghi quyết định vào mau-tung-canh.md ở dự án gồm khoảng nguồn, lý do, công thức và điểm cần kiểm tra. Chỉ lưu sở thích dùng lại khi anh xác nhận, kèm điều kiện áp dụng và ngoại lệ. Không biến góp ý cho một clip thành luật chung.
 - Không grain, không phủ bụi/khói lên cận lens. Chồng chữ, logo và đồ họa sau chỉnh màu. Chạy color-qc, mở ảnh soát và xem nháp trước khi gửi. Gửi nháp → anh duyệt → mới đưa vào CapCut. Không tự áp màu vào project CapCut.
+
+## Nhiều cảnh, mỗi cảnh một công thức (26/12/2026)
+
+```bash
+<python> scripts/tung_canh.py xem  canh.json --ra <thư mục dự án>    # bang_goc_moi.jpg, mở ra xem và sửa trước
+<python> scripts/tung_canh.py xuat canh.json --ra <thư mục dự án>    # moi.mp4 (không tiếng), so_sanh.mp4, công thức + LUT từng cảnh
+```
+```json
+{"goc":"D:/Clip/input","fps":50,"khung":[1920,1080],"mem":0.2,"canh":[
+ {"file":"C001.MP4","tu":3.3,"den":5.3,"look":"trong_tuoi","dam":1,"them":{"ev":0.45},"mau":{"128":{"xoay":3,"bao_hoa":1.6}}}]}
+```
+- `them` ghi đè khoá công thức, `mau` sửa đúng dải màu theo hue, `mem` 0 đến .24 là lớp sáng mềm (0 cho cảnh bằng chứng). LUT .cube không mang được lớp sáng mềm.
+- **Phơi sáng từng cảnh trước, màu sau**: mặt người khoảng .5 đến .6 thì look mới lên đúng. Mặt tối .32 mà chỉ phủ look sẽ ra xám.
+- **Nổi màu bằng tách từng dải** (lá, da, xanh dương, ám tím, trắng ngà), không kéo tối cả hình. Đặt `sat_max` để không đổi màu dụng cụ: gạt phim vàng chanh từng bị thành xanh neon vì dùng chung dải với lá.
+- Cận kính ướt, phim xanh: bỏ `tach_tong` và giảm dải hue 205 kẻo cả hình ám xanh lơ. Cảnh thành phẩm giữ đúng độ tối phim.
+- Look `trong_tuoi` học từ phần ban ngày của một phim ngắn, thử trên 15 cảnh, **đang chờ anh duyệt**: chưa dùng làm mặc định.
