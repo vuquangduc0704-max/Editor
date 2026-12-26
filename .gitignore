@@ -7,3 +7,6 @@ __pycache__/
 
 # Drama projects (assets, renders, voices)
 /projects/
+
+# DeepFilterNet, tự tải lần đầu
+/.claude/skills/am-thanh-mc/scripts/bin/

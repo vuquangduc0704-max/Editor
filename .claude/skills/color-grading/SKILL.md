@@ -1,31 +1,40 @@
 ---
 name: color-grading
-description: "Chỉnh màu điện ảnh theo 10 look có sẵn (Auto365 tối, cinematic ấm, sang trọng, thể thao, thi công sạch, studio đen, đêm đèn pha, GLV tươi, phim lạnh, hoàng hôn), giữ màu da, giữ đỏ thương hiệu; xem bảng mọi look trên chính clip rồi chọn. Dùng khi người dùng nói 'color grading', 'grade màu', 'màu cinematic', 'màu điện ảnh', 'look', 'tông màu phim', 'lên màu'."
+description: "Chỉnh màu linh hoạt theo từng source, cảnh và mục đích clip. Dùng khi dựng clip cần xử lý màu, grade màu, cân màu giữa các cảnh, làm đẹp footage, chọn tông tự nhiên hoặc cinematic, chỉnh theo mẫu hay giữ màu sản phẩm."
 ---
 
-# Chỉnh màu điện ảnh
+# Chọn màu theo nội dung và ánh sáng thực tế
+
+Mục tiêu là hình dễ xem, đúng chủ thể và liền mạch khi cắt. Có thể giữ nguyên, chỉ cân kỹ thuật, chỉnh riêng vùng hoặc thêm phong cách. Không mặc định cinematic, tối, cam xanh, một preset theo tên thương hiệu hay một mức đậm chung cho cả clip. Nếu anh giao tự chọn, tự so sánh và quyết định, chỉ hỏi khi thiếu dữ kiện quan trọng.
+
+## Trước khi chỉnh
+
+1. Đọc brief, nội dung thoại, mẫu được chỉ định và phản hồi anh đã duyệt. Ưu tiên yêu cầu lần này. Nếu anh giữ màu gốc hoặc tự chỉnh, bỏ qua áp màu và dùng nguồn gốc. Không mã hoá lại chỉ để giữ nguyên.
+2. Đọc timeline đã chọn. Tách theo điểm cắt và khi thay đổi ánh sáng, máy, profile hoặc vai trò cảnh. Ghi file, in/out, mục đích và vật cần giữ đúng màu. Một file có thể chứa nhiều cảnh. Nếu chưa có timeline, xem các đoạn đại diện rồi chia trước khi xử lý.
+3. Xác định profile từ metadata và thông tin quay. Chỉ chuyển Log khi biết đúng profile và gamut. Không đoán Log vì ảnh nhạt, không chuyển hai lần. Với HDR chưa có quy trình chuyển phù hợp, báo rõ và không áp preset SDR.
+4. Khóa cảnh bằng chứng như vệt sáng, cos/pha, nhiệt màu, màu thật của phim kính và đối chứng trước/sau. Giữ nguồn, không tự cân trắng, khớp màu hoặc thêm look. Nếu cần chuyển kỹ thuật có căn cứ, giữ cùng chuẩn hiển thị cho cả cặp. Không làm sáng đèn để phóng đại hiệu quả.
+
+## Quyết định riêng từng cảnh
+
+- Chọn một cảnh chuẩn cho mỗi nhóm cùng điều kiện ánh sáng. Xem đầu, giữa, cuối và điểm đổi sáng ở đúng khoảng dùng. So da MC, sơn xe, vùng tối, kính, chi tiết phản chiếu và logo. Chỉ cân trắng khi có căn cứ. Bảo toàn ánh sáng có chủ ý như đèn vàng xưởng, trời chiều hay đường đêm.
+- Nếu hình đã đạt, giữ gốc. Nếu chỉ lệch sáng hoặc ám màu, dùng color-correction. Nếu lệch giữa máy, dùng color-match cho các cảnh tương đồng đã chuẩn hóa. Dùng skin-tone hoặc color-mask khi chỉ một vùng có vấn đề. Không kéo cả hình vì một vùng nhỏ.
+- Ví dụ MC ngoài trời cần da tự nhiên, cảnh thi công trong xưởng cần thấy mép phim và thao tác, cận sơn cần đúng sắc và phản xạ. Teaser có thể tăng tương phản nếu vẫn thấy chi tiết. Đây là tiêu chí đánh giá, không gán preset theo loại cảnh.
+- So bản gốc, bản cân kỹ thuật và tối đa hai lựa chọn có lý do trên cùng khung hình. Có thể dùng thông số riêng thay preset. Chỉ thêm phong cách khi giúp truyền tải đúng ý và tốt hơn bản cân kỹ thuật. Khi ngang nhau, chọn bản ít can thiệp hơn. Giảm hoặc bỏ look nếu da cam, trắng ám xanh, đỏ logo sai, sơn đổi sắc, đen bệt hay mất chi tiết sáng.
+- Dùng công thức ổn định trong cùng điều kiện, tránh cân tự động từng frame gây nhấp nháy. Nếu ánh sáng chuyển liên tục, nội suy nhẹ trong công cụ dựng hoặc chọn mức dung hòa. Xem các mối nối theo thứ tự phát, đặc biệt khi quay lại MC sau B-roll. Thống nhất cảm giác giữa các góc cùng bối cảnh, giữ khác biệt ngày và đêm.
+
+## Công cụ
+
+Chạy trong thư mục skill. Dùng Python của OpenMontage/.venv trong repo nếu có, hoặc E:/ClipAi_venv/Scripts/python.exe trên máy anh. Cần numpy, OpenCV, Pillow, FFmpeg và FFprobe. Dùng đường dẫn tuyệt đối và tiền tố đầu ra riêng cho từng cảnh trong thư mục dự án. Không ghi đè nguồn.
 
 ```bash
 <python> scripts/chinh_mau.py ds
-<python> scripts/chinh_mau.py xem <clip> --luc 3 --ra <gốc>               # bảng mọi look trên chính cảnh đó
-<python> scripts/chinh_mau.py chinh <clip> --look sang_trong --dam .8 --truoc sua.json --ra <gốc> [--lut] [--xuat] [--prores]
-<python> scripts/chinh_mau.py chinh <clip> --look the_thao --them '{"bao_hoa":0.95}' --ra <gốc>
+<python> scripts/chinh_mau.py soat "<đoạn>" --ra "<gốc>_kiem"
+<python> scripts/chinh_mau.py soat "<đoạn>" --truoc "<can.json>" --chi thi_cong_sach,sang_trong --dam .25 --ra "<gốc>_thu"
+<python> scripts/chinh_mau.py chinh "<đoạn>" --truoc "<can.json>" --ra "<gốc>_nen"
+<python> scripts/chinh_mau.py chinh "<đoạn>" --them '{"tuong_phan":1.04,"bao_hoa":0.98}' --dam 1 --ra "<gốc>_rieng"
 ```
-| Việc | Look |
-|---|---|
-| clip MC sản phẩm, đèn | `auto365_toi` · xưởng, thi công: `thi_cong_sach` |
-| highlight ngoài trời | `cinematic_am` · speed ramp, trap/phonk: `the_thao` |
-| xe sang, PPF, nội thất da | `sang_trong` |
-| teaser nền đen | `studio_den` · đường đêm: `dem_den_pha` |
-| GLV | `glv_tuoi` · đoạn vấn đề, mưa: `phim_lanh` · kết ấm, gia đình: `hoang_hon` |
 
-- Sửa màu gốc TRƯỚC, look SAU. Cả clip dùng một look chính; đổi look chỉ khi đổi hồi (vấn đề → giải pháp).
-- `--dam` .6–.8 là vừa; 1 chỉ cho teaser. Look nằm ở `bo_look.json`; anh duyệt tông mới thì thêm vào đó.
-- **Không grain** (anh chốt 02/12/2026), không phủ bụi/khói lên cận mặt lens. Quầng sáng, viền tối: `fx_pro.py` của edit-auto365.
-
-## Luật chung
-- `<python>` = `OpenMontage\.venv\Scripts\python.exe` trong repo Editor (bộ cài tạo sẵn); không có thì máy anh dùng `E:\ClipAi_venv\Scripts\python.exe` (cần numpy, opencv, Pillow, ffmpeg). Chạy trong thư mục skill này. File ra để ở thư mục dự án của clip, không để trong repo; không bao giờ ghi đè source.
-- Luôn MỞ ảnh `_soat.jpg` / bảng ra xem trước khi xuất cả clip. Gửi nháp → anh duyệt → mới đưa vào CapCut. **Không tự áp màu vào project CapCut**; anh nói "giữ màu gốc, anh tự chỉnh" thì chỉ đưa file `.cube` hoặc không làm gì.
-- **Cảnh bằng chứng** (vệt sáng đèn, nhiệt màu 5000K/5500K, trước | sau, độ tối phim): không cân trắng tự động, không look, không khớp màu. Nếu buộc phải chỉnh thì hai bên dùng CHUNG một công thức.
-- Đỏ thương hiệu (logo 3M, chữ Auto365) phải còn đúng đỏ. Chữ, logo, đồ hoạ chồng SAU bước màu.
-- Thứ tự chuẩn: `/log-convert` (nếu là Log) → `/color-correction` → `/color-match` → `/skin-tone` → `/color-grading` hoặc `/color-reference` → `/color-mask` → `/color-qc`. Nối bước bằng `--truoc <công thức.json>`; khoá công thức ở đầu `../_mau/mau.py`.
+- soat lấy 10%, 50%, 90% của đoạn, hoặc một mốc với --luc <giây>. Mở ảnh _soat.jpg và đọc _do.json. Các phân vị độ sáng và tỷ lệ gần đen/trắng chỉ gợi ý vùng cần xem, không phải mục tiêu bắt buộc. Cột TỰ NHIÊN là nền sau --truoc, giống gốc nếu chưa truyền công thức. Dùng xem để xem toàn bộ lựa chọn.
+- chinh mặc định tu_nhien, không phủ màu. --look <tên> chỉ khi đã chọn. --dam từ 0 đến 1 điều chỉnh phần sáng tạo, mặc định .35 khi thêm look hoặc thông số riêng. --dam 0 giữ nguyên bước --truoc. --luc chỉ đặt mốc xem, **--xuat xử lý toàn file**. Với nhiều cảnh trong một file, chỉ áp JSON đúng khoảng trên timeline hoặc xuất từ đoạn đã tách. Không dùng một LUT cho toàn bộ nguồn hỗn hợp.
+- Ghi quyết định vào mau-tung-canh.md ở dự án gồm khoảng nguồn, lý do, công thức và điểm cần kiểm tra. Chỉ lưu sở thích dùng lại khi anh xác nhận, kèm điều kiện áp dụng và ngoại lệ. Không biến góp ý cho một clip thành luật chung.
+- Không grain, không phủ bụi/khói lên cận lens. Chồng chữ, logo và đồ họa sau chỉnh màu. Chạy color-qc, mở ảnh soát và xem nháp trước khi gửi. Gửi nháp → anh duyệt → mới đưa vào CapCut. Không tự áp màu vào project CapCut.

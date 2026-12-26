@@ -27,6 +27,15 @@ Mẫu: `examples/teaser_den.json` (hình) + `examples/teaser_den_tieng.json` (ti
 - **Nhịp**: `vong_xung` + `vet_sang` + `tia_lua` cùng một mốc = cú nhấn, đặt đúng phách mạnh; 1–3 cú/clip. `khoi`, `bui_sang` nền mỏng `manh` 0,3–0,6.
 - Dùng cho teaser, highlight, sản phẩm studio. **Không** dùng `chum_den` hay `vet_sang` để làm sáng ảnh test đèn thật, ảnh trước/sau: đó là bằng chứng, phải giữ nguyên. Clip MC thông thường không thêm VFX nếu anh không yêu cầu.
 
+## Tách lớp hiệu ứng vào CapCut (học 23–25/12/2026)
+- **Lớp vụt/nhoè nung sẵn hình** nằm NGAY TRÊN track hình, dưới lớp Điều chỉnh màu; đặt cao hơn là giật màu ở mỗi mối cắt. Không đặt chung mối cắt với chuyển cảnh CapCut. Cảnh đổi zoom thì dựng lại hoặc bỏ lớp vụt cũ.
+- **Lớp chớp/loé đều cả khung** = trắng phẳng, alpha đều. Không tính alpha theo hình nền: đổi zoom hoặc màu là lộ bóng hình cũ.
+- **Quầng sáng**: màu tan dần về đen ở mép, không để mảng màu đặc ẩn dưới alpha rất thấp. Thử lệch alpha +6 % trên nền đen trước khi giao.
+- Dựng xong so TỪNG KHUNG bản CapCut với bản đã duyệt. Tìm ra lỗi ở một lớp thì dò ngay mọi lớp làm cùng cách.
+- Keyframe CapCut tính theo giờ trong file nguồn (điểm vào + giờ trong clip × tốc độ), không phải từ đầu clip.
+- **Đoạn nhạc dồn trước drop**: cú máy ngắn dần theo phách 1 → 1/2 → 1/4, zoom và rung tăng dần; không để cảnh tĩnh.
+- Không phủ hạt bụi/khói lên cận mặt lens. Xoá dây, vật thừa: lấy bề mặt thật từ khung khác, không lật/nhân bản/tô phẳng; soi 2x từng mép ở 4 mốc giờ.
+
 ## Luật chung
 - `<python>` = `OpenMontage\.venv\Scripts\python.exe` trong repo Editor (bộ cài tạo sẵn); không có thì máy anh dùng `E:\ClipAi_venv\Scripts\python.exe`; chạy trong thư mục skill này. Lưu dự án + bản xuất ở `D:\` theo thư mục anh nêu, không để trong repo.
 - Luôn `--xem` vài mốc giây, MỞ ẢNH ra xem, sửa rồi mới xuất cả clip. Gửi nháp → anh duyệt → mới đưa vào CapCut; mỗi lớp/cảnh/cụm chữ một file riêng.

@@ -37,6 +37,11 @@ Skill `.claude/skills/drama-editor` — gọi `/drama-editor <kịch bản hoặ
 nhân vật vẽ bằng code có biểu cảm, động tác, nhép miệng; nhịp + nhạc đi theo cảm xúc; giọng Việt, phụ đề, soát chất lượng; duyệt xong đưa thẳng vào CapCut tách lớp.
 Máy mới: `python .claude/skills/drama-editor/scripts/drama.py setup`. Chế độ `--mode film` (ảnh + video AI trên GPU 8 GB, ~33 GB model) là tuỳ chọn.
 
+## Tuyển cảnh theo lời thoại
+
+Skill `.claude/skills/chon-source` — gọi `/chon-source`. Tìm 2–3 đoạn cho mỗi ý thoại, xem ảnh từng đoạn đúng khung đích, chấm điểm, loại cảnh sai nội dung và cảnh lặp.
+`CLAUDE.md` ở gốc repo nhắc Claude tự áp dụng skill này và `/color-grading` khi dựng clip.
+
 ## Bộ 3D · motion · VFX · học video mẫu (22/12/2026)
 
 | Lệnh | Việc |
@@ -56,8 +61,8 @@ Lớp 2D xuất MOV ProRes 4444 trong suốt cho CapCut. Bộ máy chung ở `.c
 
 | Lệnh | Việc |
 |---|---|
-| `/color-correction` | cân bằng trắng, phơi sáng, gỡ ám màu, cứu vùng trắng 100–109 % |
-| `/color-grading` | 10 look điện ảnh, giữ màu da và đỏ thương hiệu |
+| `/color-correction` | cân bằng trắng, phơi sáng, gỡ ám màu, khử tím trên xe đen/kính, cứu vùng trắng 100–109 % |
+| `/color-grading` | chọn màu riêng từng cảnh, mặc định giữ tự nhiên; 10 look chỉ dùng khi hợp |
 | `/color-match` | đồng bộ màu nhiều cảnh, nhiều máy quay |
 | `/color-reference` | học màu từ video/ảnh mẫu thành look dùng lại |
 | `/skin-tone` | màu da MC tự nhiên, bám theo mặt |

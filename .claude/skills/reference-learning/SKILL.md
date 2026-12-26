@@ -36,6 +36,11 @@ description: "Phân tích video mẫu và lưu thành công thức dựng dùng 
 - BPM có thể ra gấp đôi/một nửa. Đã kiểm: 5 nhịp tổng hợp 92–160 đúng cả, SUPERCAR đo 141; 15/15 mối cắt đúng trên clip ghép thử.
 - Học nhịp và ngôn ngữ hình, không chép nguyên cảnh, nhạc, logo của mẫu. Nhạc vẫn mỗi clip một bài mới có giấy phép.
 
+## Nhạc theo mẫu (học 22–23/12/2026)
+- Anh nói "giống nhạc clip X" → đo so với chính file nhạc clip X (BPM, lượng bass, số cú đánh/giây ở drop), không chọn theo tên thể loại.
+- Drop teaser cần hi-hat, kick, clap dày: đếm số cú đánh/giây trước khi giao.
+- Kéo dài nhạc không phát lại nguyên ô nhịp có cú đánh nổi bật, nghe ra lặp ngay; dùng đuôi ngân dâng dần hoặc nối đúng phách ở đoạn khác, rồi đo độ giống giữa các đoạn 4 phách liền nhau.
+
 ## Luật chung
 - `<python>` = `OpenMontage\.venv\Scripts\python.exe` trong repo Editor (bộ cài tạo sẵn); không có thì máy anh dùng `E:\ClipAi_venv\Scripts\python.exe`; chạy trong thư mục skill này. Lưu dự án + bản xuất ở `D:\` theo thư mục anh nêu, không để trong repo.
 - Luôn `--xem` vài mốc giây, MỞ ẢNH ra xem, sửa rồi mới xuất cả clip. Gửi nháp → anh duyệt → mới đưa vào CapCut; mỗi lớp/cảnh/cụm chữ một file riêng.

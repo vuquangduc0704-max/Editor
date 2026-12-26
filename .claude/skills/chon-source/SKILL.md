@@ -38,6 +38,14 @@ python "${CLAUDE_SKILL_DIR}/selects.py" rank "PLAN"
 - Chạy rank rồi đọc plan.picks.json. Script tổng hợp đánh giá của người xem, kiểm thời lượng và tránh lặp khoảng nguồn đã chọn. Nếu pick rỗng, tìm thêm take, điều chỉnh nhịp hoặc giữ MC, dùng ảnh đúng sản phẩm hay thẻ thông tin có căn cứ nếu cần che mối cắt. Không lấp chỗ trống bằng cảnh sai. Nếu một cảnh cần cho ý sau hơn, đổi ứng viên ở ý trước rồi xếp lại.
 - Chuyển lựa chọn vào covers hoặc timeline thực tế của công cụ dựng. Với rough-cut giữ đúng thứ tự tên và thời gian, chỉ dùng lựa chọn để quyết định keep và crop. Phân biệt thời gian nguồn và thời gian bản dựng. Giữ nguyên thoại, che biển số theo quy trình. Không dùng trực tiếp JSON này làm file render.
 
+## Điều người dùng đã chốt qua các clip (12/2026)
+
+- Lời MC khác kịch bản thì hình và chữ theo LỜI MC. Cảnh nói về chính chiếc xe phải đúng đời xe, soi màn hình, vô lăng, màu ghế.
+- Lái xe chọn cảnh tốc độ thật, không timelapse. Ý "quan sát ban đêm" dùng góc trong xe nhìn qua kính lái. Lời nhắc người nhận xe ưu tiên khoảnh khắc trao hoa, bàn giao.
+- Các cảnh sản phẩm liền nhau lấy cùng một bộ quay (cùng nền, ánh sáng), ưu tiên một cảnh dài liền. Không để hai cảnh liền nhau cùng góc. Thẻ thông số đặt trên cảnh thấy trọn hộp và sản phẩm.
+- Trước khi báo thiếu nguồn hoặc thiếu voice, liệt kê lại thư mục gốc và so từng tên file với bản đã chép. Không tự thay bằng giọng AI khi chưa hỏi.
+- Cắt lời: nghe hết âm tiết cuối, nhất là sau số có đơn vị (%, W, K). Câu kêu gọi cuối clip giữ trọn lời MC.
+
 ## Tự duyệt và học từ phản hồi
 
 Xem bản nháp quanh từng mối nối, trước và sau khoảng nửa giây cùng thời điểm từ khóa. Xem lại lần nữa không tiếng để phát hiện cảnh lặp, sai hướng, nhảy thao tác, vùng bị chữ che. Kiểm tra cả hai tỉ lệ nếu được giao. Tự thay cảnh yếu bằng phương án kế tiếp và kiểm tra lại. Báo ngắn các ý thiếu hình và timecode cần người dùng quyết định. Giữ bước duyệt trước khi đưa vào CapCut.
